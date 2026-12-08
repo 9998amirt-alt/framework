@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { IDENTITIES } from '@/framework/identities.ts';
+import { IDENTITIES } from '@/app/_gallery/identities.ts';
 
 export default function Home() {
   return (

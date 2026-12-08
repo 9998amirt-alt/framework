@@ -45,7 +45,7 @@ import {
   Toast,
   Tooltip,
   type Column,
-} from './index.ts';
+} from '@/packages/react/index.ts';
 import { Example, Grid, Section } from './parts.tsx';
 import { BrandMark, UiIcon } from '@/lib/ui/icons';
 

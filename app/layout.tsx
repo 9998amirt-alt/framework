@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-import './fonts-embedded.css';
+import '@/packages/css/tokens/warm.css';
+import '@/packages/css/tokens/glass.css';
+import '@/packages/css/tokens/neon.css';
+import '@/packages/css/tokens/swiss.css';
+import '@/packages/css/fonts.css';
 import './globals.css';
-import '@/framework/identities/warm/tokens.css';
-import '@/framework/identities/glass/tokens.css';
-import '@/framework/identities/neon/tokens.css';
-import '@/framework/identities/swiss/tokens.css';
 
 export const metadata: Metadata = {
   title: 'الفريمورك',

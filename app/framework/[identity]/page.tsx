@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 
-import { IDENTITIES, type IdentitySlug } from '@/framework/identities.ts';
+import { IDENTITIES, type IdentitySlug } from '@/app/_gallery/identities.ts';
 
 export function generateStaticParams() {
   return Object.keys(IDENTITIES).map((identity) => ({ identity }));

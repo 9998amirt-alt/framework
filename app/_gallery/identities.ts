@@ -1,4 +1,4 @@
-import PaperShowcase from './identities/paper/showcase.tsx';
+import PaperShowcase from '@/app/_gallery/showcase.tsx';
 
 export interface IdentityEntry {
   readonly slug: string;
@@ -10,10 +10,10 @@ export interface IdentityEntry {
 }
 
 /**
- * The identities the framework ships, one row per folder under
- * `framework/identities/`. The showcase is the same gallery for all four while
- * each identity's own library is written: the tokens are what differ today, and
- * the switcher proves the components read them and nothing else.
+ * The identities the framework ships: one token file each under `css/tokens/`.
+ * The gallery is the same for all four, which is the point: the variables are
+ * what differ, and the switcher proves the components read them and nothing
+ * else.
  */
 export const IDENTITIES = {
   warm: { slug: 'warm', theme: 'warm', name: 'ورق دافئ', summary: 'ورق فاخر على مكتب دافئ: حبر بنفسجي غامق، كورال للفعل الأساسي.', count: 38, Showcase: PaperShowcase },

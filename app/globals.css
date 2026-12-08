@@ -1,7 +1,8 @@
 @import 'tailwindcss';
 
 /* The design system ships from the workspace package, so Tailwind reads it too. */
-@source "../framework";
+@source "../packages/react";
+@source "./_gallery";
 
 /*
  * The semantic layer.
