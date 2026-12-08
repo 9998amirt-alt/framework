@@ -28,6 +28,7 @@ const LAYERS = [
   'display',
   'states',
   'feedback',
+  'content',
   'relationship',
   'regions',
   'navigation',

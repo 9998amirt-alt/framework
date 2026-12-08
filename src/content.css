@@ -1,0 +1,147 @@
+/*
+ * Content: the pieces a page shows about a thing rather than a control.
+ *
+ * A quote with its source, a price with its old price, a rating, a byline, a
+ * thread of comments, a count on a label. All of it is markup the platform
+ * already understands: <blockquote cite>, <del> and <ins> for the money,
+ * <data> for the number, <cite> for the author.
+ */
+
+/* ─────────────────────────── quote ─────────────────────────── */
+
+:where([data-quote]) {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding-inline-start: var(--space-4);
+  border-inline-start: 2px solid var(--line-strong);
+}
+
+:where([data-quote] > :where(p, blockquote)) {
+  margin: 0;
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+}
+
+:where([data-quote] cite) {
+  font-style: normal;
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+}
+
+:where([data-quote] cite)::before {
+  content: '— ';
+}
+
+/* ─────────────────────────── price ─────────────────────────── */
+
+:where([data-price]) {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+:where([data-price] > :where(del, s)) {
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+}
+
+:where([data-price] > strong, [data-price] > ins) {
+  text-decoration: none;
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+/* ─────────────────────────── rating ─────────────────────────── */
+
+/* the stars are decoration; the number and the label carry the meaning */
+:where([data-rating]) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+:where([data-rating])::before {
+  content: '';
+  inline-size: 5.5rem;
+  block-size: 1rem;
+  background:
+    linear-gradient(var(--warn), var(--warn)) 0 0 / calc(var(--rating, 0) * 20%) 100% no-repeat,
+    repeating-linear-gradient(
+        to right,
+        var(--surface-3) 0 0.9rem,
+        transparent 0.9rem 1.1rem
+      )
+      0 0 / 100% 100% no-repeat;
+  mask: repeating-linear-gradient(
+      to right,
+      #000 0 0.9rem,
+      transparent 0.9rem 1.1rem
+    )
+    0 0 / 100% 100% no-repeat;
+}
+
+/* ─────────────────────────── byline ─────────────────────────── */
+
+:where([data-byline]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+}
+
+:where([data-byline] > * + *)::before {
+  content: '·';
+  margin-inline-end: var(--space-2);
+  color: var(--line-stronger);
+}
+
+:where([data-byline] cite, [data-byline] b, [data-byline] strong) {
+  font-style: normal;
+  color: var(--ink);
+}
+
+/* ─────────────────────────── a thread ─────────────────────────── */
+
+:where([data-thread]) {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where([data-thread] > li) {
+  display: grid;
+  gap: var(--space-1);
+  padding-inline-start: var(--space-4);
+  border-inline-start: 1px solid var(--line);
+}
+
+:where([data-thread] :where([data-thread])) {
+  margin-block-start: var(--space-3);
+}
+
+/* ─────────────────────────── a count on a label ─────────────────────────── */
+
+:where([data-count]) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+:where([data-count])::after {
+  content: attr(data-count);
+  min-inline-size: 1.5rem;
+  padding-inline: 0.4em;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
