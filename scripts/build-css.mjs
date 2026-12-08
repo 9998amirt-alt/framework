@@ -30,6 +30,7 @@ const LAYERS = [
   'relationship',
   'regions',
   'navigation',
+  'skin',
   'print',
 ];
 

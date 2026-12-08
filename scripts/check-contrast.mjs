@@ -14,8 +14,16 @@
 
 import { readFile } from 'node:fs/promises';
 
-const themePath = new URL('../src/theme.css', import.meta.url);
-const css = await readFile(themePath, 'utf8');
+/* the skin may repaint any token; when it does, its value is the one that
+   ships, so it is the one measured */
+const SOURCES = ['../src/theme.css', '../src/skin.css'];
+const css = (
+  await Promise.all(
+    SOURCES.map((p) =>
+      readFile(new URL(p, import.meta.url), 'utf8').catch(() => ''),
+    ),
+  )
+).join('\n');
 
 const HEX = /#[0-9a-fA-F]{3,8}/;
 

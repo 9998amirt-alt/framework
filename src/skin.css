@@ -1,0 +1,236 @@
+/*
+ * The skin: "technical drawing".
+ *
+ * One file. Everything that makes the framework look like this and not like
+ * something else lives here: the palette, the two radii, the three greys that
+ * carry depth without a shadow, the label voice, the corner mark, the motion.
+ * Replace this file and the look changes; no other file needs to be touched.
+ *
+ * Rules of the drawing:
+ *   - no shadow anywhere, at all: depth is one pixel of grey, in three steps
+ *   - two radii: 0 and 2px
+ *   - one signal colour, for focus, selection and progress only
+ *   - labels are 11px mono, spaced out; numbers are tabular everywhere
+ *   - motion is 120ms and almost linear: a mechanism, not a fade
+ */
+
+:root {
+  /* ---- canvas and ink ---- */
+  --c-canvas: light-dark(#f7f7f5, #0b0b0c);
+  --c-canvas-image: none;
+  --c-surface: light-dark(#ffffff, #111113);
+  --c-surface-2: light-dark(#f2f2ef, #16161a);
+  --c-surface-3: light-dark(#eaeae6, #1d1d22);
+  --c-raise: light-dark(#ffffff, #141417);
+
+  /* ---- three greys, and that is the whole of the depth ---- */
+  --c-line: light-dark(#e2e2dd, #26262a);
+  --c-line-2: light-dark(#8a8a83, #6a6a72);
+  --c-line-3: light-dark(#55554f, #8f8f97);
+
+  /* ---- ink ---- */
+  --c-ink: light-dark(#111111, #f5f5f5);
+  --c-ink-2: light-dark(#4a4a45, #b8b8b4);
+  --c-ink-3: light-dark(#66665f, #9a9a96);
+  --c-on-ink: light-dark(#ffffff, #0b0b0c);
+
+  /* ---- one signal, and statuses that stay quiet ---- */
+  /* the filled action is ink, not colour: on a drawing the one colour is a
+     signal, and a signal is for focus, selection and progress, not decoration */
+  --c-accent: light-dark(#111111, #f5f5f5);
+  --c-accent-2: light-dark(#3a3a3a, #dcdcdc);
+  --c-accent-ink: light-dark(#ffffff, #0b0b0c);
+  --c-accent-soft: light-dark(#f2f2ef, #1d1d22);
+  --c-ok: light-dark(#2f6b3f, #7fc294);
+  --c-ok-soft: light-dark(#eef4ef, #141a16);
+  --c-warn: light-dark(#7a5a12, #d9b45c);
+  --c-warn-soft: light-dark(#f6f2e6, #1a1710);
+  --c-bad: light-dark(#9b2f22, #e08a7c);
+  --c-bad-soft: light-dark(#f7eeec, #1c1413);
+  --c-focus: light-dark(#1b3fd8, #7e9bff);
+  --c-row-hover: light-dark(#f7f7f5, #16161a);
+  --c-scrim: light-dark(rgb(17 17 17 / 0.4), rgb(0 0 0 / 0.6));
+
+  /* the one colour the drawing is allowed to signal with: focus, selection,
+     progress. It has a name of its own because that is the only job it has */
+  --signal: var(--c-focus);
+  --on-signal: var(--c-on-ink);
+
+  /* ---- shape: two radii, and nothing in between ---- */
+  --radius-sm: 0px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-pill: 2px;
+  --control-radius: 2px;
+
+  /* ---- depth: none. The three greys above do the work ---- */
+  --shadow-card: none;
+  --shadow-pop: none;
+  --elevation-1: none;
+  --elevation-2: none;
+  --elevation-3: none;
+
+  /* ---- type ---- */
+  --text-2xs: 0.6875rem;
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.14em;
+
+  /* ---- motion: a mechanism ---- */
+  --motion-fast: 120ms;
+  --motion-base: 120ms;
+  --motion-slow: 160ms;
+  --motion-ease: cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+/* ── numbers line up in every column ── */
+:where(body) {
+  font-variant-numeric: tabular-nums;
+  background-image: none;
+}
+
+/* ── the label voice: small, mono, spaced ──
+   Latin only. Arabic is a joined script: letter-spacing opens the joins and
+   makes a word read as loose letters, so an Arabic label keeps its own face
+   and takes only the size. */
+:where(label, legend, th, dt, figcaption, caption, [data-label]):lang(en),
+:where([lang='en'] > label, [lang='en'] > legend),
+:where(label, legend, th, dt, figcaption, caption, [data-label]) :where([lang='en']) {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.6;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+/* ── headings: a big scale, tracked in ── */
+:where(h1, h2, h3):lang(en) {
+  letter-spacing: -0.02em;
+}
+
+:where(h1) {
+  font-size: var(--text-4xl);
+}
+
+/* ── the corner mark: a 6px crop mark, start-top corner of every card and
+   field, the way a drawing marks its trim ── */
+:where(article, [data-surface], figure, table) {
+  position: relative;
+}
+
+:where(article, [data-surface], figure, table)::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-start: 6px;
+  inline-size: 6px;
+  block-size: 6px;
+  border-block-start: 1px solid var(--line-strong);
+  border-inline-start: 1px solid var(--line-strong);
+  pointer-events: none;
+}
+
+:where(article, [data-surface], figure, table):focus-within::before,
+:where(article, [data-surface], figure, table):hover::before {
+  border-color: var(--accent);
+}
+
+/* ── the reading measure is for prose on the page, not for the inside of a
+   card or a cell: a card that holds a 68ch column and empty space beside it
+   reads as a mistake, not as a measure ── */
+:where(article, figure, form, fieldset, td, th, li, [data-surface])
+  :where(p, ul, ol, dl, blockquote) {
+  max-inline-size: none;
+}
+
+/* ── a section header is a rule on the sheet, not a floating title ── */
+:where(main > section > h2, main > section > h3) {
+  padding-block-end: var(--space-2);
+  border-block-end: 1px solid var(--line);
+}
+
+/* ── a control is a drawn box: white, one pixel, square ── */
+:where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']),
+       select,
+       textarea) {
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+}
+
+:where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']),
+       select,
+       textarea):focus-visible {
+  border-color: var(--signal);
+  outline-color: var(--signal);
+}
+
+/* a field is a replaced element: it cannot hold a ::before, so its mark is
+   drawn in the background, top-right, six pixels, and it never reaches print
+   because a browser does not print a background by default */
+:where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']),
+       textarea) {
+  background-image:
+    linear-gradient(var(--line-strong), var(--line-strong)),
+    linear-gradient(var(--line-strong), var(--line-strong));
+  background-size: 6px 1px, 1px 6px;
+  background-position: right 5px top 5px, right 5px top 5px;
+  background-repeat: no-repeat;
+}
+
+:where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']),
+       textarea):focus-visible {
+  background-image:
+    linear-gradient(var(--signal), var(--signal)),
+    linear-gradient(var(--signal), var(--signal));
+}
+
+/* ── a quiet button is an outline, not a grey slab ── */
+:where(button[data-variant='quiet'], button[data-variant='ghost']) {
+  background: transparent;
+  border: 1px solid var(--line-2);
+  color: var(--ink);
+}
+
+:where(button[data-variant='quiet'], button[data-variant='ghost']):hover {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+/* ── depth: a hairline, not a shadow ── */
+:where(article, [data-surface], figure) {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+:where(article, [data-surface], figure):hover {
+  border-color: var(--line-strong);
+}
+
+/* ── the signal, in the three places it is allowed: focus, selection,
+   progress ── */
+:where(:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+:where(thead th) {
+  border-block-end: 1px solid var(--line-strong);
+}
+
+:where(tbody tr[aria-selected='true'], tbody tr[aria-current='true']) {
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+:where(progress) {
+  accent-color: var(--accent);
+}
+
+/* ── print: the marks are guides for the screen, not the sheet ── */
+@media print {
+  :where(article, [data-surface], figure, table)::before {
+    content: none;
+  }
+}
