@@ -54,10 +54,12 @@
   overflow-x: auto;
 }
 
-/* the fade on the scrolling edge says there is more to the side */
+/* a table that cannot fit keeps its columns readable and scrolls sideways;
+   the scrollbar is the affordance, so nothing on the page gets masked */
 @media (max-width: 48rem) {
   :where(section:has(> table)) {
-    mask-image: linear-gradient(to left, #000 92%, transparent 100%);
+    scrollbar-width: thin;
+    padding-block-end: var(--space-2);
   }
 
   :where(section:has(> table) > table) {
@@ -99,6 +101,9 @@
 /* a region that holds a heading and its own content breathes a little wider */
 :where(main > section) {
   display: grid;
+  /* the same guard as the page: a wide table inside a section scrolls in the
+     section and must not widen the heading above it */
+  grid-template-columns: minmax(0, 1fr);
   gap: calc(var(--space-4) * var(--density-space));
 }
 
