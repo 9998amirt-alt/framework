@@ -126,6 +126,13 @@ const TYPES = [
 
 const SPACES = [8, 12, 16, 24, 32] as const;
 
+const THEMES = [
+  ['warm', 'ورق دافئ'],
+  ['glass', 'داكن زجاجي'],
+  ['neon', 'تقني نيون'],
+  ['swiss', 'سويسري'],
+] as const;
+
 const CONTENTS = [
   ['tokens', 'الأساس'],
   ['buttons', 'أزرار'],
@@ -149,6 +156,12 @@ export default function FrameworkPage() {
   const [sort, setSort] = useState<{ key: string; dir: 'asc' | 'desc' }>({ key: 'weeks', dir: 'desc' });
   const [openFaq, setOpenFaq] = useState<string | null>('one');
   const [chips, setChips] = useState<readonly string[]>(['جاري']);
+  const [theme, setTheme] = useState('warm');
+
+  function pickTheme(next: string): void {
+    setTheme(next);
+    document.documentElement.dataset.theme = next;
+  }
 
   const rows = [...ROUNDS].sort((a, b) => {
     if (sort.key !== 'weeks') {
@@ -200,6 +213,20 @@ export default function FrameworkPage() {
           <Badge tone="neutral">Cairo وحده</Badge>
           <Badge tone="yellow">RTL أصلي</Badge>
           <Badge tone="coral">التوكنات من globals.css</Badge>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-caption text-ink-muted">الهوية:</span>
+          {THEMES.map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              className="chip"
+              aria-pressed={theme === key}
+              onClick={() => pickTheme(key)}
+            >
+              {label}
+            </button>
+          ))}
         </div>
         <nav aria-label="محتويات الصفحة" className="flex flex-wrap gap-2">
           {CONTENTS.map(([id, label]) => (

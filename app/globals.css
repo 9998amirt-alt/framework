@@ -17,84 +17,84 @@
    screen imported, and a swatch or a second identity has to find them all. */
 @theme static {
   /* The palette, exactly as the boards print it. */
-  --color-desk: #ede3d6;
-  --color-paper: #fffcf6;
+  --color-desk: var(--c-canvas);
+  --color-paper: var(--c-surface);
   /* The card is the floor's own colour: #FFFBF5 on #FFFBF5, and the only thing
      that separates a card from the screen is its shadow. White is not a surface
      in this identity; it shows up inside the coloured cards (a pill, a switch
      knob), never as a surface of its own. */
-  --color-card: #fffcf6;
+  --color-card: var(--c-raise);
   /* The fields, and the login floor, are one step deeper than the card, as the
      identity draws them: field #FBF6EE, card #FFFBF5. A field therefore sits
      inside the card, it does not float on it. */
-  --color-surface: #f7f0e5;
-  --color-surface-sidebar: #f4ece0;
+  --color-surface: var(--c-surface-2);
+  --color-surface-sidebar: var(--c-surface-2);
   /* A third step for the layers the gallery needs: the raised card, and the
      well a sample sits in. Names stay the same in every identity. */
-  --color-surface-raised: #fffdf9;
-  --color-surface-sunken: #f1e8da;
-  --color-ink: #241b2e;
+  --color-surface-raised: var(--c-raise);
+  --color-surface-sunken: var(--c-surface-3);
+  --color-ink: var(--c-ink);
   /* Text and icons on the coral. The identity ink reads 4.32:1 on the strong
      coral, under the 4.5:1 a 13px label needs, so the coral keeps its exact hex
      and the ink on top of it goes one step deeper: 5.06:1. */
-  --color-ink-on-accent: #2a1f32;
-  --color-accent: #ff8a73;
-  --color-accent-strong: #f26b4b;
-  --color-today: #ffe8a6;
-  --color-round: #bde7d3;
-  --color-clinical: #d8cbf3;
-  --color-schedule: #bccdf4;
-  --color-plan: #ffd6c4;
-  --color-paper-pink: #f9c1d2;
+  --color-ink-on-accent: var(--c-accent-ink);
+  --color-accent: var(--c-accent);
+  --color-accent-strong: var(--c-accent-2);
+  --color-today: var(--c-warn-soft);
+  --color-round: var(--c-ok-soft);
+  --color-clinical: var(--c-accent-soft);
+  --color-schedule: var(--c-surface-3);
+  --color-plan: var(--c-warn-soft);
+  --color-paper-pink: var(--c-bad-soft);
 
   /* The deeper layer of each section colour: the card sits on it. */
-  --color-today-deep: #f3d283;
-  --color-round-deep: #a5dac1;
-  --color-schedule-deep: #a2bae8;
-  --color-clinical-deep: #c3b1e8;
-  --color-paper-pink-deep: #efa9be;
-  --color-plan-deep: #f5c0a8;
+  --color-today-deep: var(--c-line-2);
+  --color-round-deep: var(--c-line-2);
+  --color-schedule-deep: var(--c-line-2);
+  --color-clinical-deep: var(--c-line-2);
+  --color-paper-pink-deep: var(--c-line-2);
+  --color-plan-deep: var(--c-line-2);
 
   /* Measured from the boards: the separator inside a card, and its border. */
-  --color-ink-muted: #5c5065;
+  --color-ink-muted: var(--c-ink-2);
   /* Faint text is the quietest tier and still has to be readable: at #BAB4B9 it
      sat at 1.97:1 on the paper and 1.72:1 on the desk. #6F6774 reads 5.27 on the
      paper, 4.60 on the desk and 4.84 on the sidebar, all past 4.5:1. */
-  --color-ink-faint: #6b5f73;
+  --color-ink-faint: var(--c-ink-3);
   /* Quiet text that lands on a toned card instead of on paper. The two tiers
      above are measured against paper, the desk and the sidebar; on a coloured
      card they fall under 4.5:1 (muted reads 3.57 on the schedule blue, 3.73 on
      the lavender; faint 3.41 and 3.56). This one value is measured on all six
      tones: schedule 4.64, paper-pink 4.72, clinical 4.84, round 5.34, plan 5.43,
      today 5.87. */
-  --color-chip-ink: #4b4053;
-  --color-hairline: #ece2d4;
-  --color-card-border: #e4d8c8;
-  --color-track: #e6dccc;
+  --color-chip-ink: var(--c-ink-2);
+  --color-hairline: var(--c-line);
+  --color-card-border: var(--c-line);
+  --color-track: var(--c-bar-track);
 
   /* Type: one family for everything. Headings ask for 800, text for 400-700. */
   --font-title: var(--font-cairo);
   --font-body: var(--font-cairo);
 
-  --text-display: 2.5rem;
+  --text-display: var(--fs-display);
   --text-display--line-height: 1.2;
   --text-display--font-weight: 800;
-  --text-heading: 1.6875rem;
+  --text-heading: var(--fs-display);
   --text-heading--line-height: 1.25;
   --text-heading--font-weight: 700;
-  --text-subheading: 0.90625rem;
+  --text-subheading: var(--fs-h2);
   --text-subheading--line-height: 1.4;
   --text-subheading--font-weight: 700;
-  --text-body: 0.8125rem;
+  --text-body: var(--fs-body);
   --text-body--line-height: 1.6;
-  --text-caption: 0.8125rem;
+  --text-caption: var(--fs-sm);
   --text-caption--line-height: 1.5;
 
   /* Geometry, exactly page 4: field 14, card 22, sheet 32, pill 999. */
-  --radius-field: 14px;
-  --radius-card: 22px;
-  --radius-sheet: 32px;
-  --radius-pill: 999px;
+  --radius-field: var(--ctl-r);
+  --radius-card: var(--r-lg);
+  --radius-sheet: var(--r-xl);
+  --radius-pill: var(--r-pill);
 
   /* The collapsed sidebar: 80px, an icon rail. Named because it is a measured
      width from the review, not a guess a component makes. */
@@ -134,8 +134,8 @@
   /* Control geometry, named here so no component carries the number: 54px is
      the identity's control (button, field), 44px the dense one a table row or a
      toolbar uses, and 20px the icon it draws inside them. */
-  --size-control: 3.375rem;
-  --size-control-sm: 2.75rem;
+  --size-control: var(--ctl-h-lg);
+  --size-control-sm: var(--ctl-h);
   --size-icon: 1.25rem;
   --size-textarea: 7rem;
   --size-avatar-sm: 1.75rem;

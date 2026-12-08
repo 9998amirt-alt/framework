@@ -1,6 +1,5 @@
 import { notFound } from 'next/navigation';
 
-import '@/framework/identities/paper/tokens.css';
 import { IDENTITIES, type IdentitySlug } from '@/framework/identities.ts';
 
 export function generateStaticParams() {
