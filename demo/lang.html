@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>اللغة — نفس الماركب، لغتين</title>
+    <link rel="stylesheet" href="../packages/css/index.css" />
+  </head>
+  <body>
+    <header>
+      <h1>اللغة</h1>
+      <p>السمة lang على html بس. مفيش كلاس، ومفيش إعداد.</p>
+    </header>
+
+    <main>
+      <section>
+        <h2>عربي</h2>
+        <p>
+          الصفحة دي <code>lang="ar"</code>. الاتجاه من اليمين، والخط Cairo، وأرقام
+          القوائم عربية-هندية. أي كلمة إنجليزي جوه السطر زي <span lang="en">Linear</span>
+          بتقعد في مكانها ومش بتلخبط علامات الترقيم.
+        </p>
+        <ol>
+          <li>الاتجاه بيتحدد من السمة.</li>
+          <li>الخط بيتغيّر من غير أي كلاس.</li>
+          <li>أرقام القوائم بتتكتب ١ ٢ ٣.</li>
+          <li>اللي جوه <code>lang="en"</code> بيفضل إنجليزي.</li>
+        </ol>
+        <table>
+          <caption>أرقام</caption>
+          <thead>
+            <tr>
+              <th scope="col">البند</th>
+              <th scope="col">العدد</th>
+              <th scope="col">النسبة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">طلبات</th>
+              <td>١٢٤٠</td>
+              <td>٨٨٪</td>
+            </tr>
+            <tr>
+              <th scope="row">مشاريع</th>
+              <td>٢٤</td>
+              <td>٩٢٪</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <article lang="en">
+        <h2>English</h2>
+        <p>
+          This block is <code>lang="en"</code> inside an Arabic page. Direction,
+          face and list numbering switch on their own, and the word
+          <span lang="ar">القاهرة</span> stays Arabic inside the English line.
+        </p>
+        <ol>
+          <li>Direction comes from the attribute.</li>
+          <li>The face changes with no class.</li>
+          <li>List numbers are 1, 2, 3.</li>
+        </ol>
+      </article>
+    </main>
+
+    <footer>
+      <p>ملف واحد، لغتين، صفر إعداد.</p>
+    </footer>
+  </body>
+</html>

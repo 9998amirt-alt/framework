@@ -1,0 +1,66 @@
+/*
+ * Layer 1.5 — the language the page already declares.
+ *
+ * One attribute on <html>: lang="ar". Direction, font, the shape of numbers in
+ * lists and the side a line starts from all follow from it. Nothing to set up,
+ * no class, and no difference in behaviour for lang="en".
+ *
+ * An explicit dir attribute always wins: every rule here is written :not([dir])
+ * so a page that has already decided its direction keeps its decision.
+ */
+
+/* ─────────────────────────── direction ─────────────────────────── */
+
+:where(:lang(ar), :lang(arc), :lang(ckb), :lang(fa), :lang(he), :lang(ps), :lang(ur)):not([dir]) {
+  direction: rtl;
+}
+
+/* a run of another script inside a right-to-left page keeps its own direction
+   and is isolated, so a full stop at its end does not jump to the far side */
+:where(:lang(de), :lang(en), :lang(es), :lang(fr), :lang(it), :lang(nl), :lang(pt)):not([dir]) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* ─────────────────────────── the face ─────────────────────────── */
+
+:lang(ar),
+:lang(arc),
+:lang(ckb),
+:lang(fa),
+:lang(ps),
+:lang(ur) {
+  --font-body: 'Cairo', system-ui, sans-serif;
+}
+
+:lang(de),
+:lang(en),
+:lang(es),
+:lang(fr),
+:lang(it),
+:lang(nl),
+:lang(pt) {
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+/* ─────────────────────────── numbers ─────────────────────────── */
+
+/* a list is numbered in the digits of its language: ١ ٢ ٣ in Arabic, 1 2 3 in
+   English, from the same <ol> and the same stylesheet */
+:where(:lang(ar), :lang(fa), :lang(ps), :lang(ur)) :where(ol:not([type])) {
+  list-style-type: arabic-indic;
+}
+
+/* figures line up in a column whatever the language */
+:where(:lang(ar)) :where(table, dl) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─────────────────────────── the small things ─────────────────────────── */
+
+/* Arabic takes its diacritics from the face; the browser must not fake a bold
+   or a slant that the face already draws */
+:where(:lang(ar), :lang(fa), :lang(ur)) {
+  font-synthesis-weight: none;
+  font-synthesis-style: none;
+}

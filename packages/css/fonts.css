@@ -14,14 +14,6 @@
 }
 
 @font-face {
-  font-family: 'Cairo';
-  font-style: normal;
-  font-weight: 200 1000;
-  font-display: swap;
-  src: url('./fonts/cairo-200-1000-normal.woff2') format('woff2');
-}
-
-@font-face {
   font-family: 'Manrope';
   font-style: normal;
   font-weight: 200 800;
