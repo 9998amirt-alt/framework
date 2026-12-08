@@ -1,0 +1,124 @@
+/*
+ * Files and search: two small areas, both built out of things the platform
+ * already has. A file input that accepts a drop, a row that lists a file, a
+ * search field, a strip of filters, and the line that counts what came back.
+ */
+
+/* ─────────────────────────── a place to drop a file ─────────────────────────── */
+
+/* the input stays in the markup and keeps its own behaviour; the label is the
+   surface, and :has() lets it answer a drag without a script */
+:where([data-dropzone]) {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  background: var(--surface-2);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+:where([data-dropzone]:hover, [data-dropzone]:has(:focus-visible)) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+:where([data-dropzone]) > :where(input[type='file']) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+:where([data-dropzone] > strong) {
+  font-size: var(--text-base);
+}
+
+/* ─────────────────────────── a row for one file ─────────────────────────── */
+
+:where([data-file]) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-block-end: 1px solid var(--line);
+}
+
+:where([data-file]:last-child) {
+  border-block-end: 0;
+}
+
+:where([data-file] > :where(svg, img, [data-icon])) {
+  inline-size: var(--icon-size);
+  block-size: var(--icon-size);
+  color: var(--ink-3);
+}
+
+:where([data-file] > :where(strong, b, a)) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:where([data-file] small, [data-file] [data-byline]) {
+  display: block;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+
+/* ─────────────────────────── search ─────────────────────────── */
+
+:where([data-search]) {
+  display: grid;
+  gap: var(--space-2);
+}
+
+:where([data-search] input[type='search']) {
+  inline-size: 100%;
+}
+
+/* the filters that sit under a search field */
+:where([data-filters]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where([data-filters] > li > :where(button, a, label)) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+:where([data-filters] > li > :where(button, a, label):hover) {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+:where([data-filters] > li > :where(button[aria-pressed='true'], a[aria-current], input:checked + *)) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+/* the line that says how many came back */
+:where([data-result-count]) {
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}

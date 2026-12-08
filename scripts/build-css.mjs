@@ -29,6 +29,7 @@ const LAYERS = [
   'states',
   'feedback',
   'content',
+  'files',
   'relationship',
   'regions',
   'navigation',
