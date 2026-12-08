@@ -35,8 +35,8 @@ const VOCABULARY = {
   'data-dial': ['corner'],
 };
 
-const ROOTS = ['demo', 'app', 'packages/react'];
-const EXTENSIONS = new Set(['.html', '.tsx', '.jsx', '.md']);
+const ROOTS = ['src', 'dist'];
+const EXTENSIONS = new Set(['.html', '.tsx', '.jsx', '.md', '.css']);
 
 async function* walk(dir) {
   let entries;

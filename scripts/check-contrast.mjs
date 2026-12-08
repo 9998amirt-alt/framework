@@ -14,7 +14,7 @@
 
 import { readFile } from 'node:fs/promises';
 
-const themePath = new URL('../packages/css/theme.css', import.meta.url);
+const themePath = new URL('../src/theme.css', import.meta.url);
 const css = await readFile(themePath, 'utf8');
 
 const HEX = /#[0-9a-fA-F]{3,8}/;

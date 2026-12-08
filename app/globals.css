@@ -1,8 +1,0 @@
-/*
- * The docs site imports the framework and adds nothing to it.
- *
- * Everything you see on these pages comes from packages/css/index.css, the same
- * file a plain HTML page would link. If a page here needs a style the framework
- * does not have, the framework is what gets the new class.
- */
-@import '../packages/css/index.css';

@@ -42,7 +42,7 @@ function minify(source) {
     .trim();
 }
 
-const read = (name) => readFile(new URL(`../packages/css/${name}.css`, import.meta.url), 'utf8');
+const read = (name) => readFile(new URL(`../src/${name}.css`, import.meta.url), 'utf8');
 
 const framework = minify((await Promise.all(LAYERS.map(read))).join('\n'));
 const utilities = minify(await read('utilities'));
@@ -51,7 +51,7 @@ const dist = new URL('../dist/', import.meta.url);
 await mkdir(dist, { recursive: true });
 await writeFile(new URL('framework.min.css', dist), framework);
 await writeFile(new URL('utilities.min.css', dist), utilities);
-await cp(new URL('../packages/css/fonts/', import.meta.url), new URL('fonts/', dist), { recursive: true });
+await cp(new URL('../src/fonts/', import.meta.url), new URL('fonts/', dist), { recursive: true });
 
 const kb = (s) => (Buffer.byteLength(s) / 1024).toFixed(1);
 console.log(`dist/framework.min.css  ${kb(framework)} KB`);

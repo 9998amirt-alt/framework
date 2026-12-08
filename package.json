@@ -1,26 +1,13 @@
 {
-  "name": "framework-site",
+  "name": "framework",
   "private": true,
   "version": "0.1.0",
   "type": "module",
   "scripts": {
     "verify": "node scripts/validate-intent.mjs && node scripts/check-contrast.mjs",
     "prebuild": "npm run verify",
-    "predev": "npm run verify",
-    "dev": "next dev -p 3200",
-    "build": "next build",
-    "start": "next start -p 3200",
+    "build": "node scripts/build-css.mjs",
     "build:css": "node scripts/build-css.mjs"
   },
-  "dependencies": {
-    "next": "15.5.7",
-    "react": "19.1.0",
-    "react-dom": "19.1.0"
-  },
-  "devDependencies": {
-    "@types/node": "22.15.3",
-    "@types/react": "19.1.9",
-    "@types/react-dom": "19.1.7",
-    "typescript": "5.9.3"
-  }
+  "description": "فريم ورك CSS واحد: صفر جافاسكريبت، صفر كلاسات."
 }

@@ -12,7 +12,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci
       - name: intent vocabulary
         run: node scripts/validate-intent.mjs
       - name: contrast
