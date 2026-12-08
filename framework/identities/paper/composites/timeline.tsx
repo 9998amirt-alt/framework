@@ -5,7 +5,7 @@ export interface TimelineItem {
   readonly title: string;
   readonly time: string;
   readonly body?: string | undefined;
-  readonly tone?: 'ink' | 'round' | 'schedule' | 'plan' | 'paper' | undefined;
+  readonly tone?: 'ink' | 'ok' | 'info' | 'neutral' | 'bad' | undefined;
   readonly aside?: ReactNode | undefined;
 }
 

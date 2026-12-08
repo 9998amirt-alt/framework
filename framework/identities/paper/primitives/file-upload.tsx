@@ -36,7 +36,7 @@ export function FileUpload({ id, hint, files = [], onPick, disabled = false }: F
 
       {files.map((file) => (
         <div key={file.name} className="file-row">
-          <span className="tile size-9" data-tone="paper">
+          <span className="tile size-9" data-tone="bad">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-4" aria-hidden="true">
               <path d="M7 4h7l4 4v12H7z" strokeLinejoin="round" />
               <path d="M14 4v4h4" strokeLinejoin="round" />

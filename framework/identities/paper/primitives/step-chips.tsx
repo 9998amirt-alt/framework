@@ -12,18 +12,18 @@ const arabicDigits = new Intl.NumberFormat('ar-EG', { useGrouping: false });
 
 const DEFAULT_LABELS = [
   'المدة والبداية',
-  'الجهة والراوند',
-  'المكافأة والنوبتجيات',
+  'الجهة والمشروع',
+  'الميزانية والمهام',
   'المراجعة',
 ] as const;
 
 const STATE_CLASS = {
   now: 'bg-accent-strong text-ink-on-accent',
-  done: 'bg-round text-ink',
+  done: 'bg-tone-ok text-ink',
   next: 'bg-surface text-ink-muted',
 } as const;
 
-/** Where the doctor is in the four steps. One affordance, numbers on mobile, names on desktop. */
+/** Where the person is in the four steps. One affordance, numbers on mobile, names on desktop. */
 export function StepChips({ current, labels = DEFAULT_LABELS }: StepChipsProps) {
   return (
     <ol className="flex items-center gap-2" aria-label="خطوات إكمال الملف">

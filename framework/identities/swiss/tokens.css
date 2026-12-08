@@ -30,5 +30,6 @@
   --dur-1: 120ms; --dur-2: 200ms; --ease: cubic-bezier(.2,.6,.2,1); --icon-sw: 1.4;
   --hdr-border: 2px solid #0E0E0E;
   --c-on-ink: #FFFFFF;
+  --c-dialog: #FFFFFF;
   --sw-1:#FF8A73; --sw-2:#FFB79E; --sw-3:#35F0B0; --sw-4:#B3271C;
 }

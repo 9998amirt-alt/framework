@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-export type AvatarTone = 'clinical' | 'today' | 'round' | 'schedule' | 'plan' | 'paper';
+export type AvatarTone = 'accent' | 'warn' | 'ok' | 'info' | 'neutral' | 'bad';
 export type AvatarSize = 'sm' | 'md' | 'lg';
 
 export interface AvatarProps {
@@ -12,7 +12,7 @@ export interface AvatarProps {
 }
 
 /** A person, in one letter, on the colour of the section they belong to. */
-export function Avatar({ children, tone = 'clinical', size = 'md', label }: AvatarProps) {
+export function Avatar({ children, tone = 'accent', size = 'md', label }: AvatarProps) {
   return (
     <span
       className="avatar"

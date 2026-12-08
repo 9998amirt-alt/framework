@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
-/** The paper tones a card can wear. They come from `@theme` in globals.css. */
-export type CardTone = 'today' | 'round' | 'schedule' | 'clinical' | 'plan' | 'paper' | 'cream';
+/** The status tones a card can wear. They come from `@theme` in globals.css. */
+export type CardTone = 'warn' | 'ok' | 'info' | 'accent' | 'neutral' | 'bad' | 'quiet';
 
 export interface CardProps {
   readonly children: ReactNode;

@@ -58,12 +58,12 @@ interface RoundRow {
 }
 
 const ROUNDS: readonly RoundRow[] = [
-  { id: 'r1', name: 'الباطنة', place: 'مستشفى الجامعة', weeks: 12, status: 'جاري' },
-  { id: 'r2', name: 'الجراحة', place: 'مستشفى التأمين', weeks: 12, status: 'قادم' },
-  { id: 'r3', name: 'النساء والتوليد', place: 'مستشفى الجامعة', weeks: 12, status: 'خلص' },
+  { id: 'r1', name: 'المنصة', place: 'فريق الواجهة', weeks: 12, status: 'جاري' },
+  { id: 'r2', name: 'التطبيق', place: 'فريق الجوال', weeks: 12, status: 'قادم' },
+  { id: 'r3', name: 'الموقع', place: 'فريق التسويق', weeks: 12, status: 'خلص' },
 ];
 
-const STATUS_TONE = { جاري: 'mint', قادم: 'schedule', خلص: 'neutral' } as const;
+const STATUS_TONE = { جاري: 'ok', قادم: 'info', خلص: 'neutral' } as const;
 
 const COLOURS = [
   ['paper', 'سطح الشاشة والكارت'],
@@ -77,12 +77,12 @@ const COLOURS = [
   ['accent', 'العلامة واللمسة'],
   ['accent-strong', 'الأزرار وزر الإضافة'],
   ['ink-on-accent', 'النص فوق الكورال'],
-  ['today', 'قسم اليوم'],
-  ['round', 'قسم الراوند'],
-  ['schedule', 'قسم الجداول'],
-  ['clinical', 'قسم السريري'],
-  ['plan', 'قسم الخطة'],
-  ['paper-pink', 'قسم الورق'],
+  ['tone-warn', 'تنبيه'],
+  ['tone-ok', 'نجاح'],
+  ['tone-info', 'معلومة'],
+  ['tone-accent', 'تمييز'],
+  ['tone-neutral', 'محايد'],
+  ['tone-bad', 'خطأ'],
   ['hairline', 'الفاصل داخل الكارت'],
   ['card-border', 'حد الكارت'],
   ['track', 'مسار التقدم'],
@@ -93,13 +93,13 @@ const COLOURS = [
  * page has to tell the truth about the identity that is switched on, not the
  * one that was on when it was written.
  */
-function Swatch({ name, use }: { readonly name: string; readonly use: string }) {
+function Swatch({ name, use, theme }: { readonly name: string; readonly use: string; readonly theme: string }) {
   const [value, setValue] = useState('');
 
   useEffect(() => {
     const read = getComputedStyle(document.documentElement).getPropertyValue(`--color-${name}`);
     setValue(read.trim().toUpperCase());
-  }, [name]);
+  }, [name, theme]);
 
   return (
     <div className="overflow-hidden rounded-card border border-card-border bg-paper">
@@ -173,7 +173,7 @@ export default function FrameworkPage() {
   const columns: readonly Column<RoundRow>[] = [
     {
       key: 'name',
-      header: 'الراوند',
+      header: 'المشروع',
       sortable: true,
       render: (row) => <span className="font-bold">{row.name}</span>,
     },
@@ -204,14 +204,14 @@ export default function FrameworkPage() {
             <BrandMark className="size-6" />
           </span>
           <div className="grid">
-            <span className="font-title text-heading font-extrabold">امتياز</span>
+            <span className="font-title text-heading font-extrabold">frem</span>
             <span className="text-caption text-ink-muted">الفريمورك · صفحة داخلية للمراجعة</span>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Badge tone="mint">ديف</Badge>
           <Badge tone="neutral">Cairo وحده</Badge>
-          <Badge tone="yellow">RTL أصلي</Badge>
+          <Badge tone="warn">RTL أصلي</Badge>
           <Badge tone="coral">التوكنات من globals.css</Badge>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -246,7 +246,7 @@ export default function FrameworkPage() {
         <Example title="العشرين لون" note="الاسم · القيمة · الاستعمال">
           <div className="grid w-full gap-4 sm:grid-cols-3 lg:grid-cols-4">
             {COLOURS.map(([name, use]) => (
-              <Swatch key={name} name={name} use={use} />
+              <Swatch key={name} name={name} use={use} theme={theme} />
             ))}
           </div>
         </Example>
@@ -256,7 +256,7 @@ export default function FrameworkPage() {
             <div className="grid w-full gap-2">
               {TYPES.map(([className, name, size, weight, use]) => (
                 <div key={name} className="flex items-baseline justify-between gap-2">
-                  <span className={className}>امتياز</span>
+                  <span className={className}>frem</span>
                   <span className="num text-caption text-ink-muted">
                     {name} · {size} · {weight} · {use}
                   </span>
@@ -317,18 +317,18 @@ export default function FrameworkPage() {
         <Example
           title="Button"
           note="primary · quiet · plain · ghost"
-          code={`<Button>حفظ الراوند</Button>
+          code={`<Button>حفظ المشروع</Button>
 <Button variant="quiet">إلغاء</Button>
 <Button variant="ghost" icon={<UiIcon name="plus" className="size-4" />}>إضافة</Button>`}
         >
-          <Button>حفظ الراوند</Button>
+          <Button>حفظ المشروع</Button>
           <Button variant="quiet">إلغاء</Button>
           <Button variant="plain">تخطي</Button>
           <Button variant="ghost">تفاصيل</Button>
         </Example>
 
         <Example title="بأيقونة، ومقاس صغير، وأيقونة لوحدها" note="54px و44px">
-          <Button icon={<UiIcon name="plus" className="size-4" />}>إضافة نوبة</Button>
+          <Button icon={<UiIcon name="plus" className="size-4" />}>إضافة مهمة</Button>
           <Button size="sm" variant="quiet" icon={<UiIcon name="sections" className="size-4" />}>
             الشهر
           </Button>
@@ -363,16 +363,16 @@ export default function FrameworkPage() {
         <Grid>
           <Example
             title="Input وLabel وField"
-            code={`<Field label="اسم المستشفى" htmlFor="place" hint="زي ما هو مكتوب في التعاقد">
-  <Input id="place" placeholder="مستشفى الجامعة" />
+            code={`<Field label="اسم الفريق" htmlFor="place" hint="زي ما هو متسجل في الاتفاق">
+  <Input id="place" placeholder="فريق المنصة" />
 </Field>`}
           >
             <div className="grid w-full gap-4">
-              <Field label="اسم المستشفى" htmlFor="place" hint="زي ما هو مكتوب في التعاقد">
-                <Input id="place" placeholder="مستشفى الجامعة" />
+              <Field label="اسم الفريق" htmlFor="place" hint="زي ما هو متسجل في الاتفاق">
+                <Input id="place" placeholder="فريق المنصة" />
               </Field>
               <Field label="القسم" htmlFor="dept">
-                <Input id="dept" defaultValue="الباطنة" />
+                <Input id="dept" defaultValue="الواجهة" />
               </Field>
             </div>
           </Example>
@@ -390,10 +390,10 @@ export default function FrameworkPage() {
             </div>
           </Example>
 
-          <Example title="Textarea" code={`<Textarea id="note" rows={3} placeholder="ملاحظة عن النوبة" />`}>
+          <Example title="Textarea" code={`<Textarea id="note" rows={3} placeholder="ملاحظة عن المهمة" />`}>
             <div className="w-full">
               <Label htmlFor="note">ملاحظة</Label>
-              <Textarea id="note" className="mt-2" placeholder="ملاحظة عن النوبة" />
+              <Textarea id="note" className="mt-2" placeholder="ملاحظة عن المهمة" />
             </div>
           </Example>
 
@@ -401,14 +401,14 @@ export default function FrameworkPage() {
             title="Select"
             note="السهم جوه الحقل، مش جنبه"
             code={`<Select id="hosp" defaultValue="u">
-  <option value="u">مستشفى الجامعة</option>
-  <option value="i">مستشفى التأمين</option>
+  <option value="u">فريق المنصة</option>
+  <option value="i">فريق التطبيق</option>
 </Select>`}
           >
             <div className="w-full">
-              <Select id="hosp" defaultValue="u" aria-label="المستشفى">
-                <option value="u">مستشفى الجامعة</option>
-                <option value="i">مستشفى التأمين</option>
+              <Select id="hosp" defaultValue="u" aria-label="الفريق">
+                <option value="u">فريق المنصة</option>
+                <option value="i">فريق التطبيق</option>
               </Select>
             </div>
           </Example>
@@ -424,12 +424,12 @@ export default function FrameworkPage() {
 
           <Example
             title="Range"
-            code={`<Range id="r" label="ساعات النوبة" min={6} max={24} defaultValue={12} valueText="12 ساعة" />`}
+            code={`<Range id="r" label="ساعات العمل" min={6} max={24} defaultValue={12} valueText="12 ساعة" />`}
           >
             <div className="w-full">
               <Range
                 id="r"
-                label="ساعات النوبة"
+                label="ساعات العمل"
                 min={6}
                 max={24}
                 defaultValue={12}
@@ -444,8 +444,8 @@ export default function FrameworkPage() {
                 id="up"
                 hint="PDF أو صورة، لحد 10 ميجا"
                 files={[
-                  { name: 'شهادة-الامتياز.pdf', size: '1.2 ميجا', progress: 100 },
-                  { name: 'تقرير-الراوند.pdf', size: '840 كيلو', progress: 62 },
+                  { name: 'ملف-المشروع.pdf', size: '1.2 ميجا', progress: 100 },
+                  { name: 'تقرير-المشروع.pdf', size: '840 كيلو', progress: 62 },
                 ]}
               />
             </div>
@@ -471,7 +471,7 @@ export default function FrameworkPage() {
           <Example title="Checkbox" code={`<Checkbox defaultChecked>وصلت في الميعاد</Checkbox>`}>
             <div className="grid gap-3">
               <Checkbox defaultChecked>وصلت في الميعاد</Checkbox>
-              <Checkbox>النوبة ليلية</Checkbox>
+              <Checkbox>العمل عن بعد</Checkbox>
               <Checkbox disabled>مش متاح</Checkbox>
             </div>
           </Example>
@@ -489,7 +489,7 @@ export default function FrameworkPage() {
           <Example title="Switch" code={`<Switch label="أفتكرني" defaultChecked />`}>
             <div className="grid gap-3">
               <Switch label="أفتكرني" defaultChecked readOnly />
-              <Switch label="تنبيه قبل النوبة" readOnly />
+              <Switch label="تنبيه قبل الموعد" readOnly />
               <Switch label="مقفول" disabled readOnly />
             </div>
           </Example>
@@ -501,9 +501,9 @@ export default function FrameworkPage() {
         <Example title="Badge" note="تمانية ألوان من الهوية">
           <Badge>عادي</Badge>
           <Badge tone="mint">جاري</Badge>
-          <Badge tone="yellow">قريب</Badge>
+          <Badge tone="warn">قريب</Badge>
           <Badge tone="coral">عاجل</Badge>
-          <Badge tone="schedule">مجدول</Badge>
+          <Badge tone="info">مجدول</Badge>
           <Badge tone="clinical">سريري</Badge>
           <Badge tone="plan">خطة</Badge>
           <Badge tone="paper">ورق</Badge>
@@ -538,8 +538,8 @@ export default function FrameworkPage() {
           </Example>
           <Example title="Progress">
             <div className="grid w-full gap-3">
-              <Progress value={68} label="الراوند الحالي" />
-              <Progress value={32} tone="round" label="اللوجبوك" />
+              <Progress value={68} label="المشروع الحالي" />
+              <Progress value={32} tone="round" label="السجل" />
             </div>
           </Example>
           <Example title="Spinner وSkeleton">
@@ -556,9 +556,9 @@ export default function FrameworkPage() {
 
         <Grid>
           <Example title="Tooltip" note="بيظهر بالهوفر وبالفوكس">
-            <Tooltip label="بيضيف نوبة على اليوم المفتوح">
+            <Tooltip label="بيضيف مهمة على اليوم المفتوح">
               <Button variant="quiet" icon={<UiIcon name="plus" className="size-4" />}>
-                نوبة
+                مهمة
               </Button>
             </Tooltip>
           </Example>
@@ -586,7 +586,7 @@ export default function FrameworkPage() {
           <Card tone="round" className="grid gap-2">
             <span className="text-caption text-ink-muted">كارت ملوّن</span>
             <span className="num text-heading">4</span>
-            <span className="text-caption text-ink-muted">راوندات</span>
+            <span className="text-caption text-ink-muted">مشاريع</span>
           </Card>
           <Card tone="cream" className="grid gap-2">
             <span className="text-caption text-ink-muted">كارت كريمي</span>
@@ -604,18 +604,18 @@ export default function FrameworkPage() {
             icon={<UiIcon name="sections" className="size-4" />}
             badge={<Badge tone="mint">مكتمل</Badge>}
           />
-          <StatCard label="ساعات النوبة" value="72" caption="12 ساعة للنوبة" tone="schedule" />
-          <StatCard label="اللوجبوك" value="48" caption="إجراء مسجّل" />
+          <StatCard label="ساعات العمل" value="72" caption="12 ساعة للمهمة" tone="info" />
+          <StatCard label="السجل" value="48" caption="إجراء مسجّل" />
         </Grid>
 
         <Example title="SummaryCard" note="اللي التطبيق فهمه، مكتوب تاني في نظرة">
           <div className="w-full max-w-sm">
             <SummaryCard
               rows={[
-                { label: 'الراوند', value: 'الباطنة' },
-                { label: 'المستشفى', value: 'الجامعة' },
+                { label: 'المشروع', value: 'الواجهة' },
+                { label: 'الفريق', value: 'الجامعة' },
                 { label: 'الأسابيع', value: '12' },
-                { label: 'النوبات', value: '8 من 6', emphasis: 'over' },
+                { label: 'المهام', value: '8 من 6', emphasis: 'over' },
               ]}
             />
           </div>
@@ -632,7 +632,7 @@ export default function FrameworkPage() {
           title="Table"
           note="فرز · تحميل · فاضي"
           code={`<Table
-  caption="الراوندات"
+  caption="المشاريع"
   columns={columns}
   rows={rows}
   rowKey={(row) => row.id}
@@ -642,7 +642,7 @@ export default function FrameworkPage() {
         >
           <div className="w-full">
             <Table
-              caption="الراوندات"
+              caption="المشاريع"
               columns={columns}
               rows={rows}
               rowKey={(row) => row.id}
@@ -672,8 +672,8 @@ export default function FrameworkPage() {
                 rowKey={(row) => row.id}
                 empty={
                   <EmptyState
-                    title="مفيش راوندات لسه"
-                    body="أول ما تضيف راوند هيظهر هنا بأسابيعه وحالته."
+                    title="مفيش مشاريع لسه"
+                    body="أول ما تضيف مشروع هيظهر هنا بأسابيعه وحالته."
                     icon={<UiIcon name="empty" className="size-6" />}
                   />
                 }
@@ -692,10 +692,10 @@ export default function FrameworkPage() {
         <Grid>
           <Example
             title="Tabs"
-            code={`<Tabs label="أقسام الراوند" items={items} value={tab} onChange={setTab} />`}
+            code={`<Tabs label="أقسام المشروع" items={items} value={tab} onChange={setTab} />`}
           >
             <Tabs
-              label="أقسام الراوند"
+              label="أقسام المشروع"
               items={[
                 { key: 'current', label: 'الحالي' },
                 { key: 'next', label: 'القادم' },
@@ -726,8 +726,8 @@ export default function FrameworkPage() {
             <Breadcrumb
               items={[
                 { label: 'الرئيسية', href: '#tokens' },
-                { label: 'الراوندات', href: '#tokens' },
-                { label: 'الباطنة' },
+                { label: 'المشاريع', href: '#tokens' },
+                { label: 'الواجهة' },
               ]}
             />
           </Example>
@@ -738,8 +738,8 @@ export default function FrameworkPage() {
                 current="two"
                 steps={[
                   { key: 'one', label: 'الملف' },
-                  { key: 'two', label: 'الراوند' },
-                  { key: 'three', label: 'النوبات' },
+                  { key: 'two', label: 'المشروع' },
+                  { key: 'three', label: 'المهام' },
                 ]}
               />
             </div>
@@ -760,11 +760,11 @@ export default function FrameworkPage() {
           <div className="relative">
             <Menu
               open
-              label="أفعال الراوند"
+              label="أفعال المشروع"
               items={[
-                { key: 'edit', label: 'تعديل الراوند' },
+                { key: 'edit', label: 'تعديل المشروع' },
                 { key: 'log', label: 'إضافة إجراء' },
-                { key: 'end', label: 'قفل الراوند', disabled: true },
+                { key: 'end', label: 'إغلاق المشروع', disabled: true },
               ]}
             />
           </div>
@@ -772,8 +772,8 @@ export default function FrameworkPage() {
 
         <Dialog
           open={dialog}
-          title="تقفل الراوند؟"
-          description="القفل بيمنع أي إضافة جديدة على الراوند ده."
+          title="تإغلاق المشروع؟"
+          description="القفل بيمنع أي إضافة جديدة على المشروع ده."
           onClose={() => setDialog(false)}
           footer={
             <>
@@ -785,16 +785,16 @@ export default function FrameworkPage() {
           }
         >
           <p className="mt-4 text-caption text-ink-muted">
-            الإجراءات المسجّلة بتفضل زي ما هي، والمستشفى مش بيتغير.
+            الإجراءات المسجّلة بتفضل زي ما هي، والفريق مش بيتغير.
           </p>
         </Dialog>
 
-        <Sheet open={sheet} title="إضافة نوبة" onClose={() => setSheet(false)}>
+        <Sheet open={sheet} title="إضافة مهمة" onClose={() => setSheet(false)}>
           <div className="grid gap-4">
             <Field label="التاريخ" htmlFor="s-date">
               <DateField id="s-date" defaultValue="2026-12-09" />
             </Field>
-            <Field label="المدة" htmlFor="s-len" hint="النوبة 12 ساعة">
+            <Field label="المدة" htmlFor="s-len" hint="المهمة 12 ساعة">
               <Input id="s-len" defaultValue="12" />
             </Field>
             <Button onClick={() => setSheet(false)}>حفظ</Button>
@@ -803,7 +803,7 @@ export default function FrameworkPage() {
 
         <Drawer open={drawer} title="أقسامي" onClose={() => setDrawer(false)}>
           <div className="grid gap-2">
-            {['الراوندات', 'اللوجبوك', 'النوبات', 'الحضور', 'المستشفيات'].map((label) => (
+            {['المشاريع', 'السجل', 'المهام', 'الحضور', 'الفرق'].map((label) => (
               <a key={label} href="#tokens" className="nav-item">
                 <span className="tile" data-tone="quiet">
                   <UiIcon name="chevron" className="size-4" />
@@ -822,15 +822,15 @@ export default function FrameworkPage() {
         lead="التوست بيلف من غير ما يوقف الشغل، والبانر بيقعد جوه الصفحة."
       >
         <div className="grid gap-3">
-          <Toast title="اتحفظت النوبة" body="الخميس ١٠ ديسمبر، ٧:٣٠ م" tone="ok" />
+          <Toast title="اتحفظت المهمة" body="الخميس ١٠ ديسمبر، ٧:٣٠ م" tone="ok" />
           <Toast title="فيه نوبتين في نفس اليوم" body="راجع الجدول قبل ما تقفل الشهر" tone="warn" />
           <Toast title="الملف أكبر من ١٠ ميجا" body="اضغط الصورة وحاول تاني" tone="error" />
         </div>
 
         <Grid>
           <div className="grid gap-3">
-            <Banner title="الراوند خلص خلاص" tone="info">
-              الأسابيع الـ12 كملت، وتقدر تقفل الراوند من الإعدادات.
+            <Banner title="المشروع خلص خلاص" tone="info">
+              الأسابيع الـ12 كملت، وتقدر تإغلاق المشروع من الإعدادات.
             </Banner>
             <Banner title="ناقص توقيع" tone="warn">
               إجراءين محتاجين توقيع المشرف.
@@ -843,7 +843,7 @@ export default function FrameworkPage() {
             <div className="grid w-full gap-4">
               <EmptyState
                 title="مفيش ملفات لسه"
-                body="ارفع شهادة الامتياز وأول ما تيجي هتلاقيها هنا."
+                body="ارفع ملف المشروع وأول ما تيجي هتلاقيه هنا."
                 icon={<UiIcon name="empty" className="size-6" />}
                 action={<Button size="sm">رفع ملف</Button>}
               />
@@ -878,18 +878,18 @@ export default function FrameworkPage() {
                 items={[
                   {
                     key: 'one',
-                    title: 'إزاي أضيف نوبة؟',
-                    body: 'من زرار + في الشريط السفلي، اختار النوبة وحدد التاريخ والمدة.',
+                    title: 'إزاي أضيف مهمة؟',
+                    body: 'من زرار + في الشريط السفلي، اختار المهمة وحدد التاريخ والمدة.',
                   },
                   {
                     key: 'two',
-                    title: 'إزاي أقفل الراوند؟',
-                    body: 'من صفحة الراوند، آخر الشهر، والملخص بيتولد لوحده.',
+                    title: 'إزاي أإغلاق المشروع؟',
+                    body: 'من صفحة المشروع، آخر الشهر، والملخص بيتولد لوحده.',
                   },
                   {
                     key: 'three',
                     title: 'مين بيوقّع؟',
-                    body: 'المشرف المسؤول عن القسم، والتوقيع بيتسجّل في اللوجبوك.',
+                    body: 'المشرف المسؤول عن القسم، والتوقيع بيتسجّل في السجل.',
                   },
                 ]}
                 openKey={openFaq}
@@ -904,24 +904,24 @@ export default function FrameworkPage() {
                 items={[
                   {
                     key: 't1',
-                    title: 'بدأت الباطنة',
+                    title: 'بدأت الواجهة',
                     time: '١ سبتمبر',
-                    body: 'مستشفى الجامعة',
-                    tone: 'round',
+                    body: 'فريق المنصة',
+                    tone: 'ok',
                   },
                   {
                     key: 't2',
                     title: '٦ نوبات الشهر',
                     time: '٣٠ سبتمبر',
                     body: 'مكتملة',
-                    tone: 'schedule',
+                    tone: 'info',
                   },
                   {
                     key: 't3',
                     title: 'توقيع المشرف',
                     time: '٢ أكتوبر',
-                    body: 'اتسجّل في اللوجبوك',
-                    tone: 'plan',
+                    body: 'اتسجّل في السجل',
+                    tone: 'neutral',
                   },
                 ]}
               />

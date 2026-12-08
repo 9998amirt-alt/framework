@@ -41,7 +41,7 @@ export function ChoiceRow({
       <span className="grid flex-1 gap-0.5">
         <span className="flex items-center gap-2">
           <span className="text-body font-bold text-ink">{title}</span>
-          {badge === undefined ? null : <Badge tone="yellow">{badge}</Badge>}
+          {badge === undefined ? null : <Badge tone="warn">{badge}</Badge>}
         </span>
         {subtitle === undefined ? null : (
           <span className="text-caption text-ink-muted">{subtitle}</span>

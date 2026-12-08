@@ -37,5 +37,6 @@
   --dur-1: 90ms; --dur-2: 160ms; --ease: cubic-bezier(.2,0,0,1); --icon-sw: 2;
   --hdr-border: 2px solid var(--c-line);
   --c-on-ink: #04120C;
+  --c-dialog: #071710;
   --sw-1:#FF8A73; --sw-2:#FFB79E; --sw-3:#35F0B0; --sw-4:#B3271C;
 }

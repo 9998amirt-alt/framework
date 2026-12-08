@@ -1,14 +1,6 @@
 import type { ReactNode } from 'react';
 
-export type BadgeTone =
-  | 'neutral'
-  | 'mint'
-  | 'yellow'
-  | 'coral'
-  | 'schedule'
-  | 'clinical'
-  | 'plan'
-  | 'paper';
+export type BadgeTone = 'neutral' | 'ok' | 'warn' | 'bad' | 'accent' | 'info' | 'solid';
 
 export interface BadgeProps {
   readonly children: ReactNode;
@@ -17,13 +9,12 @@ export interface BadgeProps {
 
 const TONE_CLASS: Record<BadgeTone, string> = {
   neutral: 'bg-surface text-ink-muted',
-  mint: 'bg-round text-ink',
-  yellow: 'bg-today text-ink',
-  coral: 'bg-accent-strong text-ink-on-accent',
-  schedule: 'bg-schedule text-ink',
-  clinical: 'bg-clinical text-ink',
-  plan: 'bg-plan text-ink',
-  paper: 'bg-paper-pink text-ink',
+  ok: 'bg-tone-ok text-ink',
+  warn: 'bg-tone-warn text-ink',
+  bad: 'bg-tone-bad text-ink',
+  accent: 'bg-tone-accent text-ink',
+  info: 'bg-tone-info text-ink',
+  solid: 'bg-accent-strong text-ink-on-accent',
 };
 
 /** A small label that rides beside a title: «داخلي»، «الحالي»، «قالب». */

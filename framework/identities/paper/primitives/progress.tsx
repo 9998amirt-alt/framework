@@ -1,12 +1,4 @@
-export type ProgressTone =
-  | 'ink'
-  | 'round'
-  | 'schedule'
-  | 'clinical'
-  | 'plan'
-  | 'today'
-  | 'paper'
-  | 'accent';
+export type ProgressTone = 'ink' | 'ok' | 'warn' | 'bad' | 'accent' | 'info' | 'neutral';
 
 export interface ProgressProps {
   readonly value: number;
@@ -16,13 +8,12 @@ export interface ProgressProps {
 
 const TONE_CLASS: Record<ProgressTone, string> = {
   ink: 'bg-ink',
-  round: 'bg-round-deep',
-  schedule: 'bg-schedule-deep',
-  clinical: 'bg-clinical-deep',
-  plan: 'bg-plan-deep',
-  today: 'bg-today-deep',
-  paper: 'bg-paper-pink-deep',
+  ok: 'bg-tone-ok-ink',
+  warn: 'bg-tone-warn-ink',
+  bad: 'bg-tone-bad-ink',
   accent: 'bg-accent-strong',
+  info: 'bg-tone-info-ink',
+  neutral: 'bg-tone-neutral-ink',
 };
 
 /** How far through: ink on the quiet track, unless a section gives it its colour. */

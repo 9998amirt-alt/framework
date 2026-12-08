@@ -13,7 +13,7 @@ export interface SummaryCardProps {
 }
 
 /** What the app understood, said back in one glance. */
-export function SummaryCard({ rows, tone = 'today' }: SummaryCardProps) {
+export function SummaryCard({ rows, tone = 'warn' }: SummaryCardProps) {
   return (
     <div className="card grid gap-1.5 p-4" data-tone={tone}>
       {rows.map((row) => (

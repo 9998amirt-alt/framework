@@ -2,6 +2,7 @@
 :root[data-theme="glass"] {
   --c-canvas: #0D0A08;
   --c-canvas-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E"),
     radial-gradient(880px 560px at 84% -8%, rgb(255 150 100 / .26) 0%, rgb(255 150 100 / 0) 62%),
     radial-gradient(720px 520px at 4% 104%, rgb(126 96 255 / .18) 0%, rgb(126 96 255 / 0) 60%),
     radial-gradient(820px 520px at 52% 42%, rgb(255 186 140 / .11) 0%, rgb(255 186 140 / 0) 72%),
@@ -37,5 +38,6 @@
   --dur-1: 240ms; --dur-2: 420ms; --ease: cubic-bezier(.22,.61,.36,1); --icon-sw: 1.5;
   --hdr-border: 1px solid var(--c-line);
   --c-on-ink: #14100D;
+  --c-dialog: rgb(26 21 18 / .87);
   --sw-1:#FF8A73; --sw-2:#FFB79E; --sw-3:#35F0B0; --sw-4:#B3271C;
 }

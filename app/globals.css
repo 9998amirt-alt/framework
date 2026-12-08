@@ -4,12 +4,13 @@
 @source "../framework";
 
 /*
- * هوية امتياز — «بلغة ورق».
+ * The semantic layer.
  *
- * One file, one source. Every value below is read from the four approved boards
- * (docs/identity.md records the reading). A component uses a token or one of the
- * classes at the bottom of this file; it never carries a raw colour, size or
- * shadow of its own.
+ * Every identity file (warm, glass, neon, swiss) carries the same variable
+ * names; this file turns those names into the vocabulary a component uses. A
+ * component reads a token or one of the classes at the bottom of this file, and
+ * never carries a raw colour, size or shadow of its own. Switching identity is
+ * loading a different variables file.
  */
 
 /* `static`: every token is emitted even when no utility happens to use it.
@@ -33,6 +34,8 @@
      well a sample sits in. Names stay the same in every identity. */
   --color-surface-raised: var(--c-raise);
   --color-surface-sunken: var(--c-surface-3);
+  /* A dialog sits above the card, and warm draws it one step lighter. */
+  --color-dialog: var(--c-dialog, var(--c-raise));
   --color-ink: var(--c-ink);
   /* Text and icons on the coral. The identity ink reads 4.32:1 on the strong
      coral, under the 4.5:1 a 13px label needs, so the coral keeps its exact hex
@@ -40,20 +43,23 @@
   --color-ink-on-accent: var(--c-accent-ink);
   --color-accent: var(--c-accent);
   --color-accent-strong: var(--c-accent-2);
-  --color-today: var(--c-warn-soft);
-  --color-round: var(--c-ok-soft);
-  --color-clinical: var(--c-accent-soft);
-  --color-schedule: var(--c-surface-3);
-  --color-plan: var(--c-warn-soft);
-  --color-paper-pink: var(--c-bad-soft);
-
-  /* The deeper layer of each section colour: the card sits on it. */
-  --color-today-deep: var(--c-line-2);
-  --color-round-deep: var(--c-line-2);
-  --color-schedule-deep: var(--c-line-2);
-  --color-clinical-deep: var(--c-line-2);
-  --color-paper-pink-deep: var(--c-line-2);
-  --color-plan-deep: var(--c-line-2);
+  /* Six status tones: a soft surface for a card or a badge, and the strong
+     version of the same hue for a progress fill or an edge. The hue comes from
+     the identity's own status colours, so the six stay distinct in all four. */
+  --color-tone-ok: var(--c-ok-soft);
+  --color-tone-warn: var(--c-warn-soft);
+  --color-tone-bad: var(--c-bad-soft);
+  --color-tone-accent: var(--c-accent-soft);
+  --color-tone-info: var(--c-surface-3);
+  --color-tone-neutral: var(--c-surface-2);
+  --color-tone-ok-ink: var(--c-ok);
+  --color-tone-warn-ink: var(--c-warn);
+  --color-tone-bad-ink: var(--c-bad);
+  --color-tone-accent-ink: var(--c-accent);
+  --color-tone-info-ink: var(--c-ink-2);
+  --color-tone-neutral-ink: var(--c-ink-2);
+  /* The stronger line: a card's 6px bottom edge, a toast's start border. */
+  --color-line-strong: var(--c-line-2);
 
   /* Measured from the boards: the separator inside a card, and its border. */
   --color-ink-muted: var(--c-ink-2);
@@ -63,10 +69,9 @@
   --color-ink-faint: var(--c-ink-3);
   /* Quiet text that lands on a toned card instead of on paper. The two tiers
      above are measured against paper, the desk and the sidebar; on a coloured
-     card they fall under 4.5:1 (muted reads 3.57 on the schedule blue, 3.73 on
-     the lavender; faint 3.41 and 3.56). This one value is measured on all six
-     tones: schedule 4.64, paper-pink 4.72, clinical 4.84, round 5.34, plan 5.43,
-     today 5.87. */
+     card they fall under 4.5:1. This value was measured on all six tones of the
+     warm identity and clears 4.5:1 on each, from 4.64 at the lightest to 5.87
+     at the strongest. */
   --color-chip-ink: var(--c-ink-2);
   --color-hairline: var(--c-line);
   --color-card-border: var(--c-line);
@@ -166,7 +171,7 @@
   }
 
   ::selection {
-    background: var(--color-today);
+    background: var(--color-tone-warn);
     color: var(--color-ink);
   }
 
@@ -204,45 +209,45 @@
     box-shadow: var(--shadow-card);
   }
 
-  .card[data-tone='today'] {
-    background: var(--color-today);
+  .card[data-tone='warn'] {
+    background: var(--color-tone-warn);
     box-shadow:
-      0 6px 0 0 var(--color-today-deep),
+      0 6px 0 0 var(--color-line-strong),
       var(--shadow-card);
   }
-  .card[data-tone='round'] {
-    background: var(--color-round);
+  .card[data-tone='ok'] {
+    background: var(--color-tone-ok);
     box-shadow:
-      0 6px 0 0 var(--color-round-deep),
+      0 6px 0 0 var(--color-line-strong),
       var(--shadow-card);
   }
-  .card[data-tone='schedule'] {
-    background: var(--color-schedule);
+  .card[data-tone='info'] {
+    background: var(--color-tone-info);
     box-shadow:
-      0 6px 0 0 var(--color-schedule-deep),
+      0 6px 0 0 var(--color-line-strong),
       var(--shadow-card);
   }
-  .card[data-tone='clinical'] {
-    background: var(--color-clinical);
+  .card[data-tone='accent'] {
+    background: var(--color-tone-accent);
     box-shadow:
-      0 6px 0 0 var(--color-clinical-deep),
+      0 6px 0 0 var(--color-line-strong),
       var(--shadow-card);
   }
-  .card[data-tone='paper'] {
-    background: var(--color-paper-pink);
+  .card[data-tone='bad'] {
+    background: var(--color-tone-bad);
     box-shadow:
-      0 6px 0 0 var(--color-paper-pink-deep),
+      0 6px 0 0 var(--color-line-strong),
       var(--shadow-card);
   }
   /* The neutral block that sits inside a coloured card: the same cream the
      paper is made of, with no second shadow. */
-  .card[data-tone='cream'] {
+  .card[data-tone='quiet'] {
     background: var(--color-surface);
   }
-  .card[data-tone='plan'] {
-    background: var(--color-plan);
+  .card[data-tone='neutral'] {
+    background: var(--color-tone-neutral);
     box-shadow:
-      0 6px 0 0 var(--color-plan-deep),
+      0 6px 0 0 var(--color-line-strong),
       var(--shadow-card);
   }
 
@@ -274,32 +279,32 @@
     flex: none;
   }
 
-  .tile[data-tone='today'] {
-    background: var(--color-today);
+  .tile[data-tone='warn'] {
+    background: var(--color-tone-warn);
   }
 
-  .tile[data-tone='round'] {
-    background: var(--color-round);
+  .tile[data-tone='ok'] {
+    background: var(--color-tone-ok);
   }
 
-  .tile[data-tone='clinical'] {
-    background: var(--color-clinical);
+  .tile[data-tone='accent'] {
+    background: var(--color-tone-accent);
   }
 
-  .tile[data-tone='schedule'] {
-    background: var(--color-schedule);
+  .tile[data-tone='info'] {
+    background: var(--color-tone-info);
   }
 
-  .tile[data-tone='plan'] {
-    background: var(--color-plan);
+  .tile[data-tone='neutral'] {
+    background: var(--color-tone-neutral);
   }
 
-  .tile[data-tone='paper'] {
-    background: var(--color-paper-pink);
+  .tile[data-tone='bad'] {
+    background: var(--color-tone-bad);
   }
 
-  .tile[data-tone='system'] {
-    background: var(--color-clinical);
+  .tile[data-tone='accent'] {
+    background: var(--color-tone-accent);
   }
 
   .tile[data-tone='quiet'] {
@@ -476,7 +481,7 @@
     margin: 0;
     padding: 0.5rem 0.875rem;
     border-radius: var(--radius-field);
-    background: var(--color-round);
+    background: var(--color-tone-ok);
     color: var(--color-ink);
     font-size: var(--text-caption);
   }
@@ -485,7 +490,7 @@
     margin: 0;
     padding: 0.5rem 0.875rem;
     border-radius: var(--radius-field);
-    background: var(--color-paper-pink);
+    background: var(--color-tone-bad);
     color: var(--color-ink);
     font-size: var(--text-caption);
     font-weight: 700;
@@ -664,7 +669,7 @@
     inline-size: 2.25rem;
     block-size: 2.25rem;
     border-radius: var(--radius-pill);
-    background: var(--color-paper-pink);
+    background: var(--color-tone-bad);
     color: var(--color-ink);
     font-size: var(--text-caption);
     font-weight: 700;
@@ -911,7 +916,7 @@
     block-size: var(--size-avatar);
     overflow: hidden;
     border-radius: var(--radius-pill);
-    background: var(--color-clinical);
+    background: var(--color-tone-accent);
     color: var(--color-ink);
     font-size: var(--text-caption);
     font-weight: 700;
@@ -928,20 +933,20 @@
     font-size: var(--text-subheading);
   }
 
-  .avatar[data-tone='today'] {
-    background: var(--color-today);
+  .avatar[data-tone='warn'] {
+    background: var(--color-tone-warn);
   }
-  .avatar[data-tone='round'] {
-    background: var(--color-round);
+  .avatar[data-tone='ok'] {
+    background: var(--color-tone-ok);
   }
-  .avatar[data-tone='schedule'] {
-    background: var(--color-schedule);
+  .avatar[data-tone='info'] {
+    background: var(--color-tone-info);
   }
-  .avatar[data-tone='plan'] {
-    background: var(--color-plan);
+  .avatar[data-tone='neutral'] {
+    background: var(--color-tone-neutral);
   }
-  .avatar[data-tone='paper'] {
-    background: var(--color-paper-pink);
+  .avatar[data-tone='bad'] {
+    background: var(--color-tone-bad);
   }
 
   /* السبينر بيلف بلون النص اللي جواه، فبينفع على الكورال وعلى الورق. */
@@ -1187,7 +1192,7 @@
     overflow-y: auto;
     padding: 1.5rem;
     border-radius: var(--radius-sheet);
-    background: var(--color-card);
+    background: var(--color-dialog);
     box-shadow: var(--shadow-card);
   }
 
@@ -1264,13 +1269,13 @@
   }
 
   .toast[data-tone='ok'] {
-    border-inline-start-color: var(--color-round-deep);
+    border-inline-start-color: var(--color-line-strong);
   }
   .toast[data-tone='info'] {
-    border-inline-start-color: var(--color-schedule-deep);
+    border-inline-start-color: var(--color-line-strong);
   }
   .toast[data-tone='warn'] {
-    border-inline-start-color: var(--color-today-deep);
+    border-inline-start-color: var(--color-line-strong);
   }
   .toast[data-tone='error'] {
     border-inline-start-color: var(--color-accent-strong);
@@ -1282,19 +1287,19 @@
     gap: 0.75rem;
     padding: 0.75rem 1rem;
     border-radius: var(--radius-field);
-    background: var(--color-round);
+    background: var(--color-tone-ok);
     color: var(--color-ink);
     font-size: var(--text-caption);
   }
 
   .banner[data-tone='info'] {
-    background: var(--color-schedule);
+    background: var(--color-tone-info);
   }
   .banner[data-tone='warn'] {
-    background: var(--color-today);
+    background: var(--color-tone-warn);
   }
   .banner[data-tone='error'] {
-    background: var(--color-paper-pink);
+    background: var(--color-tone-bad);
   }
   .banner-title {
     font-weight: 700;
@@ -1498,8 +1503,8 @@
   }
 
   .step[data-state='done'] .step-dot {
-    border-color: var(--color-round-deep);
-    background: var(--color-round);
+    border-color: var(--color-line-strong);
+    background: var(--color-tone-ok);
   }
 
   .step[data-state='current'] .step-dot {
@@ -1536,17 +1541,17 @@
     background: var(--color-ink);
   }
 
-  .timeline-item[data-tone='round'] .timeline-dot {
-    background: var(--color-round-deep);
+  .timeline-item[data-tone='ok'] .timeline-dot {
+    background: var(--color-line-strong);
   }
-  .timeline-item[data-tone='schedule'] .timeline-dot {
-    background: var(--color-schedule-deep);
+  .timeline-item[data-tone='info'] .timeline-dot {
+    background: var(--color-line-strong);
   }
-  .timeline-item[data-tone='plan'] .timeline-dot {
-    background: var(--color-plan-deep);
+  .timeline-item[data-tone='neutral'] .timeline-dot {
+    background: var(--color-line-strong);
   }
-  .timeline-item[data-tone='paper'] .timeline-dot {
-    background: var(--color-paper-pink-deep);
+  .timeline-item[data-tone='bad'] .timeline-dot {
+    background: var(--color-line-strong);
   }
 
   .timeline-item::before {
