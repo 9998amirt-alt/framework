@@ -1,0 +1,76 @@
+/*
+ * Layer 2.5 — the page arranges itself from its regions.
+ *
+ * body, header, main, aside, footer. The page says nothing about layout: it
+ * puts an <aside> next to its <main> and the shell becomes two columns, with
+ * the header across the top and the footer across the bottom. Take the <aside>
+ * out and the page is one column again.
+ *
+ * Wide screens only: on a phone the same regions stack, main first, aside under
+ * it. Direction is never written here — the grid follows the page's own
+ * direction, so a right-to-left page puts the content on the right by itself.
+ */
+
+@media (min-width: 60rem) {
+  :where(body:has(> main):has(> aside)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 21rem);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'top    top'
+      'main   side'
+      'bottom bottom';
+    align-content: start;
+    min-block-size: 100dvh;
+  }
+
+  :where(body:has(> main):has(> aside) > header) {
+    grid-area: top;
+  }
+
+  :where(body:has(> main):has(> aside) > main) {
+    grid-area: main;
+    align-self: start;
+  }
+
+  :where(body:has(> main):has(> aside) > aside) {
+    grid-area: side;
+    align-self: start;
+    position: sticky;
+    inset-block-start: var(--space-6);
+  }
+
+  :where(body:has(> main):has(> aside) > footer) {
+    grid-area: bottom;
+  }
+}
+
+/* a side region is a sheet, like any other group of things on the page */
+:where(body > aside) {
+  display: grid;
+  align-content: start;
+  gap: calc(var(--space-4) * var(--density-space));
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+:where(body > aside > h2, body > aside > h3) {
+  font-size: var(--text-base);
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+:where(body > aside) :where(ul) {
+  display: grid;
+  gap: var(--space-2);
+}
+
+@media (max-width: 59.999rem) {
+  :where(body > aside) {
+    margin-inline: var(--page-pad);
+    margin-block-end: var(--space-7);
+  }
+}

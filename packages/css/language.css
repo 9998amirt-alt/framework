@@ -1,13 +1,30 @@
 /*
  * Layer 1.5 — the language the page already declares.
  *
- * One attribute on <html>: lang="ar". Direction, font, the shape of numbers in
- * lists and the side a line starts from all follow from it. Nothing to set up,
- * no class, and no difference in behaviour for lang="en".
+ * One attribute: lang on <html>. Direction, face, the shape of list numbers and
+ * the side a line starts from all follow from it. Nothing to set up, no class,
+ * and no difference in behaviour for lang="en".
  *
- * An explicit dir attribute always wins: every rule here is written :not([dir])
- * so a page that has already decided its direction keeps its decision.
+ * Two rules make it work, and only two:
+ *
+ *   · direction comes from the language, unless the page wrote dir itself —
+ *     every direction rule here is :not([dir]), so a page that has already
+ *     decided keeps its decision;
+ *   · every element that carries a lang attribute is a bidi island. A word of
+ *     one language inside a sentence of another is the only place this matters,
+ *     and isolation is what keeps the word whole: its letters stay joined in
+ *     their own order and the punctuation of the sentence around it does not
+ *     jump to the wrong side.
+ *
+ * The author's part: mark the run with its language — <span lang="ar"> — and
+ * the framework does the rest. No <bdi>, no dir attribute, no class.
  */
+
+/* ─────────────────────────── the island ─────────────────────────── */
+
+:where([lang]) {
+  unicode-bidi: isolate;
+}
 
 /* ─────────────────────────── direction ─────────────────────────── */
 
@@ -15,15 +32,13 @@
   direction: rtl;
 }
 
-/* a run of another script inside a right-to-left page keeps its own direction
-   and is isolated, so a full stop at its end does not jump to the far side */
 :where(:lang(de), :lang(en), :lang(es), :lang(fr), :lang(it), :lang(nl), :lang(pt)):not([dir]) {
   direction: ltr;
-  unicode-bidi: isolate;
 }
 
 /* ─────────────────────────── the face ─────────────────────────── */
 
+/* the page's own voice: what body, headings and everything inherited reads */
 :lang(ar),
 :lang(arc),
 :lang(ckb),
@@ -43,6 +58,17 @@
   --font-body: 'Inter', system-ui, sans-serif;
 }
 
+/* a run of another language inside the page changes face at its own boundary,
+   and only there: an element that declares its own face (code, kbd, pre) keeps
+   it, because :where() adds no weight to this rule */
+:where([lang='ar'], [lang='arc'], [lang='ckb'], [lang='fa'], [lang='ps'], [lang='ur']) {
+  font-family: 'Cairo', system-ui, sans-serif;
+}
+
+:where([lang='de'], [lang='en'], [lang='es'], [lang='fr'], [lang='it'], [lang='nl'], [lang='pt']) {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
 /* ─────────────────────────── numbers ─────────────────────────── */
 
 /* a list is numbered in the digits of its language: ١ ٢ ٣ in Arabic, 1 2 3 in
@@ -58,8 +84,8 @@
 
 /* ─────────────────────────── the small things ─────────────────────────── */
 
-/* Arabic takes its diacritics from the face; the browser must not fake a bold
-   or a slant that the face already draws */
+/* Arabic takes its strokes from the face; the browser must not fake a bold or a
+   slant the face already draws */
 :where(:lang(ar), :lang(fa), :lang(ur)) {
   font-synthesis-weight: none;
   font-synthesis-style: none;
