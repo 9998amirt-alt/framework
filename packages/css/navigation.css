@@ -1,0 +1,216 @@
+/*
+ * Navigation.
+ *
+ * Where something sits decides what it is, so none of this needs a class:
+ *
+ *   a list inside the page header        the main navigation
+ *   an ordered list inside a nav in main a breadcrumb, with drawn separators
+ *   an unordered list inside a nav in main  pagination
+ *   details with a name, in a group      tabs that open one panel at a time
+ *
+ * The tab group is the platform's own exclusive accordion (`<details name>`),
+ * so it is keyboard operable and announced as a disclosure without a line of
+ * JavaScript.
+ */
+
+/* ─────────────────────────── breadcrumb ─────────────────────────── */
+
+:where(main nav ol) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+:where(main nav ol > li) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+}
+
+/* the separator is drawn between items, and never before the first one */
+:where(main nav ol > li + li)::before {
+  content: '';
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+  border-inline-start: 1.5px solid var(--line-2, var(--line-strong));
+  border-block-start: 1.5px solid var(--line-2, var(--line-strong));
+  rotate: -45deg;
+  opacity: 0.7;
+}
+
+:where(main nav ol a) {
+  color: var(--ink-2);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  padding-block: 0.15rem;
+}
+
+:where(main nav ol a:hover) {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+:where(main nav ol [aria-current]) {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ─────────────────────────── pagination ─────────────────────────── */
+
+:where(main nav ul) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(main nav ul > li) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(main nav ul a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.25rem;
+  min-block-size: 2.25rem;
+  padding-inline: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: background-color var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease);
+}
+
+:where(main nav ul a:hover) {
+  color: var(--ink);
+  background: var(--surface-2);
+  border-color: var(--line);
+}
+
+:where(main nav ul a[aria-current='page']) {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent-strong);
+}
+
+/* a link that is not a page number (السابق، التالي) is wider and reads as text */
+:where(main nav ul a[rel='prev'], main nav ul a[rel='next']) {
+  padding-inline: var(--space-3);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+/* an unavailable step is still announced, and cannot be clicked */
+:where(main nav ul a[aria-disabled='true']) {
+  color: var(--ink-3);
+  border-color: transparent;
+  background: none;
+  pointer-events: none;
+  text-decoration: line-through;
+}
+
+:where(main nav ul li[aria-hidden='true']) {
+  color: var(--ink-3);
+  padding-inline: var(--space-1);
+  user-select: none;
+}
+
+/* ─────────────────────────── tabs ─────────────────────────── */
+
+/* a group of named details is a tab set: closed ones are the tab bar, the open
+   one drops to a full-width panel underneath */
+:where(div:has(> details[name])) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0;
+  border-block-end: 1px solid var(--line);
+}
+
+:where(div:has(> details[name]) > details) {
+  border: 0;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+:where(div:has(> details[name]) > details > summary) {
+  position: relative;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink-2);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  white-space: nowrap;
+}
+
+:where(div:has(> details[name]) > details > summary)::after {
+  content: none;
+}
+
+:where(div:has(> details[name]) > details > summary:hover) {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+:where(div:has(> details[name]) > details[open] > summary) {
+  color: var(--ink);
+  background: none;
+}
+
+/* the open tab is marked by a rule under it, not by a box */
+:where(div:has(> details[name]) > details[open] > summary)::before {
+  content: '';
+  position: absolute;
+  inset-inline: var(--space-3);
+  inset-block-end: -1px;
+  block-size: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+}
+
+/* the open tab stays in the bar, and its panel is lifted out of it: with
+   display: contents the panel becomes a row of the wrapper, so it can span the
+   full width under the bar while the tab keeps its place */
+:where(div:has(> details[name]) > details[open]) {
+  display: contents;
+}
+
+:where(div:has(> details[name]) > details[open] > summary) {
+  order: 0;
+}
+
+:where(div:has(> details[name]) > details[open] > summary)::after {
+  content: none;
+}
+
+:where(div:has(> details[name]) > details[open] > :not(summary)) {
+  order: 10;
+  flex: 1 1 100%;
+  padding-block-start: var(--space-5);
+}
+
+/* a phone keeps the bar and lets it scroll rather than wrap into a block */
+@media (max-width: 40rem) {
+  :where(div:has(> details[name]) > details > summary) {
+    padding-inline: var(--space-3);
+  }
+}

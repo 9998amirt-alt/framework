@@ -716,33 +716,59 @@
 
 /* ─────────────────────────── the narrow table ─────────────────────────── */
 
+/* Two narrow-screen treatments, chosen by the markup, not by a class:
+
+   1. a table whose cells name themselves (`td[data-label]`) becomes a stack of
+      cards, one card per row, label above value;
+   2. any other table stays a table. Its header row is the label, so hiding it
+      would strip the meaning from every value below it. It just gets tighter. */
+
 @media (max-width: 40rem) {
-  :where(section:has(> table)) {
-    overflow: visible;
+  :where(thead th, tbody td, tbody th, tfoot td) {
+    padding: var(--space-2) var(--space-2);
   }
 
   :where(table) {
-    border: 0;
-    background: none;
     font-size: var(--text-sm);
   }
 
-  :where(thead) {
+  :where(thead th) {
+    font-size: var(--text-xs);
+  }
+
+  /* a long value wraps instead of pushing the column out of the page, but a
+     word that fits on its own line is never broken in the middle */
+  :where(tbody td) {
+    overflow-wrap: break-word;
+  }
+}
+
+@media (max-width: 40rem) {
+  :where(section:has(> table:has(tbody td[data-label]))) {
+    overflow: visible;
+  }
+
+  :where(table:has(tbody td[data-label])) {
+    border: 0;
+    background: none;
+  }
+
+  :where(table:has(tbody td[data-label])) :where(thead) {
     display: none;
   }
 
-  :where(table, tbody, tfoot, tr, th, td) {
+  :where(table:has(tbody td[data-label])) :where(tbody, tfoot, tr, th, td) {
     display: block;
     inline-size: auto;
   }
 
-  :where(caption) {
+  :where(table:has(tbody td[data-label])) :where(caption) {
     display: block;
     inline-size: 100%;
     padding-block-end: var(--space-2);
   }
 
-  :where(tbody tr) {
+  :where(table:has(tbody td[data-label])) :where(tbody tr) {
     margin-block-end: var(--space-3);
     padding: var(--space-3) var(--space-4);
     background: var(--surface);
@@ -751,26 +777,26 @@
     box-shadow: var(--shadow-card);
   }
 
-  :where(tbody tr:hover) {
+  :where(table:has(tbody td[data-label])) :where(tbody tr:hover) {
     background: var(--surface);
   }
 
-  :where(tbody td, tbody th) {
+  :where(table:has(tbody td[data-label])) :where(tbody td, tbody th) {
     padding: 0;
     border: 0;
   }
 
-  :where(tbody td) {
+  :where(table:has(tbody td[data-label])) :where(tbody td) {
     padding-block-start: var(--space-2);
   }
 
-  :where(tbody th[scope='row']) {
+  :where(table:has(tbody td[data-label])) :where(tbody th[scope='row']) {
     font-size: var(--text-base);
     font-weight: 800;
   }
 
-  /* a cell names itself on a phone; the page adds the label once */
-  :where(tbody td)::before {
+  /* the page writes each label once, in the cell's data-label */
+  :where(table:has(tbody td[data-label])) :where(tbody td[data-label])::before {
     content: attr(data-label);
     display: block;
     min-inline-size: 0;
@@ -780,7 +806,7 @@
     color: var(--ink-3);
   }
 
-  :where(tfoot tr) {
+  :where(table:has(tbody td[data-label])) :where(tfoot tr) {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -790,7 +816,7 @@
     border-radius: var(--radius-lg);
   }
 
-  :where(tfoot td) {
+  :where(table:has(tbody td[data-label])) :where(tfoot td) {
     padding: 0;
     border: 0;
   }

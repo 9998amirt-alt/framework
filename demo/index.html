@@ -210,6 +210,67 @@
         </ul>
       </section>
 
+      <section id="nav" aria-labelledby="nav-title">
+        <header>
+          <h2 id="nav-title">التنقل</h2>
+          <p>
+            مسار وتبويبات وترقيم، كله من عناصر الصفحة نفسها: قايمة مرتّبة جوه nav بتبقى مسار،
+            وقايمة جوه nav في المتن بتبقى ترقيم، وdetails بنفس الاسم بتبقى تبويبات.
+          </p>
+        </header>
+
+        <nav aria-label="مسار الصفحة">
+          <ol>
+            <li><a href="#top">الرئيسية</a></li>
+            <li><a href="#projects">المشاريع</a></li>
+            <li><a href="#nav" aria-current="page">لوحة التحكم</a></li>
+          </ol>
+        </nav>
+
+        <div>
+          <details name="project-view" open>
+            <summary>نظرة عامة</summary>
+            <p>
+              المشروع في مرحلته الثالثة، والتسليم الجاي يوم ١٢ ديسمبر. آخر مراجعة كانت قبل
+              يومين مع فريق المنصة.
+            </p>
+            <dl>
+              <dt>المالك</dt>
+              <dd>فريق المنصة</dd>
+              <dt>المرحلة</dt>
+              <dd>الثالثة من خمس</dd>
+            </dl>
+          </details>
+          <details name="project-view">
+            <summary>الفريق</summary>
+            <ul>
+              <li><span>ليلى حسن</span><small>قائدة المنتج</small></li>
+              <li><span>عمر فتحي</span><small>هندسة الواجهة</small></li>
+              <li><span>سلمى عادل</span><small>التصميم</small></li>
+            </ul>
+          </details>
+          <details name="project-view">
+            <summary>السجل</summary>
+            <ul>
+              <li><span>نُشرت نسخة المراجعة</span><small>١١:٤٠</small></li>
+              <li><span>اتقفلت تذكرة تسجيل الدخول</span><small>١٠:١٥</small></li>
+            </ul>
+          </details>
+        </div>
+
+        <nav aria-label="ترقيم الصفحات">
+          <ul>
+            <li><a href="#nav" rel="prev" aria-disabled="true">السابق</a></li>
+            <li><a href="#nav" aria-current="page">١</a></li>
+            <li><a href="#nav">٢</a></li>
+            <li><a href="#nav">٣</a></li>
+            <li aria-hidden="true">…</li>
+            <li><a href="#nav">١٢</a></li>
+            <li><a href="#nav" rel="next">التالي</a></li>
+          </ul>
+        </nav>
+      </section>
+
       <section aria-labelledby="invoices-title">
         <header>
           <h2 id="invoices-title">الفواتير</h2>

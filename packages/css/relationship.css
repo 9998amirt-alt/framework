@@ -311,6 +311,10 @@
   line-height: var(--leading-tight);
   font-variant-numeric: tabular-nums;
   color: var(--ink);
+  /* an address or an email is a long unbroken value: it wraps inside its
+     column rather than pushing the grid out of the page */
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 
 @media (max-width: 40rem) {
@@ -318,9 +322,11 @@
      card is only as tall as the figures need */
   :where(section > dl) {
     grid-auto-flow: row;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* the label takes what it needs, the value takes the rest: a figure stays a
+       figure, and a long value (an address, an email) keeps its own line */
+    grid-template-columns: auto minmax(0, 1fr);
     grid-template-rows: none;
-    gap: 0;
+    gap: 0 var(--space-4);
     padding: var(--space-4);
   }
 
