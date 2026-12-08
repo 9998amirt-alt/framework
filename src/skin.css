@@ -28,6 +28,11 @@
   --c-line-2: light-dark(#8a8a83, #6a6a72);
   --c-line-3: light-dark(#55554f, #8f8f97);
 
+  /* the three greys, in the order a rule reads them */
+  --line: var(--c-line);
+  --line-strong: var(--c-line-2);
+  --line-stronger: var(--c-line-3);
+
   /* ---- ink ---- */
   --c-ink: light-dark(#111111, #f5f5f5);
   --c-ink-2: light-dark(#4a4a45, #b8b8b4);
@@ -145,6 +150,45 @@
   max-inline-size: none;
 }
 
+/* ── a label and its value: the label holds the start of the line, the value
+   takes the far edge, and the rule between rows runs the whole width of the
+   card, from padding to padding. A line that stops in the middle reads as a
+   mistake, not as a decision ── */
+:where(article, [data-surface]) :where(dl) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  inline-size: 100%;
+  margin: var(--space-4) 0 0;
+  gap: 0;
+}
+
+:where(article, [data-surface]) :where(dl > dt) {
+  display: flex;
+  align-items: center;
+  padding-block: var(--space-3);
+  padding-inline: 0 var(--space-4);
+  border: 0;
+  border-block-start: 1px solid var(--line);
+}
+
+:where(article, [data-surface]) :where(dl > dd) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin: 0;
+  padding-block: var(--space-3);
+  padding-inline: var(--space-4) 0;
+  border: 0;
+  border-block-start: 1px solid var(--line);
+  text-align: end;
+}
+
+/* the description sits on the card's own padding, not on a second one */
+:where(article, [data-surface]) > :where(p) {
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
 /* ── a section header is a rule on the sheet, not a floating title ── */
 :where(main > section > h2, main > section > h3) {
   padding-block-end: var(--space-2);
@@ -156,7 +200,7 @@
        select,
        textarea) {
   background: var(--surface);
-  border: 1px solid var(--line-2);
+  border: 1px solid var(--line-strong);
   border-radius: 0;
 }
 
@@ -187,16 +231,26 @@
     linear-gradient(var(--signal), var(--signal));
 }
 
-/* ── a quiet button is an outline, not a grey slab ── */
-:where(button[data-variant='quiet'], button[data-variant='ghost']) {
+/* ── a quiet button is an outline, not a grey slab; a disabled one is a
+   hairline and a muted label, not a filled block ── */
+button[data-variant='quiet'],
+button[data-variant='ghost'] {
   background: transparent;
-  border: 1px solid var(--line-2);
+  border: 1px solid var(--line-strong);
   color: var(--ink);
 }
 
-:where(button[data-variant='quiet'], button[data-variant='ghost']):hover {
+button[data-variant='quiet']:hover,
+button[data-variant='ghost']:hover {
   border-color: var(--signal);
   color: var(--signal);
+}
+
+button:disabled,
+button[aria-disabled='true'] {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink-3);
 }
 
 /* ── depth: a hairline, not a shadow ── */
@@ -210,10 +264,16 @@
 }
 
 /* ── the signal, in the three places it is allowed: focus, selection,
-   progress ── */
-:where(:focus-visible) {
-  outline: 2px solid var(--focus);
+   progress. A focus ring is a line, so it is an outline and not a blur ── */
+:is(input, select, textarea, button, a[href], summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--signal);
   outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* nothing in this drawing lifts off the sheet */
+:where(button, [type='submit'], [type='button'], [type='reset'], [type='file']) {
+  box-shadow: none;
 }
 
 :where(thead th) {

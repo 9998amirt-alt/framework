@@ -34,6 +34,7 @@ const VOCABULARY = {
   'data-close': ['button'],
   'data-avatar': ['round', 'square'],
   'data-list': ['structured', 'contained', 'timeline'],
+  'data-variant': ['quiet', 'ghost', 'danger'],
   'data-calendar': ['month'],
   'data-carousel': ['inline'],
   'data-skeleton': ['line', 'block', 'circle'],
