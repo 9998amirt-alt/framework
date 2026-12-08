@@ -36,7 +36,7 @@ export function ChoiceRow({
       disabled={disabled}
       onClick={onSelect}
       data-selected={selected ? 'true' : undefined}
-      className="flex w-full items-center gap-3 rounded-field border-2 border-transparent bg-surface p-3 text-start transition-[border-color,background-color] duration-move data-[selected]:border-accent-strong disabled:opacity-40"
+      className="flex w-full items-center gap-3 rounded-field border-2 border-transparent bg-surface p-3 text-start transition-colors duration-move border-when-selected disabled:opacity-40"
     >
       <span className="grid flex-1 gap-0.5">
         <span className="flex items-center gap-2">
@@ -50,7 +50,7 @@ export function ChoiceRow({
       </span>
       <span
         aria-hidden="true"
-        className="grid size-6 shrink-0 place-items-center rounded-pill border-2 border-track data-[on]:border-accent-strong"
+        className="grid size-6 shrink-0 place-items-center rounded-pill border-2 border-track border-when-on"
         data-on={selected ? 'true' : undefined}
       >
         {selected ? <span className="size-3 rounded-pill bg-accent-strong" /> : null}

@@ -197,7 +197,7 @@ export default function FrameworkPage() {
   ];
 
   return (
-    <main className="mx-auto grid min-h-dvh max-w-[90rem] gap-10 bg-desk px-4 py-8 sm:px-8">
+    <main className="mx-auto grid min-h-dvh max-w-page gap-10 bg-desk px-4 py-8 sm:px-8">
       <header className="grid gap-4">
         <div className="flex items-center gap-3">
           <span className="tile size-11 rounded-field bg-accent-strong text-ink-on-accent">

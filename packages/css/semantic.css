@@ -1,0 +1,162 @@
+/*
+ * The semantic layer, as plain custom properties.
+ *
+ * This is the file that lets the framework work with no build step: the four
+ * identity files define the raw palette, and this file gives those values the
+ * names a component is allowed to read. Every component class in
+ * components.css reads from here and nowhere else.
+ */
+:root {
+
+  /* The palette, exactly as the boards print it. */
+  --color-desk: var(--c-canvas);
+  --color-paper: var(--c-surface);
+  /* The card is the floor's own colour: #FFFBF5 on #FFFBF5, and the only thing
+     that separates a card from the screen is its shadow. White is not a surface
+     in this identity; it shows up inside the coloured cards (a pill, a switch
+     knob), never as a surface of its own. */
+  --color-card: var(--c-raise);
+  /* The fields, and the login floor, are one step deeper than the card, as the
+     identity draws them: field #FBF6EE, card #FFFBF5. A field therefore sits
+     inside the card, it does not float on it. */
+  --color-surface: var(--c-surface-2);
+  --color-surface-sidebar: var(--c-surface-2);
+  /* A third step for the layers the gallery needs: the raised card, and the
+     well a sample sits in. Names stay the same in every identity. */
+  --color-surface-raised: var(--c-raise);
+  --color-surface-sunken: var(--c-surface-3);
+  /* A dialog sits above the card, and warm draws it one step lighter. */
+  --color-dialog: var(--c-dialog, var(--c-raise));
+  --color-ink: var(--c-ink);
+  /* Text and icons on the coral. The identity ink reads 4.32:1 on the strong
+     coral, under the 4.5:1 a 13px label needs, so the coral keeps its exact hex
+     and the ink on top of it goes one step deeper: 5.06:1. */
+  --color-ink-on-accent: var(--c-accent-ink);
+  --color-accent: var(--c-accent);
+  --color-accent-strong: var(--c-accent-2);
+  /* Six status tones: a soft surface for a card or a badge, and the strong
+     version of the same hue for a progress fill or an edge. The hue comes from
+     the identity's own status colours, so the six stay distinct in all four. */
+  --color-tone-ok: var(--c-ok-soft);
+  --color-tone-warn: var(--c-warn-soft);
+  --color-tone-bad: var(--c-bad-soft);
+  --color-tone-accent: var(--c-accent-soft);
+  --color-tone-info: var(--c-surface-3);
+  --color-tone-neutral: var(--c-surface-2);
+  --color-tone-ok-ink: var(--c-ok);
+  --color-tone-warn-ink: var(--c-warn);
+  --color-tone-bad-ink: var(--c-bad);
+  --color-tone-accent-ink: var(--c-accent);
+  --color-tone-info-ink: var(--c-ink-2);
+  --color-tone-neutral-ink: var(--c-ink-2);
+  /* The stronger line: a card's 6px bottom edge, a toast's start border. */
+  --color-line-strong: var(--c-line-2);
+
+  /* Measured from the boards: the separator inside a card, and its border. */
+  --color-ink-muted: var(--c-ink-2);
+  /* Faint text is the quietest tier and still has to be readable: at #BAB4B9 it
+     sat at 1.97:1 on the paper and 1.72:1 on the desk. #6F6774 reads 5.27 on the
+     paper, 4.60 on the desk and 4.84 on the sidebar, all past 4.5:1. */
+  --color-ink-faint: var(--c-ink-3);
+  /* Quiet text that lands on a toned card instead of on paper. The two tiers
+     above are measured against paper, the desk and the sidebar; on a coloured
+     card they fall under 4.5:1. This value was measured on all six tones of the
+     warm identity and clears 4.5:1 on each, from 4.64 at the lightest to 5.87
+     at the strongest. */
+  --color-chip-ink: var(--c-ink-2);
+  --color-hairline: var(--c-line);
+  --color-card-border: var(--c-line);
+  --color-track: var(--c-bar-track);
+
+  /* Type: one family for everything. Headings ask for 800, text for 400-700. */
+  --font-title: var(--font-cairo);
+  --font-body: var(--font-cairo);
+
+  --text-display: var(--fs-display);
+  --text-display--line-height: 1.2;
+  --text-display--font-weight: 800;
+  --text-heading: var(--fs-display);
+  --text-heading--line-height: 1.25;
+  --text-heading--font-weight: 700;
+  --text-subheading: var(--fs-h2);
+  --text-subheading--line-height: 1.4;
+  --text-subheading--font-weight: 700;
+  --text-body: var(--fs-body);
+  --text-body--line-height: 1.6;
+  --text-caption: var(--fs-sm);
+  --text-caption--line-height: 1.5;
+
+  /* Geometry, exactly page 4: field 14, card 22, sheet 32, pill 999. */
+  --radius-field: var(--ctl-r);
+  --radius-card: var(--r-lg);
+  --radius-sheet: var(--r-xl);
+  --radius-pill: var(--r-pill);
+
+  /* The collapsed sidebar: 80px, an icon rail. Named because it is a measured
+     width from the review, not a guess a component makes. */
+  --rail-width: 5rem;
+
+  /* The page column the boards draw on: 1440 wide. */
+  --container-page: 90rem;
+
+  /* The reading column inside the shell: 864 wide, centred between the
+     sidebar and the edge. A screen that stretches to 1440 puts one date at
+     each end of the monitor. */
+  --container-content: 54rem;
+
+  /* The soft drop under a card. A coloured card adds its own 6px deeper edge. */
+  /* Three layers, not one: a hairline of contact, a soft lift, and the wide
+     ambient that makes the sheet read as paper on a desk rather than a box. */
+  --shadow-card:
+    0 1px 1px rgb(36 27 46 / 0.05),
+    0 6px 12px -6px rgb(36 27 46 / 0.12),
+    0 22px 40px -22px rgb(36 27 46 / 0.22);
+  --shadow-raised:
+    0 1px 1px rgb(36 27 46 / 0.04),
+    0 10px 20px -12px rgb(36 27 46 / 0.16),
+    0 32px 60px -32px rgb(36 27 46 / 0.28);
+  --shadow-pill:
+    0 1px 1px rgb(36 27 46 / 0.08),
+    0 8px 16px -10px rgb(36 27 46 / 0.22);
+  --shadow-fab:
+    0 2px 4px rgb(150 48 26 / 0.18),
+    0 12px 24px -8px rgb(150 48 26 / 0.4);
+  --shadow-sunken: inset 0 1px 2px rgb(36 27 46 / 0.07);
+
+  /* 280ms, overshoot 6. */
+  --ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-move: 280ms;
+
+  /* Control geometry, named here so no component carries the number: 54px is
+     the identity's control (button, field), 44px the dense one a table row or a
+     toolbar uses, and 20px the icon it draws inside them. */
+  --size-control: var(--ctl-h-lg);
+  --size-control-sm: var(--ctl-h);
+  --size-icon: 1.25rem;
+  --size-textarea: 7rem;
+  --size-avatar-sm: 1.75rem;
+  --size-avatar: 2.25rem;
+  --size-avatar-lg: 3rem;
+
+  /* The one width each layer takes: a menu, a dialog, a toast. */
+  --size-menu: 17rem;
+  --size-dialog: 30rem;
+  --size-toast: 26rem;
+
+  /* Density: the height of a row and a control, and the gaps between them. One
+     identity can be tight and another airy without a component knowing. */
+  --density-row: var(--row-h);
+  --density-control: var(--ctl-h);
+  --density-control-sm: var(--ctl-h-sm);
+  --density-control-lg: var(--ctl-h-lg);
+  --density-gap: var(--gap);
+  --density-pad: var(--pad);
+
+  /* Motion: two durations and one curve, so a calm identity and a snappy one
+     differ by their variables and not by their markup. */
+  --motion-fast: var(--dur-1);
+  --motion-base: var(--dur-2);
+  --motion-ease: var(--ease);
+  /* The focus ring is the identity's own ink, so it is visible on every surface. */
+  --color-focus: var(--c-focus);
+}

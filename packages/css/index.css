@@ -1,0 +1,10 @@
+/*
+ * One file to include. Swap the first line for another identity and the whole
+ * page changes shape: the components never name a colour of their own.
+ */
+@import './tokens/warm.css';
+@import './fonts.css';
+@import './semantic.css';
+@import './base.css';
+@import './components.css';
+@import './atoms.css';

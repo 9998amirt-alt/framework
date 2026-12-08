@@ -1,11 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-import '@/packages/css/tokens/warm.css';
-import '@/packages/css/tokens/glass.css';
-import '@/packages/css/tokens/neon.css';
-import '@/packages/css/tokens/swiss.css';
-import '@/packages/css/fonts.css';
 import './globals.css';
 
 export const metadata: Metadata = {

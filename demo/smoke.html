@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="warm">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ملف واحد، من غير build</title>
+    <!-- The whole framework: one stylesheet, no JavaScript, no build step. -->
+    <link rel="stylesheet" href="../packages/css/index.css" />
+    <style>
+      .page {
+        max-inline-size: var(--container-content);
+        margin-inline: auto;
+        padding: 2rem 1rem;
+        display: grid;
+        gap: 1.5rem;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="row">
+        <span class="tile size-11 rounded-field bg-accent-strong text-ink-on-accent">f</span>
+        <div>
+          <h1 class="font-title text-heading">ملف واحد، من غير build</h1>
+          <p class="text-caption text-ink-muted">
+            الصفحة دي مش بتستورد حاجة غير packages/css/index.css. مفيش JavaScript ومفيش bundler.
+          </p>
+        </div>
+      </header>
+
+      <section class="card grid gap-4">
+        <div class="row">
+          <button class="btn btn-primary" type="button">إجراء أساسي</button>
+          <button class="btn btn-quiet" type="button">إجراء ثانوي</button>
+          <button class="btn btn-ghost" type="button">إلغاء</button>
+          <span class="chip">فلتر</span>
+          <span class="pill">وسم</span>
+        </div>
+
+        <div class="grid gap-3">
+          <label class="field-label" for="name">الاسم</label>
+          <input class="input" id="name" placeholder="اكتب الاسم" />
+          <span class="text-caption text-ink-muted">حقل بنفس التوكنات، RTL من غير أي تعديل.</span>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>المشروع</th>
+              <th>الفريق</th>
+              <th>الحالة</th>
+              <th class="num">الأسبوع</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>الواجهة</td>
+              <td>فريق المنصة</td>
+              <td><span class="pill">جاري</span></td>
+              <td class="num">١٢</td>
+            </tr>
+            <tr>
+              <td>التطبيق</td>
+              <td>فريق الجوال</td>
+              <td><span class="pill">قادم</span></td>
+              <td class="num">١٢</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>
