@@ -1,10 +1,13 @@
 /*
  * The contrast gate.
  *
- * Every colour pair the framework actually paints is measured here, and the
- * build fails if one drops under its floor: 4.5:1 for text, 3:1 for a control
- * edge or a focus ring. It reads the values out of theme.css, so changing a
- * colour cannot skip the check.
+ * Every colour pair the framework actually paints is measured here, in both
+ * colour schemes, and the build fails if one drops under its floor: 4.5:1 for
+ * text, 3:1 for a control edge or a focus ring.
+ *
+ * It reads the values out of theme.css. A token written as
+ * light-dark(light, dark) is measured twice, once per side, so a colour cannot
+ * be added to one mode and forgotten in the other.
  *
  *   node scripts/check-contrast.mjs
  */
@@ -14,9 +17,21 @@ import { readFile } from 'node:fs/promises';
 const themePath = new URL('../packages/css/theme.css', import.meta.url);
 const css = await readFile(themePath, 'utf8');
 
-const values = new Map();
-for (const match of css.matchAll(/(--c-[a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\s*;/g)) {
-  values.set(match[1], match[2]);
+const HEX = /#[0-9a-fA-F]{3,8}/;
+
+/** name -> { light, dark }; a token with one value has the same in both modes */
+const tokens = new Map();
+
+for (const match of css.matchAll(/(--c-[a-z0-9-]+)\s*:\s*([^;]+);/g)) {
+  const [, name, raw] = match;
+  const value = raw.trim();
+  const pair = value.match(/^light-dark\(\s*(#[0-9a-fA-F]{3,8})\s*,\s*(#[0-9a-fA-F]{3,8})\s*\)$/);
+  if (pair) {
+    tokens.set(name, { light: pair[1], dark: pair[2] });
+    continue;
+  }
+  const single = value.match(/^(#[0-9a-fA-F]{3,8})$/);
+  if (single) tokens.set(name, { light: single[1], dark: single[1] });
 }
 
 function toRgb(hex) {
@@ -75,24 +90,27 @@ const PAIRS = [
 const results = [];
 let failed = 0;
 
-for (const [fg, bg, floor, label] of PAIRS) {
-  const foreground = values.get(fg);
-  const background = values.get(bg);
-  if (foreground === undefined || background === undefined) {
-    console.error(`missing token: ${foreground === undefined ? fg : bg}`);
-    failed += 1;
-    continue;
+for (const mode of ['light', 'dark']) {
+  for (const [fg, bg, floor, label] of PAIRS) {
+    const foreground = tokens.get(fg)?.[mode];
+    const background = tokens.get(bg)?.[mode];
+    if (foreground === undefined || background === undefined) {
+      console.error(`missing token (${mode}): ${foreground === undefined ? fg : bg}`);
+      failed += 1;
+      continue;
+    }
+    const value = ratio(foreground, background);
+    const pass = value >= floor;
+    if (!pass) failed += 1;
+    results.push({ mode, label, fg: foreground, bg: background, value, floor, pass });
   }
-  const value = ratio(foreground, background);
-  const pass = value >= floor;
-  if (!pass) failed += 1;
-  results.push({ label, fg: foreground, bg: background, value, floor, pass });
 }
 
-const width = Math.max(...results.map((r) => r.label.length));
+const width = Math.max(...results.map((r) => r.label.length + r.mode.length + 1));
 for (const r of results) {
+  const name = `${r.mode} ${r.label}`;
   console.log(
-    `${r.pass ? 'ok  ' : 'FAIL'}  ${r.label.padEnd(width)}  ${r.fg} on ${r.bg}  ${r.value.toFixed(2)}:1  (floor ${r.floor})`,
+    `${r.pass ? 'ok  ' : 'FAIL'}  ${name.padEnd(width)}  ${r.fg} on ${r.bg}  ${r.value.toFixed(2)}:1  (floor ${r.floor})`,
   );
 }
 
@@ -101,4 +119,4 @@ if (failed > 0) {
   process.exit(1);
 }
 
-console.log(`\nContrast: ${results.length} pairs, all at or above their floor.`);
+console.log(`\nContrast: ${results.length} pairs in both schemes, all at or above their floor.`);

@@ -16,7 +16,9 @@
 }
 
 @media print {
+  /* paper has one side: the light palette, whatever the screen is set to */
   :where(html) {
+    color-scheme: light;
     font-size: 10.5pt;
   }
 

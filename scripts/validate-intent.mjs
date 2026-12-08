@@ -16,6 +16,22 @@ const VOCABULARY = {
   'data-tone': ['ok', 'warn', 'bad', 'info', 'accent', 'quiet'],
   'data-density': ['compact', 'comfortable', 'spacious'],
   'data-state': ['empty', 'error', 'partial'],
+
+  // foundations: the layout primitives (packages/css/foundations.css)
+  'data-layout': ['stack', 'cluster', 'grid', 'split', 'center', 'bleed'],
+  'data-columns': ['2', '3', '4', '5'],
+  'data-center': ['both', 'inline', 'overlay'],
+  'data-ratio': ['square', '4/3', '3/2', '16/9', '21/9'],
+  'data-scroll': ['x', 'y'],
+  'data-resize': ['inline', 'block'],
+  'data-affix': ['top', 'bottom'],
+  'data-elevation': ['0', '1', '2', '3'],
+  'data-theme': ['light', 'dark'],
+
+  // inputs: one size scale, and controls that are one control
+  'data-size': ['sm', 'lg'],
+  'data-group': ['join', 'split', 'otp'],
+  'data-dial': ['corner'],
 };
 
 const ROOTS = ['demo', 'app', 'packages/react'];

@@ -1,0 +1,252 @@
+/*
+ * Inputs.
+ *
+ * Buttons and fields, the part of the framework a person touches. Nothing here
+ * invents a control: a button is a <button>, a field is an <input> of the right
+ * type, and the platform already knows what that means — a numeric keypad, a
+ * date wheel, a colour picker, a validation message, a disabled state.
+ *
+ * The layer adds three things and no more:
+ *
+ *   data-size    sm | lg                        one control size scale
+ *   data-group   join | split | otp             controls that are one control
+ *   the native attribute that already means the thing
+ *       type="email|url|tel|number|password"    the keyboard and the check
+ *       inputmode="decimal|numeric"             money, phone, a code
+ *       pattern                                 a mask
+ *       rows="1"                                a textarea that grows as you type
+ *       aria-pressed                            a toggle button
+ *
+ * Four input components in the reference list need a script for their
+ * behaviour and are documented as a shape plus a described behaviour rather
+ * than dropped: password reveal, a formatted money field, a phone field and a
+ * mask. The shape is here; the script is the application's.
+ */
+
+/* ─────────────────────────── size ─────────────────────────── */
+
+:where([data-size='sm']) {
+  --control-h: 2.25rem;
+  --control-px: 0.625rem;
+  font-size: var(--text-sm);
+}
+
+:where([data-size='lg']) {
+  --control-h: 3.25rem;
+  --control-px: 1.125rem;
+  font-size: var(--text-lg);
+}
+
+/* ─────────────────────────── toggle button ─────────────────────────── */
+
+/* a button that keeps a state says so with aria-pressed, and the browser
+   announces it: nothing here is decoration */
+:where(button[aria-pressed]) {
+  background: var(--surface);
+  color: var(--ink-2);
+  border-color: var(--line-strong);
+  box-shadow: none;
+}
+
+:where(button[aria-pressed]:hover) {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+:where(button[aria-pressed='true']) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+:where(button[aria-pressed='true']:hover) {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+/* ─────────────────────────── groups ─────────────────────────── */
+
+/* join: consecutive controls become one control with shared edges */
+:where([data-group='join']) {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0;
+  vertical-align: middle;
+  max-inline-size: 100%;
+}
+
+:where([data-group='join'] > :where(button, a, input)) {
+  border-radius: 0;
+  position: relative;
+}
+
+:where([data-group='join'] > :where(button, a, input) + :where(button, a, input)) {
+  margin-inline-start: -1px;
+}
+
+:where([data-group='join'] > :where(button, a, input):first-child) {
+  border-start-start-radius: var(--control-radius);
+  border-end-start-radius: var(--control-radius);
+}
+
+:where([data-group='join'] > :where(button, a, input):last-child) {
+  border-start-end-radius: var(--control-radius);
+  border-end-end-radius: var(--control-radius);
+}
+
+/* the focused one has to sit above its neighbour, or its ring is clipped */
+:where([data-group='join'] > :where(button, a, input):hover),
+:where([data-group='join'] > :where(button, a, input):focus-visible) {
+  z-index: 1;
+}
+
+/* split: one action, and a caret that opens the rest of it */
+:where([data-group='split']) {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0;
+  vertical-align: middle;
+}
+
+:where([data-group='split'] > :where(button, a)) {
+  border-radius: 0;
+}
+
+:where([data-group='split'] > :where(button, a):first-child) {
+  border-start-start-radius: var(--control-radius);
+  border-end-start-radius: var(--control-radius);
+}
+
+:where([data-group='split'] > :where(button, a):last-child) {
+  border-start-end-radius: var(--control-radius);
+  border-end-end-radius: var(--control-radius);
+  margin-inline-start: -1px;
+  padding-inline: var(--space-2);
+}
+
+/* otp: a code, one digit per box. The boxes stay left to right even on an
+   Arabic page, because a code is a number and numbers do not mirror. */
+:where([data-group='otp']) {
+  display: flex;
+  gap: var(--space-2);
+  direction: ltr;
+  max-inline-size: 100%;
+}
+
+:where([data-group='otp'] input) {
+  inline-size: 3rem;
+  padding-inline: 0;
+  text-align: center;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─────────────────────────── speed dial ─────────────────────────── */
+
+/* a details in the corner of the page: the summary is the button, the list is
+   what it opens, and the platform does the opening */
+:where(details[data-dial='corner']) {
+  position: fixed;
+  inset-block-end: var(--space-5);
+  inset-inline-end: var(--space-5);
+  z-index: 30;
+}
+
+:where(details[data-dial='corner'] > summary) {
+  display: grid;
+  place-items: center;
+  inline-size: var(--control-h);
+  block-size: var(--control-h);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--elevation-2);
+  cursor: pointer;
+}
+
+:where(details[data-dial='corner'] > summary)::-webkit-details-marker {
+  display: none;
+}
+
+:where(details[data-dial='corner'] > summary)::after {
+  content: none;
+}
+
+:where(details[data-dial='corner'][open] > summary) {
+  background: var(--accent-strong);
+}
+
+:where(details[data-dial='corner'] > :where(ul, menu, ol)) {
+  position: absolute;
+  inset-block-end: calc(100% + var(--space-3));
+  inset-inline-end: 0;
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 11rem;
+  margin: 0;
+  padding: var(--space-2);
+  list-style: none;
+  background: var(--raise);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-2);
+}
+
+:where(details[data-dial='corner'] > :where(ul, menu, ol) a) {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: var(--text-sm);
+}
+
+:where(details[data-dial='corner'] > :where(ul, menu, ol) a:hover) {
+  background: var(--surface-2);
+}
+
+/* ─────────────────────────── fields ─────────────────────────── */
+
+/* a textarea that grows: the platform sizes it to its content, and the author
+   says so with the rows it starts at */
+:where(textarea[rows='1']) {
+  field-sizing: content;
+  min-block-size: var(--control-h);
+  max-block-size: 40vh;
+  resize: none;
+}
+
+/* numbers line up, and the stepper is a control the person can hit */
+:where(input[type='number']) {
+  font-variant-numeric: tabular-nums;
+}
+
+:where(input[type='number'])::-webkit-inner-spin-button {
+  opacity: 1;
+  block-size: 1.5em;
+  cursor: pointer;
+}
+
+/* a code, a phone number and a card number are read digit by digit */
+:where(input[inputmode='numeric'], input[inputmode='decimal'], input[type='tel']) {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+/* an address is left to right even on a right-to-left page: it is a string the
+   network reads, not a sentence a person reads */
+:where(input[type='email'], input[type='url']) {
+  direction: ltr;
+  text-align: start;
+}
+
+/* the field that is the point of the page: a search box, a code, a name */
+:where(form > input:only-of-type, form > textarea:only-of-type) {
+  --control-h: 3.25rem;
+  font-size: var(--text-lg);
+}

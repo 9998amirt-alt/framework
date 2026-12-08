@@ -12,38 +12,42 @@
  */
 
 :root {
-  color-scheme: light;
+  /* Both modes live in one declaration: light-dark() picks the side that
+     color-scheme asks for, so a token cannot exist in one mode and be missing
+     in the other, and the contrast gate measures both sides on every build.
+     The system decides by default; data-theme on <html> overrides it. */
+  color-scheme: light dark;
 
   /* ---- surfaces: near-white, and one step of grey for anything recessed ---- */
-  --c-canvas: #f7f7f8;
+  --c-canvas: light-dark(#f7f7f8, #0b0b0d);
   --c-canvas-image: none;
-  --c-surface: #ffffff;
-  --c-surface-2: #f7f7f8;
-  --c-surface-3: #efeff1;
-  --c-raise: #ffffff;
-  --c-line: #ececef;
-  --c-line-2: #8b8b94;
+  --c-surface: light-dark(#ffffff, #141417);
+  --c-surface-2: light-dark(#f7f7f8, #1a1a1f);
+  --c-surface-3: light-dark(#efeff1, #232329);
+  --c-raise: light-dark(#ffffff, #1a1a1f);
+  --c-line: light-dark(#ececef, #2a2a31);
+  --c-line-2: light-dark(#8b8b94, #8a8a95);
 
   /* ---- ink: near-black, and two greys that still clear 4.5:1 ---- */
-  --c-ink: #0a0a0b;
-  --c-ink-2: #52525b;
-  --c-ink-3: #71717a;
-  --c-on-ink: #ffffff;
+  --c-ink: light-dark(#0a0a0b, #f4f4f6);
+  --c-ink-2: light-dark(#52525b, #b4b4be);
+  --c-ink-3: light-dark(#71717a, #9a9aa4);
+  --c-on-ink: light-dark(#ffffff, #0a0a0b);
 
   /* ---- one accent, and three status colours that are not the accent ---- */
-  --c-accent: #2563eb;
-  --c-accent-2: #1d4ed8;
-  --c-accent-ink: #ffffff;
-  --c-accent-soft: #eef2ff;
-  --c-ok: #15803d;
-  --c-ok-soft: #f0fdf4;
-  --c-warn: #b45309;
-  --c-warn-soft: #fffbeb;
-  --c-bad: #b91c1c;
-  --c-bad-soft: #fef2f2;
-  --c-focus: #2563eb;
-  --c-row-hover: #fafafa;
-  --c-scrim: rgb(9 9 11 / 0.45);
+  --c-accent: light-dark(#2563eb, #3b82f6);
+  --c-accent-2: light-dark(#1d4ed8, #60a5fa);
+  --c-accent-ink: light-dark(#ffffff, #0a0a0b);
+  --c-accent-soft: light-dark(#eef2ff, #16233b);
+  --c-ok: light-dark(#15803d, #4ade80);
+  --c-ok-soft: light-dark(#f0fdf4, #10231a);
+  --c-warn: light-dark(#b45309, #fbbf24);
+  --c-warn-soft: light-dark(#fffbeb, #2a1f0d);
+  --c-bad: light-dark(#b91c1c, #f87171);
+  --c-bad-soft: light-dark(#fef2f2, #2a1414);
+  --c-focus: light-dark(#2563eb, #60a5fa);
+  --c-row-hover: light-dark(#fafafa, #1c1c22);
+  --c-scrim: light-dark(rgb(9 9 11 / 0.45), rgb(0 0 0 / 0.62));
 
   /* ---- the semantic layer a rule is allowed to read ---- */
   --surface: var(--c-surface);
@@ -115,25 +119,63 @@
   --control-px: 0.875rem;
   --control-radius: var(--radius-md);
 
-  /* ---- depth: a hairline of contact, a lift, and the wide ambient ---- */
+  /* ---- depth: three steps, and the dark side needs a wider ambient because a
+     shadow on a near-black page reads as nothing ---- */
   --shadow-card:
-    0 1px 2px rgb(9 9 11 / 0.04), 0 1px 1px rgb(9 9 11 / 0.03),
-    0 8px 24px -16px rgb(9 9 11 / 0.18);
+    0 1px 2px light-dark(rgb(9 9 11 / 0.04), rgb(0 0 0 / 0.4)),
+    0 1px 1px light-dark(rgb(9 9 11 / 0.03), rgb(0 0 0 / 0.3)),
+    0 8px 24px -16px light-dark(rgb(9 9 11 / 0.18), rgb(0 0 0 / 0.5));
   --shadow-pop:
-    0 1px 2px rgb(9 9 11 / 0.06), 0 12px 32px -8px rgb(9 9 11 / 0.16),
-    0 32px 64px -32px rgb(9 9 11 / 0.24);
+    0 1px 2px light-dark(rgb(9 9 11 / 0.06), rgb(0 0 0 / 0.5)),
+    0 12px 32px -8px light-dark(rgb(9 9 11 / 0.16), rgb(0 0 0 / 0.45)),
+    0 32px 64px -32px light-dark(rgb(9 9 11 / 0.24), rgb(0 0 0 / 0.6));
+  /* elevation is a level, not a shadow: 1 sits on the page, 2 floats over it,
+     3 is a surface the page is behind (a dialog, a popover) */
+  --elevation-1: var(--shadow-card);
+  --elevation-2: var(--shadow-pop);
+  --elevation-3: var(--shadow-pop);
 
   /* ---- measure: the reading column, and the page ---- */
   --measure: 68ch;
   --page-max: 78rem;
   --page-pad: clamp(1rem, 4vw, 2.5rem);
 
-  /* ---- motion: two durations and one curve ---- */
+  /* ---- the breakpoints, written here so they are one decision and not a
+     number repeated in forty media queries. CSS cannot read a custom property
+     inside @media, so these are the documented values every rule uses:
+       30rem  a phone that is a phone
+       40rem  a phone turned sideways, or a small tablet
+       48rem  a tablet
+       60rem  two regions can sit side by side
+       72rem  a desk that can carry a third column ---- */
+  --bp-phone: 30rem;
+  --bp-phone-wide: 40rem;
+  --bp-tablet: 48rem;
+  --bp-split: 60rem;
+  --bp-desk: 72rem;
+
+  /* ---- motion: two durations and one curve, and a third duration for the
+     things that move a whole region ---- */
   --motion-fast: 140ms;
   --motion-base: 240ms;
+  --motion-slow: 420ms;
   --motion-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --motion-ease-in: cubic-bezier(0.4, 0, 1, 1);
 
   /* ---- density: one number per region, and the rhythm follows it ---- */
   --density-space: 1;
   --density-row: 3rem;
+
+  /* ---- icons: one size, and everything follows it ---- */
+  --icon-size: 1.25em;
+  --icon-stroke: 1.75;
+}
+
+/* the author can force a side; the tokens follow without a second palette */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }

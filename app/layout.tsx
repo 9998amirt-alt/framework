@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { readonly children: ReactNode }) {
   return (
-    <html lang="ar" dir="rtl" data-theme="warm">
+    <html lang="ar" dir="rtl" data-theme="light">
       <body>{children}</body>
     </html>
   );

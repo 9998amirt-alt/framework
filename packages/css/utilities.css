@@ -1,0 +1,82 @@
+/*
+ * The optional utility layer.
+ *
+ * The promise of this framework is zero classes: a page links index.css and
+ * works. This file is the one documented exception, and it is deliberately not
+ * imported by index.css — a page that wants it links it as a second sheet:
+ *
+ *   <link rel="stylesheet" href="framework.css">
+ *   <link rel="stylesheet" href="utilities.css">
+ *
+ * Use it for the exception, not for the layout. If a page needs a utility in
+ * more than a few places, that is the framework telling you the pattern belongs
+ * in the layer above, as an attribute, where every page gets it.
+ *
+ * Every class here is one property, prefixed .u-, and the list is closed.
+ */
+
+/* ---- spacing: one number from the scale, never a hand-written value ---- */
+.u-gap-1 { gap: var(--space-1); }
+.u-gap-2 { gap: var(--space-2); }
+.u-gap-3 { gap: var(--space-3); }
+.u-gap-4 { gap: var(--space-4); }
+.u-gap-6 { gap: var(--space-6); }
+
+.u-pad-0 { padding: 0; }
+.u-pad-2 { padding: var(--space-2); }
+.u-pad-4 { padding: var(--space-4); }
+.u-pad-6 { padding: var(--space-6); }
+
+.u-mt-0 { margin-block-start: 0; }
+.u-mt-4 { margin-block-start: var(--space-4); }
+.u-mt-6 { margin-block-start: var(--space-6); }
+.u-mb-0 { margin-block-end: 0; }
+
+/* ---- text ---- */
+.u-text-xs { font-size: var(--text-xs); }
+.u-text-sm { font-size: var(--text-sm); }
+.u-text-lg { font-size: var(--text-lg); }
+.u-bold { font-weight: 700; }
+.u-num { font-variant-numeric: tabular-nums; }
+.u-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.u-measure { max-inline-size: var(--measure); }
+
+/* ---- colour: the semantic tokens, never a raw value ---- */
+.u-ink { color: var(--ink); }
+.u-ink-2 { color: var(--ink-2); }
+.u-ink-3 { color: var(--ink-3); }
+.u-accent { color: var(--accent-strong); }
+.u-bad { color: var(--bad); }
+.u-surface { background: var(--surface); }
+
+/* ---- shape and depth ---- */
+.u-radius-sm { border-radius: var(--radius-sm); }
+.u-radius-lg { border-radius: var(--radius-lg); }
+.u-pill { border-radius: var(--radius-pill); }
+.u-flat { box-shadow: none; }
+.u-raise { box-shadow: var(--elevation-2); }
+
+/* ---- placement ---- */
+.u-center { display: grid; place-items: center; }
+.u-start { align-self: start; }
+.u-end { align-self: end; }
+.u-full { inline-size: 100%; }
+.u-hidden { display: none; }
+
+/* ---- the two places a breakpoint is a decision, not a layout ---- */
+@media (max-width: 40rem) {
+  .u-hide-phone { display: none; }
+}
+
+@media (min-width: 60rem) {
+  .u-hide-desk { display: none; }
+}
+
+/* ---- motion, opt-in ---- */
+.u-transition {
+  transition:
+    background-color var(--motion-fast) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease),
+    box-shadow var(--motion-fast) var(--motion-ease);
+}

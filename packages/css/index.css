@@ -2,7 +2,9 @@
 @import './theme.css';
 @import './language.css';
 @import './baseline.css';
+@import './foundations.css';
 @import './intent.css';
+@import './inputs.css';
 @import './states.css';
 @import './relationship.css';
 @import './regions.css';
@@ -16,8 +18,12 @@
  * The five layers, in order:
  *   theme         the variables every rule reads
  *   baseline      semantic HTML, looking finished on its own
+ *   foundations   the type measure, icons, elevation, motion, and the layout
+ *                 primitives as a closed set of attributes
  *   intent        the closed attribute vocabulary (primary / danger / quiet,
  *                 tone, density)
+ *   inputs        buttons and fields: one size scale, joined controls, the
+ *                 native input types doing their own work
  *   states        idle, loading, empty, error, partial, disabled — from the
  *                 platform's own states, never from a script
  *   relationship  layout from the relationship between elements: rhythm,

@@ -1,0 +1,326 @@
+/*
+ * Foundations.
+ *
+ * The layer everything else stands on, and the only layer the author reaches
+ * for on purpose. It holds two kinds of thing:
+ *
+ *   1. decisions the system makes for the author   the type measure, balanced
+ *      headings, tabular figures in a numeric column, icon size, elevation
+ *      steps, the reduced-motion guard
+ *   2. the layout primitives, as a closed set of attributes   the author says
+ *      what the region is and the system works out the spacing
+ *
+ * The primitives are attributes and never classes, and the list is closed:
+ * scripts/validate-intent.mjs fails the build on a value that is not here.
+ *
+ *   data-layout   stack | cluster | grid | split | center | bleed
+ *   data-columns  2 | 3 | 4 | 5
+ *   data-center   both | inline | overlay
+ *   data-ratio    square | 4/3 | 3/2 | 16/9 | 21/9
+ *   data-scroll   x | y
+ *   data-resize   inline | block
+ *   data-affix    top | bottom
+ *   data-elevation 0 | 1 | 2 | 3
+ *   data-theme    light | dark        (on <html>, overrides the system)
+ *
+ * Every primitive takes its gap from --gap, so an author who needs a different
+ * rhythm writes one custom property on the element and nothing else.
+ */
+
+/* ─────────────────────────── type ─────────────────────────── */
+
+/* a heading breaks between words, not inside one, and a paragraph does not
+   leave one orphan word on its last line */
+:where(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+:where(p, li, dd, blockquote, figcaption) {
+  text-wrap: pretty;
+}
+
+/* the reading column: a paragraph that runs the full width of a desk is a
+   paragraph nobody finishes */
+:where(main > p, section > p, article > p, main > ul, main > ol, article > ul, article > ol) {
+  max-inline-size: var(--measure);
+}
+
+/* figures line up in a column because the digits are the same width */
+:where(table, tbody) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* a numeric column, by the only thing the author has to say about it */
+:where([data-num]) {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* an abbreviation explains itself on hover, and keeps its letters */
+:where(abbr[title]) {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+  cursor: help;
+}
+
+/* ─────────────────────────── icons ─────────────────────────── */
+
+/* an icon is an inline svg with no width and no height: it takes the size of
+   the text around it and the colour of the text around it, and it never
+   stretches in a flex row. A drawn logo that sets its own width is untouched. */
+:where(svg:not([width]):not([height])) {
+  inline-size: var(--icon-size);
+  block-size: var(--icon-size);
+  flex: none;
+  vertical-align: -0.18em;
+}
+
+/* a button that is only an icon is square, and its label is the icon */
+:where(button, a):has(> svg:only-child) {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--control-h);
+  block-size: var(--control-h);
+  padding: 0;
+}
+
+/* ─────────────────────────── layout primitives ─────────────────────────── */
+
+/* the rhythm belongs to the primitive, so a primitive's children never carry
+   the margin the relationship layer would have given them */
+:where([data-layout] > * + *) {
+  margin-block-start: 0;
+}
+
+/* stack: one thing after another */
+:where([data-layout='stack']) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap, calc(var(--space-4) * var(--density-space)));
+}
+
+/* cluster: as many as fit on a line, then the next line */
+:where([data-layout='cluster']) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap, var(--space-3));
+}
+
+/* grid: the columns decide their own count from the width they are given */
+:where([data-layout='grid']) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-min, 15rem)), 1fr));
+  gap: var(--gap, calc(var(--space-5) * var(--density-space)));
+  align-content: start;
+}
+
+/* split: one side grows, the other keeps its size (a label and a value, a
+   title and a date, an input and its button) */
+:where([data-layout='split']) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--gap, var(--space-3));
+}
+
+:where([data-layout='split'] > :first-child) {
+  min-inline-size: 0;
+}
+
+/* center: the box centres what it holds, on both axes */
+:where([data-layout='center']) {
+  display: grid;
+  place-content: center;
+  place-items: center;
+  gap: var(--gap, var(--space-3));
+  text-align: center;
+  min-block-size: var(--center-min, 0);
+}
+
+/* bleed: the one region that is allowed to touch the edges of the page */
+:where([data-layout='bleed']) {
+  margin-inline: calc(-1 * var(--page-pad));
+}
+
+/* a fixed number of columns, for when auto-fit is the wrong answer */
+:where([data-columns]) {
+  display: grid;
+  gap: var(--gap, calc(var(--space-5) * var(--density-space)));
+  grid-template-columns: repeat(var(--columns, 2), minmax(0, 1fr));
+}
+
+:where([data-columns='2']) {
+  --columns: 2;
+}
+:where([data-columns='3']) {
+  --columns: 3;
+}
+:where([data-columns='4']) {
+  --columns: 4;
+}
+:where([data-columns='5']) {
+  --columns: 5;
+}
+
+/* columns collapse before they get too narrow to read, and they do it by
+   themselves: no breakpoint per count */
+@media (max-width: 64rem) {
+  :where([data-columns]) {
+    grid-template-columns: repeat(min(var(--columns, 2), 2), minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  :where([data-columns]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ─────────────────────────── centring ─────────────────────────── */
+
+:where([data-center='both']) {
+  display: grid;
+  place-items: center;
+  place-content: center;
+}
+
+:where([data-center='inline']) {
+  inline-size: fit-content;
+  margin-inline: auto;
+}
+
+/* a mark centred over a picture: the parent becomes the frame and the child
+   is placed on its middle */
+:where([data-center='overlay']) {
+  position: relative;
+}
+
+:where([data-center='overlay'] > :only-child) {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  translate: -50% -50%;
+  margin: 0;
+}
+
+/* ─────────────────────────── aspect ratio ─────────────────────────── */
+
+:where([data-ratio]) {
+  aspect-ratio: var(--ratio, 1);
+  overflow: hidden;
+}
+
+:where([data-ratio] > :where(img, video, iframe, canvas)) {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+:where([data-ratio='square']) {
+  --ratio: 1;
+}
+:where([data-ratio='4/3']) {
+  --ratio: 4 / 3;
+}
+:where([data-ratio='3/2']) {
+  --ratio: 3 / 2;
+}
+:where([data-ratio='16/9']) {
+  --ratio: 16 / 9;
+}
+:where([data-ratio='21/9']) {
+  --ratio: 21 / 9;
+}
+
+/* ─────────────────────────── scroll area ─────────────────────────── */
+
+:where([data-scroll]) {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+:where([data-scroll='x']) {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+:where([data-scroll='y']) {
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-block-size: var(--scroll-max, 24rem);
+}
+
+/* the scrollbar is the affordance, so it is drawn, not hidden */
+:where([data-scroll])::-webkit-scrollbar {
+  block-size: 10px;
+  inline-size: 10px;
+}
+
+:where([data-scroll])::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: var(--radius-pill);
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+/* ─────────────────────────── resizable ─────────────────────────── */
+
+:where([data-resize]) {
+  overflow: auto;
+  min-inline-size: var(--resize-min, 12rem);
+  max-inline-size: 100%;
+}
+
+:where([data-resize='inline']) {
+  resize: horizontal;
+}
+
+:where([data-resize='block']) {
+  resize: vertical;
+  max-block-size: 80vh;
+}
+
+/* ─────────────────────────── affix ─────────────────────────── */
+
+:where([data-affix='top']) {
+  position: sticky;
+  inset-block-start: var(--affix-offset, var(--space-4));
+  z-index: 5;
+}
+
+:where([data-affix='bottom']) {
+  position: sticky;
+  inset-block-end: var(--affix-offset, var(--space-4));
+  z-index: 5;
+}
+
+/* ─────────────────────────── elevation ─────────────────────────── */
+
+:where([data-elevation='0']) {
+  box-shadow: none;
+}
+:where([data-elevation='1']) {
+  box-shadow: var(--elevation-1);
+}
+:where([data-elevation='2']) {
+  box-shadow: var(--elevation-2);
+}
+:where([data-elevation='3']) {
+  box-shadow: var(--elevation-3);
+}
+
+/* ─────────────────────────── motion ─────────────────────────── */
+
+/* one curve for everything that moves, and the promise that a person who asked
+   for less movement gets none of it */
+@media (prefers-reduced-motion: reduce) {
+  :where(*, *::before, *::after) {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
