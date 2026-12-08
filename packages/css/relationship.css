@@ -46,6 +46,11 @@
 
 :where(body > header > a) {
   flex: none;
+  font-weight: 800;
+  font-size: var(--text-lg);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
 }
 
 /* a table wider than the column scrolls inside its own section instead of

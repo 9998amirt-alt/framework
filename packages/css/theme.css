@@ -5,48 +5,45 @@
  * from here, so a different theme is a different file with the same names: the
  * page, the components and the print sheet all follow without being touched.
  *
- * The palette below is measured: the muted ink clears 4.5:1 on the paper, the
- * desk and the sidebar, and the ink on the accent clears 5.06:1. The build
- * checks every pair again on each run.
+ * The palette is neutral and high contrast: a near-white page, a near-black ink,
+ * one accent, and three status colours. Every pair the framework paints is
+ * measured by scripts/check-contrast.mjs on each build, so a value cannot drift
+ * under AA without stopping the build.
  */
 
 :root {
   color-scheme: light;
 
-  /* ---- surfaces ---- */
-  --c-canvas: #e7d5c0;
-  --c-canvas-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"),
-    radial-gradient(1150px 640px at 86% -14%, #fdf6eb 0%, rgb(253 246 235 / 0) 60%),
-    radial-gradient(760px 520px at 6% 108%, #e7d6c2 0%, rgb(231 214 194 / 0) 58%),
-    linear-gradient(168deg, #f0e2d1 0%, #e2ceb6 100%);
-  --c-surface: #fffdf9;
-  --c-surface-2: #fbf3e8;
-  --c-surface-3: #f6ebdc;
+  /* ---- surfaces: near-white, and one step of grey for anything recessed ---- */
+  --c-canvas: #f7f7f8;
+  --c-canvas-image: none;
+  --c-surface: #ffffff;
+  --c-surface-2: #f7f7f8;
+  --c-surface-3: #efeff1;
   --c-raise: #ffffff;
-  --c-line: #e8dacb;
-  --c-line-2: #d3bfa9;
+  --c-line: #ececef;
+  --c-line-2: #8b8b94;
 
-  /* ---- ink ---- */
-  --c-ink: #2b1f2e;
-  --c-ink-2: #675862;
-  --c-ink-3: #77676e;
-  --c-on-ink: #fffdf9;
+  /* ---- ink: near-black, and two greys that still clear 4.5:1 ---- */
+  --c-ink: #0a0a0b;
+  --c-ink-2: #52525b;
+  --c-ink-3: #71717a;
+  --c-on-ink: #ffffff;
 
-  /* ---- accent and status ---- */
-  --c-accent: #cb4230;
-  --c-accent-2: #b2361f;
-  --c-accent-ink: #fff8f3;
-  --c-accent-soft: #fae5de;
-  --c-ok: #1b664b;
-  --c-ok-soft: #e2f1e9;
-  --c-warn: #7e5209;
-  --c-warn-soft: #faeed4;
-  --c-bad: #962a1c;
-  --c-bad-soft: #f9e3dd;
-  --c-focus: #2b1f2e;
-  --c-row-hover: #fdf7ee;
-  --c-scrim: rgb(43 31 46 / 0.32);
+  /* ---- one accent, and three status colours that are not the accent ---- */
+  --c-accent: #2563eb;
+  --c-accent-2: #1d4ed8;
+  --c-accent-ink: #ffffff;
+  --c-accent-soft: #eef2ff;
+  --c-ok: #15803d;
+  --c-ok-soft: #f0fdf4;
+  --c-warn: #b45309;
+  --c-warn-soft: #fffbeb;
+  --c-bad: #b91c1c;
+  --c-bad-soft: #fef2f2;
+  --c-focus: #2563eb;
+  --c-row-hover: #fafafa;
+  --c-scrim: rgb(9 9 11 / 0.45);
 
   /* ---- the semantic layer a rule is allowed to read ---- */
   --surface: var(--c-surface);
@@ -106,10 +103,10 @@
   --space-9: 6rem;
 
   /* ---- shape ---- */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
   --radius-pill: 999px;
 
   /* ---- controls ---- */
@@ -120,10 +117,11 @@
 
   /* ---- depth: a hairline of contact, a lift, and the wide ambient ---- */
   --shadow-card:
-    0 1px 1px rgb(74 52 38 / 0.05), 0 5px 14px -8px rgb(74 52 38 / 0.16),
-    0 22px 44px -32px rgb(74 52 38 / 0.4);
+    0 1px 2px rgb(9 9 11 / 0.04), 0 1px 1px rgb(9 9 11 / 0.03),
+    0 8px 24px -16px rgb(9 9 11 / 0.18);
   --shadow-pop:
-    0 2px 6px rgb(60 40 30 / 0.07), 0 28px 64px -26px rgb(60 40 30 / 0.38);
+    0 1px 2px rgb(9 9 11 / 0.06), 0 12px 32px -8px rgb(9 9 11 / 0.16),
+    0 32px 64px -32px rgb(9 9 11 / 0.24);
 
   /* ---- measure: the reading column, and the page ---- */
   --measure: 68ch;

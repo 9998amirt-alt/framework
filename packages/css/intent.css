@@ -6,7 +6,8 @@
  * silently doing nothing.
  *
  *   data-intent   primary | danger | quiet        the weight of an action
- *   data-tone     ok | warn | bad | info | accent what a region is telling you
+ *   data-tone     ok | warn | bad | info | accent | quiet  what a region is
+ *                 telling you
  *   data-density  compact | comfortable | spacious how tight a region packs
  */
 
@@ -104,6 +105,14 @@
   --tone-line: color-mix(in oklab, var(--accent) 26%, var(--line));
   --tone-ink: var(--ink);
   --tone-strong: var(--accent-strong);
+}
+
+/* a quiet tone is a label that does not shout: no colour, just a surface */
+:where([data-tone='quiet']) {
+  --tone-bg: var(--surface-3);
+  --tone-line: var(--line);
+  --tone-ink: var(--ink);
+  --tone-strong: var(--ink-2);
 }
 
 /* a toned region is a sheet with a coloured edge, not a coloured sheet */
