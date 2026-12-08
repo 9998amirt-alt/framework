@@ -176,3 +176,118 @@
   display: grid;
   gap: var(--space-2);
 }
+
+/* ─────────────────────────── tree ─────────────────────────── */
+
+/* a tree is nested details: the platform opens and closes it, and the keyboard
+   works because a summary is focusable and announced as a disclosure */
+:where([data-group='tree']) {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+:where([data-group='tree'] :where(details)) {
+  padding-inline-start: var(--space-4);
+  border-inline-start: 1px solid var(--line);
+}
+
+:where([data-group='tree'] :where(details) > summary) {
+  padding-block: var(--space-1);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+:where([data-group='tree'] :where(details) > summary:hover) {
+  color: var(--ink);
+}
+
+:where([data-group='tree'] :where(a)) {
+  display: block;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+:where([data-group='tree'] :where(a):hover) {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+/* ─────────────────────────── a picker that opens ─────────────────────────── */
+
+/* the control looks like a field; the panel that opens holds the choices. Both
+   come from the platform: details opens, checkbox keeps the answer */
+:where([data-group='picker']) {
+  position: relative;
+  display: inline-block;
+  max-inline-size: 100%;
+}
+
+:where([data-group='picker'] > summary) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-block-size: var(--control-h);
+  padding-inline: var(--control-px);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--control-radius);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+:where([data-group='picker'] > summary)::-webkit-details-marker {
+  display: none;
+}
+
+:where([data-group='picker'] > summary)::after {
+  content: none;
+}
+
+:where([data-group='picker'][open] > summary) {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--focus) 22%, transparent);
+}
+
+:where([data-group='picker'] > :where(ul, div)) {
+  position: absolute;
+  z-index: 20;
+  inset-block-start: calc(100% + var(--space-2));
+  inset-inline-start: 0;
+  min-inline-size: 14rem;
+  max-block-size: 18rem;
+  overflow-y: auto;
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-2);
+  list-style: none;
+  background: var(--raise);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-2);
+}
+
+/* ─────────────────────────── listbox ─────────────────────────── */
+
+/* a select with a size is a listbox the platform already draws and the
+   keyboard already walks */
+:where(select[size]) {
+  padding-block: var(--space-2);
+  background-image: none;
+}
+
+:where(select[size] option) {
+  padding-block: var(--space-1);
+}
+
+:where(select[size] option:checked) {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
