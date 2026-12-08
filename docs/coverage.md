@@ -16,7 +16,7 @@
 | --- | --- | --- | --- |
 | ١ | أساس (٢٠) | ٢٠ | **مبني** |
 | ٢ | مدخلات ١–١٨ | ١٨ | **مبني** |
-| ٣ | مدخلات ١٩–٣٥ | ١٧ | مخطط |
+| ٣ | مدخلات ١٩–٣٥ | ١٧ | **مبني** |
 | ٤ | اختيار ١–١٥ | ١٥ | مخطط |
 | ٥ | اختيار ١٦–٣١ | ١٦ | مخطط |
 | ٦ | عرض بيانات ١–١٥ | ١٥ | مخطط |
@@ -116,3 +116,28 @@ Environment provider · Overlay manager · Accessibility docs per component.
 | Phone input | `inputs.css` | تنسيق الرقم: سكربت (موثّق) |
 | Mask input | `baseline.css` | القناع: سكربت (موثّق) |
 | PIN / OTP input | `inputs.css` | أصلي (`data-group="otp"`، أرقام LTR) |
+
+## الدفعة ٣ — مدخلات ١٩–٣٥
+
+| البند | الشكل | السلوك |
+| --- | --- | --- |
+| Input group / addons | `inputs.css` | أصلي (`data-group="addon"`) |
+| Label | `baseline.css` | أصلي (`<label for>`) |
+| Field / Form field | `baseline.css` | أصلي (تسمية + وصف + خطأ كعناصر) |
+| Fieldset / Legend | `baseline.css` | أصلي |
+| Form | `baseline.css` | أصلي |
+| Helper text / description | `baseline.css` | أصلي (`<small>` تحت الحقل) |
+| Color input | `inputs.css` | أصلي (`type="color"`) |
+| Editable / inline edit | `inputs.css` | أصلي (`contenteditable`) |
+| Menu button | `inputs.css` | أصلي (`popovertarget` + `popover`) |
+| Close button | `inputs.css` | أصلي (`data-close`) |
+| Tags / Pills input | `inputs.css` | إنشاء الوسم من الكتابة: سكربت (موثّق) |
+| Mentions | — | فتح القائمة وتصفية الأسماء: سكربت (موثّق) |
+| Clipboard / copy button | — | Clipboard API: سكربت (موثّق) |
+| JSON input | — | التحقق من الصيغة: سكربت (موثّق) |
+| Signature pad | — | canvas + pointer: سكربت (موثّق) |
+| Image cropper | — | canvas + هندسة القص: سكربت (موثّق) |
+| Validator | — | قياس قوة الإدخال: سكربت (موثّق) |
+
+الستة الأخيرة معاها شكل في الـCSS، وسلوكها مكتوب هنا: مفيش سطر جافاسكريبت في
+الملف الأساسي، والسكربت بتاع التطبيق.

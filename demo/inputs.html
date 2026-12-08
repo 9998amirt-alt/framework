@@ -149,6 +149,67 @@
         </form>
       </section>
 
+      <section aria-labelledby="more">
+        <header>
+          <h2 id="more">حقل بإضافات، ووسوم، وتحرير في مكانه</h2>
+          <p>
+            الحقل بيتحوّل لأكتر من شكل بنفس العنصر: إضافة على طرفه، أو وسوم جواه،
+            أو نص بيتحرر مكانه.
+          </p>
+        </header>
+
+        <h3>حقل بإضافات</h3>
+        <p data-layout="stack">
+          <label for="price">السعر</label>
+          <span data-group="addon">
+            <span>ج.م</span>
+            <input id="price" type="number" inputmode="decimal" value="12500" />
+            <span>شهريًا</span>
+          </span>
+          <small>الإضافة جزء من الحقل، فبتشاركه الحدّ.</small>
+        </p>
+
+        <h3>حقل وسوم</h3>
+        <p data-layout="stack">
+          <label for="tags">الوسوم</label>
+          <span data-group="tags">
+            <span>تصميم</span>
+            <span>عربي</span>
+            <span>فريم ورك</span>
+            <input id="tags" type="text" placeholder="أضف وسمًا…" />
+          </span>
+        </p>
+
+        <h3>حقل لون</h3>
+        <p><input type="color" value="#2563eb" aria-label="لون العلامة" /></p>
+
+        <h3>تحرير في مكانه</h3>
+        <p contenteditable="true" data-placeholder="اكتب اسم المشروع…">مِرصاد</p>
+        <p><small>النص ده مش حقل: بيتحرر مكانه، وبيبان نص عادي لحد ما تلمسه.</small></p>
+
+        <h3>زر قائمة وزر إغلاق</h3>
+        <p data-layout="cluster">
+          <button type="button" popovertarget="project-menu">خيارات المشروع</button>
+          <button type="button" data-close="button" aria-label="إغلاق">×</button>
+        </p>
+        <div id="project-menu" popover>
+          <ul>
+            <li><a href="#more">إعادة تسمية</a></li>
+            <li><a href="#more">نسخ الرابط</a></li>
+            <li><a href="#more">أرشفة المشروع</a></li>
+          </ul>
+        </div>
+        <p><small>القائمة بتفتح وتقفل من المتصفح نفسه: صفر جافاسكريبت.</small></p>
+
+        <h3>اللي شكله هنا وسلوكه محتاج سكربت</h3>
+        <p>
+          أربع بنود من الدفعة دي شكلها مبني وسلوكها موصوف في الوثائق: حقل
+          <b>المنشن</b>، و<b>نسخ للحافظة</b>، و<b>حقل JSON</b>، و<b>لوحة التوقيع</b>،
+          و<b>قص الصور</b>، و<b>مدقق قوة الإدخال</b>. الشكل موجود، والسكربت بتاع
+          التطبيق.
+        </p>
+      </section>
+
       <section aria-labelledby="dial">
         <header>
           <h2 id="dial">قائمة إجراءات عائمة</h2>

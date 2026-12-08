@@ -277,3 +277,205 @@
     padding-block-end: calc(var(--space-9) + var(--control-h));
   }
 }
+
+/* ─────────────────────────── input group ─────────────────────────── */
+
+/* a field with something attached to it: a currency, a unit, a button. The
+   addon is not decoration, it is part of the field, so it shares its border */
+:where([data-group='addon']) {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  max-inline-size: 100%;
+}
+
+:where([data-group='addon'] > *) {
+  border-radius: 0;
+}
+
+:where([data-group='addon'] > * + *) {
+  margin-inline-start: -1px;
+}
+
+:where([data-group='addon'] > :first-child) {
+  border-start-start-radius: var(--control-radius);
+  border-end-start-radius: var(--control-radius);
+}
+
+:where([data-group='addon'] > :last-child) {
+  border-start-end-radius: var(--control-radius);
+  border-end-end-radius: var(--control-radius);
+}
+
+:where([data-group='addon'] > :where(span, small, abbr)) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-3);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+:where([data-group='addon'] > input) {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+/* ─────────────────────────── tags ─────────────────────────── */
+
+/* a field that holds what you already chose, and takes the next one */
+:where([data-group='tags']) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--control-h);
+  padding: var(--space-2);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--control-radius);
+}
+
+:where([data-group='tags']:focus-within) {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--focus) 22%, transparent);
+}
+
+:where([data-group='tags'] > :where(span, b)) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  background: var(--surface-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* the field inside the field: no border, no ring, no floor of its own */
+:where([data-group='tags'] > input) {
+  flex: 1 1 8rem;
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding: 0 var(--space-1);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* ─────────────────────────── colour ─────────────────────────── */
+
+:where(input[type='color']) {
+  inline-size: 3.5rem;
+  block-size: var(--control-h);
+  padding: 0.3rem;
+  cursor: pointer;
+}
+
+:where(input[type='color'])::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+:where(input[type='color'])::-webkit-color-swatch {
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+/* ─────────────────────────── inline edit ─────────────────────────── */
+
+/* a text that is edited where it stands. It looks like text until you touch
+   it, and then it looks like a field — without becoming one */
+:where([contenteditable]) {
+  min-block-size: var(--control-h);
+  padding: var(--space-2) var(--space-3);
+  border: 1px dashed transparent;
+  border-radius: var(--control-radius);
+  transition:
+    border-color var(--motion-fast) var(--motion-ease),
+    background-color var(--motion-fast) var(--motion-ease);
+}
+
+:where([contenteditable]:hover) {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+}
+
+:where([contenteditable]:focus-visible) {
+  border-color: var(--focus);
+  background: var(--surface);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--focus) 22%, transparent);
+}
+
+:where([contenteditable]:empty)::before {
+  content: attr(data-placeholder);
+  color: var(--ink-3);
+}
+
+/* ─────────────────────────── close button ─────────────────────────── */
+
+:where([data-close]) {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--control-h-sm);
+  block-size: var(--control-h-sm);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+:where([data-close]:hover) {
+  background: var(--surface-3);
+  color: var(--ink);
+}
+
+/* ─────────────────────────── menu button ─────────────────────────── */
+
+/* the panel a menu button opens. The platform puts it in the top layer and
+   closes it on a click outside; the author writes no script.
+   A panel that should hang off its own button needs one line:
+   anchor-name on the button and position-anchor here — that is documented,
+   not guessed. */
+:where([popover]) {
+  max-inline-size: min(24rem, calc(100vw - 2rem));
+  margin: 0;
+  padding: var(--space-2);
+  color: var(--ink);
+  background: var(--raise);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-2);
+}
+
+:where([popover] :where(ul, menu, ol)) {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where([popover] :where(a, button)) {
+  display: block;
+  inline-size: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: start;
+  text-decoration: none;
+}
+
+:where([popover] :where(a, button):hover) {
+  background: var(--surface-2);
+}
