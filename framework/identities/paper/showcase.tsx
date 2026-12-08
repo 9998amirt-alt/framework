@@ -209,10 +209,10 @@ export default function FrameworkPage() {
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Badge tone="mint">ديف</Badge>
+          <Badge tone="ok">ديف</Badge>
           <Badge tone="neutral">Cairo وحده</Badge>
           <Badge tone="warn">RTL أصلي</Badge>
-          <Badge tone="coral">التوكنات من globals.css</Badge>
+          <Badge tone="solid">التوكنات من globals.css</Badge>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-caption text-ink-muted">الهوية:</span>
@@ -500,13 +500,13 @@ export default function FrameworkPage() {
         count="٨ عناصر" title="بادجات وبيانات" lead="حاجات صغيرة بتقعد جنب العنوان أو تحت الرقم.">
         <Example title="Badge" note="تمانية ألوان من الهوية">
           <Badge>عادي</Badge>
-          <Badge tone="mint">جاري</Badge>
+          <Badge tone="ok">جاري</Badge>
           <Badge tone="warn">قريب</Badge>
-          <Badge tone="coral">عاجل</Badge>
+          <Badge tone="solid">عاجل</Badge>
           <Badge tone="info">مجدول</Badge>
-          <Badge tone="clinical">سريري</Badge>
-          <Badge tone="plan">خطة</Badge>
-          <Badge tone="paper">ورق</Badge>
+          <Badge tone="accent">سريري</Badge>
+          <Badge tone="neutral">خطة</Badge>
+          <Badge tone="bad">ورق</Badge>
         </Example>
 
         <Example title="Chip" note="فلتر بيتضغط، والعدّاد جواه">
@@ -530,8 +530,8 @@ export default function FrameworkPage() {
           <Example title="Avatar">
             <div className="flex items-center gap-3">
               <Avatar size="sm">أح</Avatar>
-              <Avatar tone="round">م</Avatar>
-              <Avatar tone="paper" size="lg" label="صاحب الحساب">
+              <Avatar tone="ok">م</Avatar>
+              <Avatar tone="bad" size="lg" label="صاحب الحساب">
                 أ
               </Avatar>
             </div>
@@ -539,7 +539,7 @@ export default function FrameworkPage() {
           <Example title="Progress">
             <div className="grid w-full gap-3">
               <Progress value={68} label="المشروع الحالي" />
-              <Progress value={32} tone="round" label="السجل" />
+              <Progress value={32} tone="ok" label="السجل" />
             </div>
           </Example>
           <Example title="Spinner وSkeleton">
@@ -583,12 +583,12 @@ export default function FrameworkPage() {
             <span className="num text-heading">12</span>
             <span className="text-caption text-ink-muted">أسبوع</span>
           </Card>
-          <Card tone="round" className="grid gap-2">
+          <Card tone="ok" className="grid gap-2">
             <span className="text-caption text-ink-muted">كارت ملوّن</span>
             <span className="num text-heading">4</span>
             <span className="text-caption text-ink-muted">مشاريع</span>
           </Card>
-          <Card tone="cream" className="grid gap-2">
+          <Card tone="quiet" className="grid gap-2">
             <span className="text-caption text-ink-muted">كارت كريمي</span>
             <span className="num text-heading">3</span>
             <span className="text-caption text-ink-muted">ملفات</span>
@@ -600,9 +600,9 @@ export default function FrameworkPage() {
             label="نوبات الشهر"
             value="6"
             caption="من 6 مطلوبة"
-            tone="today"
+            tone="warn"
             icon={<UiIcon name="sections" className="size-4" />}
-            badge={<Badge tone="mint">مكتمل</Badge>}
+            badge={<Badge tone="ok">مكتمل</Badge>}
           />
           <StatCard label="ساعات العمل" value="72" caption="12 ساعة للمهمة" tone="info" />
           <StatCard label="السجل" value="48" caption="إجراء مسجّل" />
