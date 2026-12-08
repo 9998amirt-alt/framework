@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>الفريم — وثائق مبنية بالفريم نفسه</title>
+    <meta name="description" content="اتجاه ١: الصفحة نفسها مبنية بصفر كلاس، والكود المعروض هو كود الصفحة." />
+    <link rel="stylesheet" href="../packages/css/index.css" />
+  </head>
+  <body>
+    <header>
+      <a href="#top"><strong>الفريم</strong></a>
+      <nav aria-label="التنقل الرئيسي">
+        <ul>
+          <li><a href="#top" aria-current="page">البداية</a></li>
+          <li><a href="#components">المكوّنات</a></li>
+          <li><a href="#theme">التيم</a></li>
+        </ul>
+      </nav>
+      <p data-layout="cluster">
+        <span data-tone="ok">v0.4</span>
+        <a href="#install" data-intent="primary">ابدأ</a>
+      </p>
+    </header>
+
+    <main id="top">
+      <section aria-labelledby="hero">
+        <p data-layout="cluster"><span data-tone="accent">صفر جافاسكريبت</span> <span data-tone="quiet">صفر كلاسات</span> <span data-tone="info">ملف واحد</span></p>
+        <h1 id="hero">صفحة كاملة، من غير كلاس واحد</h1>
+        <p>
+          الوثائق اللي بتقراها دي مبنية بنفس الملف اللي بتنزّله. مفيش كلاس في
+          الماركب، ولا سطر جافاسكريبت، ولا مكتبة تحت. اللي بتشوفه هو اللي بتاخده.
+        </p>
+        <p data-layout="cluster">
+          <a href="#install" data-intent="primary">نزّل الملف</a>
+          <a href="#components" data-intent="quiet">شوف المكوّنات</a>
+        </p>
+
+        <div data-columns="3">
+          <article data-elevation="1"><h2>١٨ كيلو</h2><p><small>مضغوط، الملف كله</small></p></article>
+          <article data-elevation="1"><h2>٥٠ زوج</h2><p><small>تباين مقيس في البيلد</small></p></article>
+          <article data-elevation="1"><h2>٢٦٥ بند</h2><p><small>من قايمة السوق، متغطي</small></p></article>
+        </div>
+      </section>
+
+      <section aria-labelledby="dogfood" id="install">
+        <header>
+          <h2 id="dogfood">الكود اللي بيبني الصفحة دي</h2>
+          <p>مش مثال منفصل. ده الماركب الحقيقي للقسم اللي فوق.</p>
+        </header>
+        <pre><code>&lt;section aria-labelledby="hero"&gt;
+  &lt;h1 id="hero"&gt;صفحة كاملة، من غير كلاس واحد&lt;/h1&gt;
+  &lt;p&gt;الوثائق مبنية بنفس الملف اللي بتنزّله.&lt;/p&gt;
+
+  &lt;div data-columns="3"&gt;
+    &lt;article data-elevation="1"&gt;…&lt;/article&gt;
+    &lt;article data-elevation="1"&gt;…&lt;/article&gt;
+    &lt;article data-elevation="1"&gt;…&lt;/article&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+        <p>
+          <small>
+            صفر <code>class</code>. التخطيط من <code>data-columns</code>، والعمق
+            من <code>data-elevation</code>، والقايمة مقفولة: أي قيمة مش معروفة
+            بتوقف البيلد.
+          </small>
+        </p>
+      </section>
+
+      <section aria-labelledby="principles">
+        <header>
+          <h2 id="principles">ثلاث قواعد بتحكم كل حاجة</h2>
+        </header>
+        <div data-columns="3">
+          <article data-layout="stack" data-elevation="1">
+            <h3>المنصة الأول</h3>
+            <p>الأكورديون <code>&lt;details&gt;</code>، والمودال <code>popover</code>، والمنتقي <code>&lt;input type&gt;</code>. إحنا بنكسّي، مش بنعيد بناء.</p>
+          </article>
+          <article data-layout="stack" data-elevation="1">
+            <h3>الوصول مش خيار</h3>
+            <p>التركيز مرئي دايمًا، والحالة بتتقال بالنص مش باللون لوحده، و<code>prefers-reduced-motion</code> بيتحترم.</p>
+          </article>
+          <article data-layout="stack" data-elevation="1">
+            <h3>البوابة بتقيس</h3>
+            <p>التباين والقايمة بيتقاسوا في البيلد، في الوضعين. لو واحد نزل تحت الحد، البيلد بيقف.</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="component" id="components">
+        <header>
+          <nav aria-label="مسار الصفحة"><ol><li><a href="#components">المكوّنات</a></li><li><a href="#component">الزر</a></li></ol></nav>
+          <h2 id="component">الزر</h2>
+          <p>وزن الإجراء واحد، والشكل بيتبعه. تلات أوزان، مقاسين، وحالة انتظار.</p>
+        </header>
+
+        <div data-columns="2">
+          <article data-layout="stack">
+            <h3>ديمو حي</h3>
+            <p data-layout="cluster">
+              <button type="button" data-intent="primary">إجراء أساسي</button>
+              <button type="button">عادي</button>
+              <button type="button" data-intent="danger">حذف</button>
+              <button type="button" aria-busy="true">جارٍ</button>
+              <button type="button" disabled>معطّل</button>
+            </p>
+            <p data-layout="cluster">
+              <button type="button" data-size="sm">صغير</button>
+              <button type="button">افتراضي</button>
+              <button type="button" data-size="lg">كبير</button>
+            </p>
+          </article>
+
+          <article data-layout="stack">
+            <h3>الكود</h3>
+            <pre><code>&lt;button type="button" data-intent="primary"&gt;
+  إجراء أساسي
+&lt;/button&gt;
+
+&lt;button type="button" aria-busy="true"&gt;
+  جارٍ
+&lt;/button&gt;</code></pre>
+          </article>
+        </div>
+
+        <h3>الحالات</h3>
+        <table>
+          <caption>الحالة، ومصدرها، وشكلها</caption>
+          <thead>
+            <tr><th scope="col">الحالة</th><th scope="col">مصدرها</th><th scope="col">الشكل</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>عادي</td><td><code>button</code></td><td>حدّ واضح على سطح الصفحة</td></tr>
+            <tr><td>أساسي</td><td><code>data-intent="primary"</code></td><td>تعبئة بلون العلامة</td></tr>
+            <tr><td>انتظار</td><td><code>aria-busy="true"</code></td><td>دوارة، والنص بيتخفي</td></tr>
+            <tr><td>معطّل</td><td><code>disabled</code></td><td>باهت، ومش قابل للضغط</td></tr>
+          </tbody>
+        </table>
+
+        <h3>الوصول</h3>
+        <p>
+          <small>
+            الزر عنصر أصلي، فالكيبورد والاسم المُعلن جايين من المتصفح. حالة
+            الانتظار بتتقال بـ<code>aria-busy</code> مش بصريًا بس، ولون التعبئة
+            مقيس ٤٫٥:١ مع نصه.
+          </small>
+        </p>
+      </section>
+
+      <section aria-labelledby="theme" id="theme">
+        <header>
+          <h2 id="theme">التيم</h2>
+          <p>الألوان توكنز، والوضعين في تعريف واحد.</p>
+        </header>
+        <div data-columns="4">
+          <article data-tone="accent"><strong>accent</strong><p><small>--accent</small></p></article>
+          <article data-tone="ok"><strong>ok</strong><p><small>--ok</small></p></article>
+          <article data-tone="warn"><strong>warn</strong><p><small>--warn</small></p></article>
+          <article data-tone="bad"><strong>bad</strong><p><small>--bad</small></p></article>
+        </div>
+        <pre><code>:root {
+  --c-accent: light-dark(#2563eb, #3b82f6);
+  --c-accent-soft: light-dark(#eef2ff, #16233b);
+}</code></pre>
+      </section>
+    </main>
+
+    <footer>
+      <p><small>اتجاه ١ — الوثائق مبنية بالفريم. صفر كلاسات في الماركب، صفر جافاسكريبت.</small></p>
+    </footer>
+  </body>
+</html>

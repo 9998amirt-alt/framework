@@ -1,0 +1,178 @@
+/*
+ * Selection.
+ *
+ * Every control here is a real input of a real type. The platform owns the
+ * keyboard, the form value, the label association and the announcement; this
+ * layer owns what it looks like.
+ *
+ * Three shapes are decided by the markup and nothing else:
+ *
+ *   a checkbox or a radio on its own        a control and its label in a row
+ *   one inside a label that also holds text a card you can click anywhere on
+ *   a switch (role="switch")                a track and a thumb
+ *
+ * and one is an explicit group:
+ *
+ *   data-group="segment"    radios that look like one control
+ */
+
+/* ─────────────────────────── a control and its label ─────────────────────────── */
+
+/* the row: the box, then the words, and the whole row is clickable because the
+   label wraps it */
+:where(label:has(> input[type='checkbox']), label:has(> input[type='radio'])) {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  cursor: pointer;
+}
+
+:where(label:has(> input[type='checkbox']) > :where(input, span, b, strong, small):first-child) {
+  margin-block-start: 0.15rem;
+}
+
+/* ─────────────────────────── choice cards ─────────────────────────── */
+
+/* a label that holds a control and something to read is a card: the whole card
+   is the target, and the chosen one says so in three ways at once — border,
+   surface, and the control itself */
+:where(label):has(> :where(input[type='checkbox'], input[type='radio'])):has(
+    > :where(p, h3, h4, strong, small, img)
+  ) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition:
+    border-color var(--motion-fast) var(--motion-ease),
+    background-color var(--motion-fast) var(--motion-ease),
+    box-shadow var(--motion-fast) var(--motion-ease);
+}
+
+:where(label):has(> :where(input[type='checkbox'], input[type='radio'])):has(
+    > :where(p, h3, h4, strong, small, img)
+  ):hover {
+  border-color: var(--ink-3);
+}
+
+:where(label):has(> :where(input[type='checkbox'], input[type='radio'])):has(
+    > :where(p, h3, h4, strong, small, img)
+  ):has(> input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+:where(label):has(> :where(input[type='checkbox'], input[type='radio'])):has(
+    > :where(p, h3, h4, strong, small, img)
+  ):has(> input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ─────────────────────────── switch ─────────────────────────── */
+
+:where(input[type='checkbox'][role='switch']) {
+  appearance: none;
+  position: relative;
+  flex: none;
+  inline-size: 2.75rem;
+  block-size: 1.5rem;
+  margin: 0;
+  background: var(--surface-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-base) var(--motion-ease),
+    border-color var(--motion-base) var(--motion-ease);
+}
+
+:where(input[type='checkbox'][role='switch'])::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 2px;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  background: var(--surface);
+  border-radius: 50%;
+  box-shadow: var(--elevation-1);
+  transition: inset-inline-start var(--motion-base) var(--motion-ease);
+}
+
+:where(input[type='checkbox'][role='switch']:checked) {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+:where(input[type='checkbox'][role='switch']:checked)::before {
+  inset-inline-start: calc(100% - 1.125rem - 2px);
+}
+
+/* ─────────────────────────── segmented control ─────────────────────────── */
+
+:where([data-group='segment']) {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--surface-3);
+  border-radius: var(--radius-pill);
+  max-inline-size: 100%;
+  flex-wrap: wrap;
+}
+
+:where([data-group='segment'] > label) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-1) var(--space-4);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink-2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--motion-fast) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease);
+}
+
+/* the input stays focusable and announced; it is only out of the way */
+:where([data-group='segment'] > label > input) {
+  position: absolute;
+  opacity: 0;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+}
+
+:where([data-group='segment'] > label:hover) {
+  color: var(--ink);
+}
+
+:where([data-group='segment'] > label:has(> input:checked)) {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--elevation-1);
+}
+
+:where([data-group='segment'] > label:has(> input:focus-visible)) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ─────────────────────────── the group of them ─────────────────────────── */
+
+/* a set of choices is one question, so it is one fieldset and the choices are
+   spaced by the relationship layer, not by a margin on each one */
+:where(fieldset):has(> label:has(> input[type='checkbox']):not(:has(> p, h3, h4))) {
+  display: grid;
+  gap: var(--space-2);
+}

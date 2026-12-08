@@ -30,7 +30,7 @@ const VOCABULARY = {
 
   // inputs: one size scale, and controls that are one control
   'data-size': ['sm', 'lg'],
-  'data-group': ['join', 'split', 'otp', 'addon', 'tags'],
+  'data-group': ['join', 'split', 'otp', 'addon', 'tags', 'segment'],
   'data-close': ['button'],
   'data-dial': ['corner'],
 };
