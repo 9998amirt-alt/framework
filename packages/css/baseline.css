@@ -321,8 +321,10 @@
 }
 
 :where(legend) {
+  margin-inline-start: var(--space-3);
   padding-inline: var(--space-2);
   background: var(--surface);
+  border-radius: var(--radius-sm);
   font-size: var(--text-sm);
   font-weight: 700;
   color: var(--ink-2);
