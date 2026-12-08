@@ -214,3 +214,42 @@
     padding-inline: var(--space-3);
   }
 }
+
+/* ─────────────────────────── the header on a phone ─────────────────────────── */
+
+/* a phone header is one line: the mark, and the navigation sliding sideways.
+   Wrapping it into a column costs 200px of the first screen and buries the
+   page you are on. The scrollbar is not the affordance here — the cut-off item
+   is — so the bar is hidden and the row still scrolls with a thumb. */
+@media (max-width: 48rem) {
+  :where(body > header) {
+    flex-wrap: nowrap;
+    gap: var(--space-3);
+    padding-block: var(--space-2);
+  }
+
+  :where(body > header > nav) {
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+    min-inline-size: 0;
+  }
+
+  :where(body > header > nav)::-webkit-scrollbar {
+    display: none;
+  }
+
+  :where(body > header > nav ul) {
+    flex-wrap: nowrap;
+    gap: var(--space-1);
+  }
+
+  :where(body > header > a) {
+    white-space: nowrap;
+  }
+
+  :where(body > header > nav a) {
+    white-space: nowrap;
+    min-block-size: 2.25rem;
+  }
+}

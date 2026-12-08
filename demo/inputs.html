@@ -9,7 +9,7 @@
   </head>
   <body>
     <header>
-      <a href="#top"><strong>المدخلات</strong></a>
+      <a href="#top"><strong>الفريم</strong></a>
       <nav aria-label="التنقل الرئيسي">
         <ul>
           <li><a href="foundations.html">الأساس</a></li>
@@ -26,7 +26,7 @@
           <p>وزن الإجراء واحد، والشكل بيتبعه.</p>
         </header>
 
-        <div data-layout="cluster">
+        <div data-layout="grid" style="--grid-min: 9rem">
           <button type="button">عادي</button>
           <button type="button" data-intent="primary">إجراء أساسي</button>
           <button type="button" data-intent="danger">حذف</button>
@@ -36,7 +36,7 @@
         </div>
 
         <h2>المقاسات</h2>
-        <div data-layout="cluster">
+        <div data-layout="grid" style="--grid-min: 8rem">
           <button type="button" data-size="sm">صغير</button>
           <button type="button">افتراضي</button>
           <button type="button" data-size="lg">كبير</button>
@@ -152,7 +152,11 @@
       <section aria-labelledby="dial">
         <header>
           <h2 id="dial">قائمة إجراءات عائمة</h2>
-          <p>زر في الركن بيفتح قائمة، والفتح من المتصفح نفسه.</p>
+          <p>
+            الزر ده جزء من الديمو: بيطفو في ركن الصفحة على الشاشة الكبيرة، وبيبقى
+            في مكانه جوه القسم على الموبايل عشان ما يركبش على النص. الفتح من
+            المتصفح نفسه، مفيش سطر جافاسكريبت.
+          </p>
         </header>
         <details data-dial="corner">
           <summary aria-label="إجراءات سريعة">

@@ -150,7 +150,9 @@
 :where(details[data-dial='corner']) {
   position: fixed;
   inset-block-end: var(--space-5);
-  inset-inline-end: var(--space-5);
+  /* the corner of the content column, not the corner of a wide monitor: a
+     button floating in 400px of empty space reads as a mistake */
+  inset-inline-end: max(var(--space-5), calc((100vw - var(--page-max)) / 2));
   z-index: 30;
 }
 
@@ -249,4 +251,29 @@
 :where(form > input:only-of-type, form > textarea:only-of-type) {
   --control-h: 3.25rem;
   font-size: var(--text-lg);
+}
+
+/* on a phone there is no empty corner to float in, so the dial stops floating
+   and takes its place in the flow instead of sitting on top of the text */
+@media (max-width: 48rem) {
+  :where(details[data-dial='corner']) {
+    position: static;
+    inset: auto;
+    justify-self: start;
+  }
+
+  :where(details[data-dial='corner'] > :where(ul, menu, ol)) {
+    position: static;
+    inset: auto;
+    margin-block-start: var(--space-3);
+    box-shadow: var(--elevation-1);
+  }
+}
+
+/* a page that carries a floating dial keeps room for it at the end, so the
+   button never sits on top of the last thing a person has to read */
+@media (min-width: 48rem) {
+  :where(body:has(details[data-dial='corner']) > main) {
+    padding-block-end: calc(var(--space-9) + var(--control-h));
+  }
 }
