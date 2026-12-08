@@ -154,7 +154,7 @@
    takes the far edge, and the rule between rows runs the whole width of the
    card, from padding to padding. A line that stops in the middle reads as a
    mistake, not as a decision ── */
-:where(article, [data-surface]) :where(dl) {
+:where(dl[data-list='structured']) {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   inline-size: 100%;
@@ -162,7 +162,7 @@
   gap: 0;
 }
 
-:where(article, [data-surface]) :where(dl > dt) {
+:where(dl[data-list='structured'] > dt) {
   display: flex;
   align-items: center;
   padding-block: var(--space-3);
@@ -171,7 +171,7 @@
   border-block-start: 1px solid var(--line);
 }
 
-:where(article, [data-surface]) :where(dl > dd) {
+:where(dl[data-list='structured'] > dd) {
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -246,10 +246,20 @@ button[data-variant='ghost']:hover {
   color: var(--signal);
 }
 
+/* a disabled control still reads as a control: a visible edge and a flat
+   surface, just no pointer and no press */
 button:disabled,
 button[aria-disabled='true'] {
-  background: transparent;
-  border: 1px solid var(--line);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+
+button:disabled:hover,
+button[aria-disabled='true']:hover {
+  background: var(--surface-2);
+  border-color: var(--line-strong);
   color: var(--ink-3);
 }
 

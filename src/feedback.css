@@ -1,0 +1,196 @@
+/*
+ * Feedback: the small things a page says back to a person.
+ *
+ * A callout, a toast, a progress bar, a meter, a status dot, a tooltip. All of
+ * them are native elements doing the work: <aside>, <output>, <progress>,
+ * <meter>, and a popover for the tooltip. Nothing here needs a script, and
+ * nothing here decides a look: the tones read from the tokens, so a skin
+ * repaints them without touching this file.
+ */
+
+/* ─────────────────────────── callout ─────────────────────────── */
+
+:where([data-callout]) {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--line-strong);
+  border-radius: var(--radius-md);
+}
+
+:where([data-callout] > :first-child) {
+  margin-block-start: 0;
+}
+
+:where([data-callout] > :last-child) {
+  margin-block-end: 0;
+}
+
+:where([data-callout] > strong:first-child, [data-callout] > h2:first-child, [data-callout] > h3:first-child) {
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-label);
+}
+
+:where([data-callout][data-tone='ok']) {
+  background: var(--ok-soft);
+  border-inline-start-color: var(--ok);
+}
+
+:where([data-callout][data-tone='warn']) {
+  background: var(--warn-soft);
+  border-inline-start-color: var(--warn);
+}
+
+:where([data-callout][data-tone='bad']) {
+  background: var(--bad-soft);
+  border-inline-start-color: var(--bad);
+}
+
+:where([data-callout][data-tone='accent']) {
+  background: var(--accent-soft);
+  border-inline-start-color: var(--accent);
+}
+
+/* ─────────────────────────── toast ─────────────────────────── */
+
+/* a region that holds announcements; the page places it, the browser reads it */
+:where([data-toast-region]) {
+  position: fixed;
+  inset-block-end: var(--space-4);
+  inset-inline: var(--space-4);
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+  z-index: 40;
+  pointer-events: none;
+}
+
+:where([data-toast]) {
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  max-inline-size: min(100%, 26rem);
+  padding: var(--space-3) var(--space-4);
+  background: var(--raise);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--elevation-2);
+}
+
+:where([data-toast] > :first-child) {
+  margin: 0;
+  flex: 1 1 12rem;
+}
+
+/* ─────────────────────────── progress and meter ─────────────────────────── */
+
+:where(progress, meter) {
+  inline-size: 100%;
+  block-size: 0.5rem;
+  appearance: none;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+:where(progress)::-webkit-progress-bar {
+  background: var(--surface-3);
+}
+
+:where(progress)::-webkit-progress-value {
+  background: var(--accent);
+}
+
+:where(progress)::-moz-progress-bar {
+  background: var(--accent);
+}
+
+:where(meter)::-webkit-meter-bar {
+  background: var(--surface-3);
+  border: 0;
+}
+
+:where(meter)::-webkit-meter-optimum-value {
+  background: var(--ok);
+}
+
+:where(meter)::-webkit-meter-suboptimum-value {
+  background: var(--warn);
+}
+
+:where(meter)::-webkit-meter-even-less-good-value {
+  background: var(--bad);
+}
+
+/* a label over a bar, and the number at the end of it */
+:where([data-meter-row]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+:where([data-meter-row] > :where(progress, meter)) {
+  grid-column: 1 / -1;
+}
+
+/* ─────────────────────────── status dot ─────────────────────────── */
+
+:where([data-dot]) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+:where([data-dot])::before {
+  content: '';
+  flex: none;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: var(--ink-3);
+}
+
+:where([data-dot='ok'])::before {
+  background: var(--ok);
+}
+
+:where([data-dot='warn'])::before {
+  background: var(--warn);
+}
+
+:where([data-dot='bad'])::before {
+  background: var(--bad);
+}
+
+:where([data-dot='accent'])::before {
+  background: var(--accent);
+}
+
+/* ─────────────────────────── tooltip ─────────────────────────── */
+
+/* a popover is the platform's own tooltip layer: one attribute, no script, and
+   it closes on Escape by itself */
+:where([data-tooltip]) {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 0;
+  inset-inline: 0;
+  margin: var(--space-2) auto 0;
+  inline-size: fit-content;
+  max-inline-size: 22rem;
+  padding: var(--space-2) var(--space-3);
+  background: var(--raise);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--elevation-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
