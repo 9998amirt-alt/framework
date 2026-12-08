@@ -1,10 +1,23 @@
-/*
- * One file to include. Swap the first line for another identity and the whole
- * page changes shape: the components never name a colour of their own.
- */
-@import './tokens/warm.css';
 @import './fonts.css';
-@import './semantic.css';
-@import './base.css';
-@import './components.css';
-@import './atoms.css';
+@import './theme.css';
+@import './baseline.css';
+@import './intent.css';
+@import './states.css';
+@import './relationship.css';
+@import './print.css';
+
+/*
+ * One file. A page links this and nothing else: no JavaScript, no build step,
+ * no dependency, and no class in the markup.
+ *
+ * The five layers, in order:
+ *   theme         the variables every rule reads
+ *   baseline      semantic HTML, looking finished on its own
+ *   intent        the closed attribute vocabulary (primary / danger / quiet,
+ *                 tone, density)
+ *   states        idle, loading, empty, error, partial, disabled — from the
+ *                 platform's own states, never from a script
+ *   relationship  layout from the relationship between elements: rhythm,
+ *                 counting, two-region pages
+ *   print         the same markup as a document
+ */

@@ -1,0 +1,681 @@
+/*
+ * The baseline.
+ *
+ * Correct, semantic HTML comes out of the box looking like a finished product:
+ * no classes, no wrappers, no JavaScript. Every selector here is wrapped in
+ * :where() so that the intent layer, the state layer and the relationship layer
+ * can override any of it without a specificity fight.
+ */
+
+/* ─────────────────────────── document ─────────────────────────── */
+
+:where(html) {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+:where(body) {
+  min-block-size: 100dvh;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--ink);
+  background-color: var(--c-canvas);
+  background-image: var(--c-canvas-image);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:where(*),
+:where(*::before),
+:where(*::after) {
+  box-sizing: border-box;
+}
+
+:where(main, header, footer, nav, aside, section, article, form, fieldset, figure, details, dialog) {
+  margin: 0;
+}
+
+/* ─────────────────────────── type ─────────────────────────── */
+
+:where(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 800;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+:where(h1) {
+  font-size: var(--text-4xl);
+}
+:where(h2) {
+  font-size: var(--text-3xl);
+}
+:where(h3) {
+  font-size: var(--text-2xl);
+}
+:where(h4) {
+  font-size: var(--text-xl);
+}
+:where(h5) {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+:where(h6) {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+:where(p) {
+  margin: 0;
+  text-wrap: pretty;
+  hanging-punctuation: allow-end;
+}
+
+:where(p, li, dd, blockquote, figcaption, td, th) {
+  overflow-wrap: break-word;
+}
+
+:where(small, time, figcaption, .hint) {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+:where(strong, b) {
+  font-weight: 700;
+}
+
+:where(abbr[title]) {
+  text-decoration: underline dotted var(--line-strong);
+  text-underline-offset: 0.2em;
+  cursor: help;
+}
+
+:where(a) {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in oklab, var(--accent-strong) 40%, transparent);
+  transition: color var(--motion-fast) var(--motion-ease),
+    text-decoration-color var(--motion-fast) var(--motion-ease);
+}
+
+:where(a:hover) {
+  text-decoration-color: currentColor;
+}
+
+:where(a:not([href])) {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(code, kbd, samp) {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+:where(pre) {
+  margin: 0;
+  padding: var(--space-4);
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+}
+
+:where(pre code) {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+}
+
+:where(mark) {
+  padding: 0.1em 0.3em;
+  border-radius: var(--radius-sm);
+  background: var(--warn-soft);
+  color: var(--ink);
+}
+
+:where(hr) {
+  margin: 0;
+  border: 0;
+  border-block-start: 1px solid var(--line);
+}
+
+:where(blockquote) {
+  margin: 0;
+  padding: var(--space-4) var(--space-5);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+:where(blockquote > footer, blockquote > cite) {
+  display: block;
+  margin-block-start: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+  font-style: normal;
+}
+
+:where(figure) {
+  margin: 0;
+}
+
+:where(figcaption) {
+  margin-block-start: var(--space-2);
+}
+
+:where(img, svg, video, canvas) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+/* lists: real bullets, and a tighter rhythm for nested ones */
+:where(ul, ol) {
+  margin: 0;
+  padding-inline-start: 1.4rem;
+}
+
+:where(ul) {
+  list-style: disc;
+}
+:where(ol) {
+  list-style: decimal;
+}
+
+:where(li) {
+  margin-block: var(--space-1);
+  padding-inline-start: 0.2rem;
+}
+
+:where(li::marker) {
+  color: var(--ink-3);
+}
+
+:where(ul ul, ol ol, ul ol, ol ul) {
+  margin-block-start: var(--space-1);
+}
+
+/* a definition list reads as a two-column sheet */
+:where(dl) {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+:where(dt) {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+:where(dd) {
+  margin: 0;
+}
+
+/* ─────────────────────────── tables ─────────────────────────── */
+
+:where(table) {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+:where(caption) {
+  caption-side: top;
+  padding-block-end: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+  text-align: start;
+}
+
+:where(thead th) {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  color: var(--ink-2);
+  text-align: start;
+  background: var(--surface-2);
+  border-block-end: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+:where(tbody td, tbody th) {
+  padding: var(--space-3) var(--space-4);
+  text-align: start;
+  border-block-end: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+:where(tbody tr:last-child td, tbody tr:last-child th) {
+  border-block-end: 0;
+}
+
+:where(tbody th) {
+  font-weight: 700;
+}
+
+:where(tbody tr) {
+  transition: background-color var(--motion-fast) var(--motion-ease);
+}
+
+:where(tbody tr:hover) {
+  background: var(--hover);
+}
+
+:where(tfoot td, tfoot th) {
+  padding: var(--space-3) var(--space-4);
+  font-weight: 700;
+  background: var(--surface-2);
+  border-block-start: 1px solid var(--line);
+}
+
+/* numbers line up when the cell says they are numbers */
+:where(td[data-num], th[data-num]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─────────────────────────── forms ─────────────────────────── */
+
+:where(form) {
+  margin: 0;
+}
+
+:where(fieldset) {
+  margin: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+:where(legend) {
+  padding-inline: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+:where(label) {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+:where(label > input, label > select, label > textarea) {
+  margin-block-start: var(--space-2);
+}
+
+:where(
+  input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file'], [type='submit'], [type='reset'], [type='button']),
+  select,
+  textarea
+) {
+  display: block;
+  inline-size: 100%;
+  min-block-size: var(--control-h);
+  padding: var(--space-2) var(--control-px);
+  font-family: inherit;
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  box-shadow: inset 0 1px 2px rgb(74 52 38 / 0.04);
+  transition: border-color var(--motion-fast) var(--motion-ease),
+    background-color var(--motion-fast) var(--motion-ease),
+    box-shadow var(--motion-fast) var(--motion-ease);
+  appearance: none;
+}
+
+:where(textarea) {
+  min-block-size: 7rem;
+  padding-block: var(--space-3);
+  resize: vertical;
+  line-height: var(--leading-body);
+}
+
+:where(select) {
+  /* the arrow is drawn, not fetched: no icon font, no extra request */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23675862' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 0.95rem center;
+  background-size: 0.75rem 0.5rem;
+  padding-inline-start: var(--control-px);
+  padding-inline-end: 2.6rem;
+}
+
+:where([dir='ltr']) :where(select) {
+  background-position: right 0.95rem center;
+  padding-inline-start: 2.6rem;
+  padding-inline-end: var(--control-px);
+}
+
+:where(input::placeholder, textarea::placeholder) {
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+:where(
+  input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']):hover,
+  select:hover,
+  textarea:hover
+) {
+  border-color: var(--line-strong);
+}
+
+:where(
+  input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']):focus,
+  select:focus,
+  textarea:focus
+) {
+  outline: none;
+  background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 18%, transparent);
+}
+
+:where(input[type='checkbox'], input[type='radio']) {
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  margin: 0;
+  accent-color: var(--accent);
+  vertical-align: -0.18em;
+}
+
+:where(input[type='range']) {
+  inline-size: 100%;
+  accent-color: var(--accent);
+}
+
+:where(input[type='file']) {
+  inline-size: 100%;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+:where(input[type='file']::file-selector-button) {
+  margin-inline-end: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  cursor: pointer;
+}
+
+:where(progress, meter) {
+  inline-size: 100%;
+  min-inline-size: 5rem;
+  block-size: 0.5rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: var(--surface-3);
+}
+
+:where(progress)::-webkit-progress-bar {
+  background: var(--surface-3);
+  border-radius: var(--radius-pill);
+}
+
+:where(progress)::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: var(--radius-pill);
+}
+
+:where(progress)::-moz-progress-bar {
+  background: var(--accent);
+  border-radius: var(--radius-pill);
+}
+
+:where(output) {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+/* ─────────────────────────── buttons ─────────────────────────── */
+
+:where(button, input[type='submit'], input[type='reset'], input[type='button']) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: var(--control-h);
+  padding: var(--space-2) var(--space-5);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--control-radius);
+  box-shadow: 0 1px 2px rgb(74 52 38 / 0.06);
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease),
+    transform var(--motion-fast) var(--motion-ease),
+    box-shadow var(--motion-fast) var(--motion-ease);
+}
+
+:where(button:hover, input[type='submit']:hover, input[type='button']:hover) {
+  background: var(--surface-2);
+  border-color: var(--ink-3);
+}
+
+:where(button:active, input[type='submit']:active, input[type='button']:active) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* the one action a form is for is the accent, everywhere else stays quiet */
+:where(button[type='submit'], input[type='submit'], button:not([type])) {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent-strong);
+  box-shadow: 0 1px 2px rgb(120 40 20 / 0.25), 0 10px 22px -12px rgb(174 52 32 / 0.6);
+}
+
+:where(button[type='submit']:hover, input[type='submit']:hover, button:not([type]):hover) {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+
+/* ─────────────────────────── nav ─────────────────────────── */
+
+:where(nav ul) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(nav li) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(nav a) {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--control-h-sm);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: background-color var(--motion-fast) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease);
+}
+
+:where(nav a:hover) {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+:where(nav a[aria-current]) {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+/* ─────────────────────────── dialog ─────────────────────────── */
+
+:where(dialog) {
+  /* the reset zeroes margins, so a dialog has to ask for its own centring */
+  margin: auto;
+  inline-size: min(100% - 2rem, 34rem);
+  max-block-size: calc(100dvh - 4rem);
+  padding: var(--space-6);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-pop);
+}
+
+:where(dialog)::backdrop {
+  background: var(--c-scrim);
+  backdrop-filter: blur(2px);
+}
+
+:where(dialog[open]) {
+  animation: dialog-in var(--motion-base) var(--motion-ease);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+:where(dialog > header) {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+:where(dialog > footer) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+/* ─────────────────────────── details ─────────────────────────── */
+
+:where(details) {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+:where(summary) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  border-radius: inherit;
+}
+
+:where(summary::-webkit-details-marker) {
+  display: none;
+}
+
+:where(summary)::after {
+  content: '';
+  flex: none;
+  inline-size: 0.7rem;
+  block-size: 0.7rem;
+  background: currentColor;
+  color: var(--ink-3);
+  opacity: 0.8;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform var(--motion-base) var(--motion-ease);
+}
+
+:where(details[open] > summary)::after {
+  transform: rotate(180deg);
+}
+
+:where(details[open] > summary) {
+  border-block-end: 1px solid var(--line);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+/* ─────────────────────────── focus ─────────────────────────── */
+
+:where(:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ─────────────────────────── narrow screens ─────────────────────────── */
+
+@media (max-width: 40rem) {
+  :where(thead th, tbody td, tbody th, tfoot td) {
+    padding: var(--space-2) var(--space-3);
+  }
+
+  :where(dialog) {
+    inline-size: 100%;
+    max-block-size: 92dvh;
+    margin-block-end: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(*, *::before, *::after) {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

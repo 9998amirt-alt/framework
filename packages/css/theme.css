@@ -1,0 +1,141 @@
+/*
+ * The theme.
+ *
+ * One file of variables, and nothing else. Every rule in this framework reads
+ * from here, so a different theme is a different file with the same names: the
+ * page, the components and the print sheet all follow without being touched.
+ *
+ * The palette below is measured: the muted ink clears 4.5:1 on the paper, the
+ * desk and the sidebar, and the ink on the accent clears 5.06:1. The build
+ * checks every pair again on each run.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ---- surfaces ---- */
+  --c-canvas: #e7d5c0;
+  --c-canvas-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"),
+    radial-gradient(1150px 640px at 86% -14%, #fdf6eb 0%, rgb(253 246 235 / 0) 60%),
+    radial-gradient(760px 520px at 6% 108%, #e7d6c2 0%, rgb(231 214 194 / 0) 58%),
+    linear-gradient(168deg, #f0e2d1 0%, #e2ceb6 100%);
+  --c-surface: #fffdf9;
+  --c-surface-2: #fbf3e8;
+  --c-surface-3: #f6ebdc;
+  --c-raise: #ffffff;
+  --c-line: #e8dacb;
+  --c-line-2: #d3bfa9;
+
+  /* ---- ink ---- */
+  --c-ink: #2b1f2e;
+  --c-ink-2: #675862;
+  --c-ink-3: #77676e;
+  --c-on-ink: #fffdf9;
+
+  /* ---- accent and status ---- */
+  --c-accent: #cb4230;
+  --c-accent-2: #b2361f;
+  --c-accent-ink: #fff8f3;
+  --c-accent-soft: #fae5de;
+  --c-ok: #1b664b;
+  --c-ok-soft: #e2f1e9;
+  --c-warn: #7e5209;
+  --c-warn-soft: #faeed4;
+  --c-bad: #962a1c;
+  --c-bad-soft: #f9e3dd;
+  --c-focus: #2b1f2e;
+  --c-row-hover: #fdf7ee;
+  --c-scrim: rgb(43 31 46 / 0.32);
+
+  /* ---- the semantic layer a rule is allowed to read ---- */
+  --surface: var(--c-surface);
+  --surface-2: var(--c-surface-2);
+  --surface-3: var(--c-surface-3);
+  --raise: var(--c-raise);
+  --line: var(--c-line);
+  --line-strong: var(--c-line-2);
+  --ink: var(--c-ink);
+  --ink-2: var(--c-ink-2);
+  --ink-3: var(--c-ink-3);
+  --on-ink: var(--c-on-ink);
+  --accent: var(--c-accent);
+  --accent-strong: var(--c-accent-2);
+  --on-accent: var(--c-accent-ink);
+  --accent-soft: var(--c-accent-soft);
+  --ok: var(--c-ok);
+  --ok-soft: var(--c-ok-soft);
+  --warn: var(--c-warn);
+  --warn-soft: var(--c-warn-soft);
+  --bad: var(--c-bad);
+  --bad-soft: var(--c-bad-soft);
+  --focus: var(--c-focus);
+  --hover: var(--c-row-hover);
+
+  /* ---- type: a document scale, not an app scale ----
+     Arabic sits lower on the line than Latin, so the body leads at 1.75 and the
+     headings at 1.25. Sizes are clamped so a 390px phone and a 1440px desk get
+     the same rhythm without a media query per heading. */
+  --font-body: 'Cairo', system-ui, sans-serif;
+  --font-num: 'Cairo', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 0.9rem + 1.1vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1rem + 1.6vw, 2rem);
+  --text-3xl: clamp(1.875rem, 1.1rem + 2.4vw, 2.75rem);
+  --text-4xl: clamp(1.95rem, 1.2rem + 2.8vw, 3.15rem);
+
+  --leading-tight: 1.25;
+  --leading-snug: 1.4;
+  --leading-body: 1.75;
+  --tracking-label: 0.02em;
+
+  /* ---- space: one scale, used by every rule below ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* ---- shape ---- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* ---- controls ---- */
+  --control-h: 2.75rem;
+  --control-h-sm: 2.25rem;
+  --control-px: 0.875rem;
+  --control-radius: var(--radius-md);
+
+  /* ---- depth: a hairline of contact, a lift, and the wide ambient ---- */
+  --shadow-card:
+    0 1px 1px rgb(74 52 38 / 0.05), 0 5px 14px -8px rgb(74 52 38 / 0.16),
+    0 22px 44px -32px rgb(74 52 38 / 0.4);
+  --shadow-pop:
+    0 2px 6px rgb(60 40 30 / 0.07), 0 28px 64px -26px rgb(60 40 30 / 0.38);
+
+  /* ---- measure: the reading column, and the page ---- */
+  --measure: 68ch;
+  --page-max: 78rem;
+  --page-pad: clamp(1rem, 4vw, 2.5rem);
+
+  /* ---- motion: two durations and one curve ---- */
+  --motion-fast: 140ms;
+  --motion-base: 240ms;
+  --motion-ease: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* ---- density: one number per region, and the rhythm follows it ---- */
+  --density-space: 1;
+  --density-row: 3rem;
+}

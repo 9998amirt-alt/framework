@@ -1,0 +1,387 @@
+/*
+ * Layout by relationship.
+ *
+ * The author declares regions and what sits next to what; the system works out
+ * the spacing and the distribution. Three mechanisms do the work:
+ *
+ *   1. rhythm      every region spaces its own children, and a nested region
+ *                  resets the rhythm instead of inheriting it (@scope)
+ *   2. counting    how many items a group holds changes the grid, through
+ *                  :has(> :nth-child(n)) — no JS, and no count to maintain
+ *   3. exactness   inside @supports, sibling-count()/sibling-index() place
+ *                  items by their real position, which is a progressive
+ *                  enhancement on top of the buckets, never the base
+ */
+
+/* ─────────────────────────── the page shell ─────────────────────────── */
+
+:where(body) {
+  display: grid;
+  /* minmax(0, 1fr) and not 1fr: a wide child (a table, a long word) must not be
+     able to widen the page and push the whole layout off a phone screen */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  min-block-size: 100dvh;
+}
+
+:where(body > header) {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--page-pad);
+  background: color-mix(in oklab, var(--surface) 88%, transparent);
+  border-block-end: 1px solid var(--line);
+  backdrop-filter: blur(10px) saturate(1.2);
+}
+
+:where(body > header > nav) {
+  margin-inline-start: auto;
+  min-inline-size: 0;
+}
+
+:where(body > header > a) {
+  flex: none;
+}
+
+/* a table wider than the column scrolls inside its own section instead of
+   dragging the page sideways */
+:where(section:has(> table)) {
+  overflow-x: auto;
+}
+
+/* the fade on the scrolling edge says there is more to the side */
+@media (max-width: 48rem) {
+  :where(section:has(> table)) {
+    mask-image: linear-gradient(to left, #000 92%, transparent 100%);
+  }
+
+  :where(section:has(> table) > table) {
+    min-inline-size: 34rem;
+  }
+}
+
+:where(body > main) {
+  inline-size: min(100%, var(--page-max));
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--space-7) var(--page-pad) var(--space-9);
+  display: grid;
+  align-content: start;
+  gap: calc(var(--space-6) * var(--density-space));
+}
+
+:where(body > footer) {
+  padding: var(--space-6) var(--page-pad);
+  border-block-start: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+:where(body > footer > :where(p, small)) {
+  inline-size: min(100%, var(--page-max));
+  margin-inline: auto;
+}
+
+/* ─────────────────────────── rhythm ─────────────────────────── */
+
+/* every region spaces its children once; the children never space themselves */
+@scope (main, section, article, form, fieldset, aside, header, footer, dialog) to (:scope > *) {
+  :scope > * + * {
+    margin-block-start: calc(var(--space-4) * var(--density-space));
+  }
+}
+
+/* a region that holds a heading and its own content breathes a little wider */
+:where(main > section) {
+  display: grid;
+  gap: calc(var(--space-4) * var(--density-space));
+}
+
+:where(section > header) {
+  display: grid;
+  gap: var(--space-2);
+}
+
+:where(section > header > p) {
+  color: var(--ink-2);
+  max-inline-size: var(--measure);
+}
+
+:where(dialog) {
+  display: grid;
+  gap: var(--space-4);
+}
+
+:where(dialog > header > h2) {
+  font-size: var(--text-xl);
+}
+
+/* ─────────────────────────── reading measure ─────────────────────────── */
+
+:where(article > p, section > p, main > p) {
+  max-inline-size: var(--measure);
+}
+
+/* ─────────────────────────── cards ─────────────────────────── */
+
+/* an article inside a group is a card: one sheet, one lift, its own padding */
+:where(section > ul > li > article, section > div > article, section > article) {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  block-size: 100%;
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--motion-base) var(--motion-ease),
+    box-shadow var(--motion-base) var(--motion-ease);
+}
+
+:where(section > ul > li > article:hover) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-pop);
+}
+
+:where(section > ul > li > article > h3, section > ul > li > article > h2) {
+  font-size: var(--text-lg);
+}
+
+:where(section > ul > li > article > p) {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+/* a card's first child is the thing you look at: a figure or a header line */
+:where(article > figure) {
+  margin: calc(var(--space-5) * -1) calc(var(--space-5) * -1) 0;
+  border-start-start-radius: var(--radius-lg);
+  border-start-end-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+:where(article > figure > img) {
+  inline-size: 100%;
+  block-size: 11rem;
+  object-fit: cover;
+}
+
+/* ─────────────────────────── distribution by count ─────────────────────────── */
+
+/* a group of articles is a grid, and how many it holds changes how it packs */
+:where(section > ul:has(> li > article), section > div:has(> article)) {
+  display: grid;
+  gap: calc(var(--space-4) * var(--density-space));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(section > ul:has(> li > article) > li) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-inline-size: 0;
+}
+
+/* one or two cards read better wide; four or more pack tighter */
+:where(section > ul:has(> li > article):not(:has(> li:nth-child(3)))) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+:where(section > ul:has(> li > article):has(> li:nth-child(4))) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+/* a last row with one card left over stretches instead of leaving a hole */
+:where(section > ul:has(> li > article):has(> li:nth-child(4):last-child) > li:nth-child(4)) {
+  grid-column: 1 / -1;
+}
+
+/* exact placement where the browser can count the siblings itself */
+@supports (width: sibling-count()) {
+  :where(section > ul:has(> li > article) > li) {
+    --index: sibling-index();
+    transition-delay: calc(var(--index) * 40ms);
+  }
+
+  /* three or fewer: equal columns, whatever the number is */
+  :where(section > ul:has(> li > article)) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+}
+
+/* ─────────────────────────── two regions side by side ─────────────────────────── */
+
+/* main with an aside beside it becomes two columns, and the aside is the narrow
+   one on the reading side. No wrapper, no class: the relationship is the signal. */
+:where(main:has(> aside)) {
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem);
+  align-items: start;
+}
+
+:where(main:has(> aside) > aside) {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+:where(main:has(> aside) > aside > h2) {
+  font-size: var(--text-base);
+  color: var(--ink-2);
+  letter-spacing: var(--tracking-label);
+}
+
+@media (max-width: 60rem) {
+  :where(main:has(> aside)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ─────────────────────────── a form is a two-column sheet ─────────────────────────── */
+
+:where(fieldset > label + label, fieldset > label + input) {
+  margin-block-start: calc(var(--space-4) * var(--density-space));
+}
+
+:where(fieldset > legend + *) {
+  margin-block-start: 0;
+}
+
+/* a row of controls inside a fieldset keeps its own line */
+:where(fieldset > p:has(> button, > input[type='submit'])) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-5);
+}
+
+/* ─────────────────────────── definition list as a spec sheet ─────────────────────────── */
+
+/* a definition list in a section is a row of figures: label above, value below,
+   as many columns as fit, and every value on the same baseline */
+:where(section > dl) {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: auto auto;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--space-1) var(--space-5);
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+:where(section > dl > dt) {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+:where(section > dl > dd) {
+  margin: 0;
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: var(--leading-tight);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+@media (max-width: 40rem) {
+  /* on a phone the figures stack: label, then the number under it */
+  :where(section > dl) {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: var(--space-1);
+    padding: var(--space-4);
+  }
+
+  :where(section > dl > dd) {
+    font-size: var(--text-xl);
+    margin-block-end: var(--space-3);
+  }
+
+  :where(section > dl > dd:last-child) {
+    margin-block-end: 0;
+  }
+}
+
+/* ─────────────────────────── a list of records ─────────────────────────── */
+
+:where(section > ul:not(:has(> li > article))) {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+:where(section > ul:not(:has(> li > article)) > li) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: calc(var(--space-3) * var(--density-space)) var(--space-4);
+  border-block-end: 1px solid var(--line);
+}
+
+:where(section > ul:not(:has(> li > article)) > li:last-child) {
+  border-block-end: 0;
+}
+
+:where(section > ul:not(:has(> li > article)) > li:hover) {
+  background: var(--hover);
+}
+
+:where(section > ul:not(:has(> li > article)) > li > small) {
+  margin-inline-start: auto;
+}
+
+/* ─────────────────────────── a phone header ─────────────────────────── */
+
+@media (max-width: 48rem) {
+  :where(body > header) {
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    padding-block: var(--space-2);
+  }
+
+  :where(body > header > a) {
+    white-space: nowrap;
+  }
+
+  :where(body > header > nav) {
+    min-inline-size: 0;
+    flex: 1 1 100%;
+  }
+
+  :where(body > header > nav ul) {
+    gap: var(--space-1);
+  }
+
+  :where(body > header > nav a) {
+    min-block-size: 2rem;
+    padding-inline: var(--space-2);
+    font-size: var(--text-xs);
+    white-space: nowrap;
+  }
+}

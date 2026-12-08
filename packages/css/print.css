@@ -1,0 +1,112 @@
+/*
+ * The print layer.
+ *
+ * The same markup, on paper. A report or an invoice is not a screen that got
+ * smaller: chrome goes away, the sheet becomes the page, links show where they
+ * go, and rows do not split across a page break.
+ */
+
+@page {
+  size: A4;
+  margin: 18mm 16mm;
+}
+
+@page :first {
+  margin-block-start: 24mm;
+}
+
+@media print {
+  :where(html) {
+    font-size: 10.5pt;
+  }
+
+  :where(body) {
+    display: block;
+    min-block-size: 0;
+    color: #000;
+    background: #fff;
+    background-image: none;
+  }
+
+  /* chrome that means nothing on paper */
+  :where(body > header, body > footer, nav, button, input[type='submit'], input[type='reset'], [data-intent], dialog:not([open]), form > p:has(> button)) {
+    display: none !important;
+  }
+
+  :where(body > main) {
+    inline-size: auto;
+    margin: 0;
+    padding: 0;
+    display: block;
+  }
+
+  :where(main > *, section > *) {
+    margin-block-start: 0;
+  }
+
+  :where(main > * + *, section > * + *) {
+    margin-block-start: 4mm;
+  }
+
+  :where(h1, h2, h3) {
+    break-after: avoid-page;
+    page-break-after: avoid;
+  }
+
+  :where(p, li, dd, tr) {
+    orphans: 3;
+    widows: 3;
+  }
+
+  :where(table) {
+    border: 1px solid #000;
+    box-shadow: none;
+    font-size: 9pt;
+  }
+
+  :where(thead th) {
+    position: static;
+    background: #f2f2f2;
+    border-block-end: 1px solid #000;
+  }
+
+  :where(tbody td, tbody th, tfoot td) {
+    border-block-end: 1px solid #999;
+  }
+
+  :where(tr) {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  :where(section, article, fieldset) {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none;
+    background: #fff;
+    border-color: #000;
+  }
+
+  :where(a) {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  /* a link on paper has to say where it went */
+  :where(a[href^='http'])::after {
+    content: ' (' attr(href) ')';
+    font-size: 8pt;
+    color: #444;
+    word-break: break-all;
+  }
+
+  :where([data-tone], [data-state]) {
+    background: #fff !important;
+    border-color: #000 !important;
+    box-shadow: none !important;
+  }
+
+  :where([data-state='empty']) {
+    border-style: solid;
+  }
+}

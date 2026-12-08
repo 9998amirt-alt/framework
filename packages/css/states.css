@@ -1,0 +1,260 @@
+/*
+ * The state engine.
+ *
+ * Six states, first class for every component: idle, loading, empty, error,
+ * partial, disabled. None of it is scripted. The source of truth is the platform
+ * — :disabled, :checked, [open], aria-busy, aria-invalid, :user-invalid,
+ * :popover-open — and :has() derives the state of a container from the state of
+ * what it contains. No CSS toggles, no JavaScript.
+ */
+
+/* ─────────────────────────── loading ─────────────────────────── */
+
+:where([aria-busy='true']) {
+  cursor: progress;
+}
+
+/* a busy region keeps its shape and fades its content: nothing jumps */
+:where(section[aria-busy='true'], article[aria-busy='true'], form[aria-busy='true']) {
+  position: relative;
+  color: color-mix(in oklab, var(--ink) 55%, transparent);
+}
+
+:where(section[aria-busy='true'], article[aria-busy='true'], form[aria-busy='true'])::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 2px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--accent) 40%,
+    var(--accent) 60%,
+    transparent 100%
+  );
+  background-size: 40% 100%;
+  background-repeat: no-repeat;
+  animation: busy-sweep 1.1s var(--motion-ease) infinite;
+}
+
+@keyframes busy-sweep {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -40% 0;
+  }
+}
+
+/* a busy button keeps its label and gains a spinner in the same box */
+:where(button[aria-busy='true'], input[aria-busy='true']) {
+  position: relative;
+  color: transparent;
+  pointer-events: none;
+}
+
+:where(button[aria-busy='true'])::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border: 2px solid currentColor;
+  border-block-start-color: transparent;
+  border-radius: 50%;
+  color: var(--on-accent);
+  animation: spin 720ms linear infinite;
+}
+
+:where(button[aria-busy='true'][data-intent='quiet'])::after,
+:where(button[aria-busy='true']:not([type='submit'], [data-intent]))::after {
+  color: var(--ink);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* ─────────────────────────── empty ─────────────────────────── */
+
+:where([data-state='empty']) {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-7) var(--space-5);
+  text-align: center;
+  color: var(--ink-2);
+  background: var(--surface-2);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+}
+
+:where([data-state='empty']) > :where(h2, h3, h4) {
+  font-size: var(--text-lg);
+  color: var(--ink);
+}
+
+:where([data-state='empty']) > :where(p) {
+  max-inline-size: 42ch;
+  font-size: var(--text-sm);
+}
+
+/* the mark above an empty state is drawn from the border, no icon font */
+:where([data-state='empty'])::before {
+  content: '';
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+}
+
+/* an empty table body is an empty state without extra markup */
+:where(table:has(> tbody > tr:only-child > td[colspan])) {
+  --empty-table: 1;
+}
+
+/* ─────────────────────────── error ─────────────────────────── */
+
+:where([data-state='error']) {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  color: var(--ink);
+  background: var(--bad-soft);
+  border: 1px solid color-mix(in oklab, var(--bad) 32%, var(--line));
+  border-inline-start: 3px solid var(--bad);
+  border-radius: var(--radius-md);
+}
+
+:where([data-state='error']) > :where(h2, h3, h4, strong) {
+  color: var(--bad);
+  font-size: var(--text-sm);
+}
+
+:where([data-state='error']) > :where(p, ul) {
+  font-size: var(--text-sm);
+}
+
+/* a field the browser says is wrong, once the person has left it */
+:where(input:user-invalid, select:user-invalid, textarea:user-invalid) {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
+
+:where(input:user-invalid:focus, select:user-invalid:focus, textarea:user-invalid:focus) {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--bad) 20%, transparent);
+}
+
+/* the field's own label carries the flag, derived from the input inside it */
+:where(label:has(> :user-invalid)) {
+  color: var(--bad);
+}
+
+/* a fieldset tells you one of its fields is wrong without a single script */
+:where(fieldset:has(:user-invalid)) {
+  border-color: color-mix(in oklab, var(--bad) 34%, var(--line));
+  box-shadow: var(--shadow-card), 0 0 0 3px color-mix(in oklab, var(--bad) 10%, transparent);
+}
+
+:where(fieldset:has(:user-invalid) > legend) {
+  color: var(--bad);
+}
+
+/* aria-invalid is for the cases the browser cannot judge: a server answer */
+:where([aria-invalid='true']) {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
+
+:where(fieldset:has([aria-invalid='true'])) {
+  border-color: color-mix(in oklab, var(--bad) 34%, var(--line));
+}
+
+/* ─────────────────────────── partial ─────────────────────────── */
+
+:where([data-state='partial']) {
+  position: relative;
+  padding: var(--space-5);
+  background: var(--warn-soft);
+  border: 1px solid color-mix(in oklab, var(--warn) 28%, var(--line));
+  border-radius: var(--radius-lg);
+}
+
+:where([data-state='partial']) > :where(h2, h3, h4) {
+  color: var(--warn);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-label);
+}
+
+/* ─────────────────────────── disabled ─────────────────────────── */
+
+:where(:disabled, [aria-disabled='true']) {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+:where(button:disabled, input:disabled, select:disabled, textarea:disabled) {
+  background: var(--surface-3);
+  border-color: var(--line);
+  color: var(--ink-3);
+}
+
+/* a disabled fieldset disables everything it holds, and says so once */
+:where(fieldset:disabled) {
+  opacity: 0.65;
+}
+
+:where(fieldset:disabled :where(input, select, textarea, button)) {
+  cursor: not-allowed;
+}
+
+/* ─────────────────────────── selected ─────────────────────────── */
+
+/* a row that holds a checked control is a selected row */
+:where(tbody tr:has(> td > input:checked)) {
+  background: var(--accent-soft);
+}
+
+/* a label wrapping a checked control is a chosen option */
+:where(label:has(> input:checked)) {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* ─────────────────────────── open ─────────────────────────── */
+
+:where([popover]:popover-open) {
+  margin: 0;
+  padding: var(--space-3);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-pop);
+  inset: auto;
+  position-anchor: --trigger;
+  inset-block-start: anchor(bottom);
+  inset-inline-start: anchor(start);
+  margin-block-start: var(--space-2);
+}
+
+/* without anchor positioning the popover still lands somewhere sensible */
+@supports not (position-anchor: --trigger) {
+  :where([popover]:popover-open) {
+    inset-block-start: 4.5rem;
+    inset-inline-start: 50%;
+    translate: -50% 0;
+  }
+}
+
+/* ─────────────────────────── busy tables ─────────────────────────── */
+
+:where(table[aria-busy='true'] tbody) {
+  opacity: 0.55;
+}

@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>مِرصاد — متابعة المشاريع</title>
+    <meta name="description" content="صفحة واحدة بـHTML دلالي صافي: بدون كلاسات وبدون جافاسكريبت." />
+    <link rel="stylesheet" href="../packages/css/index.css" />
+  </head>
+  <body>
+    <header>
+      <a href="#top">
+        <strong>مِرصاد</strong>
+      </a>
+      <nav aria-label="التنقل الرئيسي">
+        <ul>
+          <li><a href="#projects" aria-current="page">المشاريع</a></li>
+          <li><a href="#teams">الفِرق</a></li>
+          <li><a href="#updates">التحديثات</a></li>
+          <li><a href="#new">مشروع جديد</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section aria-labelledby="hero-title">
+        <header>
+          <h1 id="hero-title">كل مشروع في مكان واحد، من غير اجتماع لمتابعته</h1>
+          <p>
+            مِرصاد بيجمع حالة كل مشروع وتقدّمه وموعده في صفحة واحدة، ويفتح الفريق على آخر
+            تحديث بدل ما يسأل في الشات.
+          </p>
+        </header>
+
+        <p>
+          <button type="button" data-intent="primary">ابدأ مشروعًا</button>
+          <a href="#projects" data-intent="quiet">شوف المشاريع الجارية</a>
+        </p>
+
+        <dl>
+          <dt>مشاريع جارية</dt>
+          <dd>٢٤</dd>
+          <dt>متوسط الالتزام بالموعد</dt>
+          <dd>٩٢٪</dd>
+          <dt>آخر تحديث</dt>
+          <dd>قبل ٤ دقايق</dd>
+        </dl>
+      </section>
+
+      <section id="new" aria-labelledby="new-title">
+        <header>
+          <h2 id="new-title">مشروع جديد</h2>
+          <p>أربع خانات وبس. الحقول بتتحقق لوحدها، والخطأ بيظهر لما تسيب الحقل مش وإنت بتكتب.</p>
+        </header>
+
+        <form action="#" method="post">
+          <fieldset>
+            <legend>بيانات المشروع</legend>
+
+            <label for="name">
+              اسم المشروع
+              <input id="name" name="name" type="text" required placeholder="مثال: إعادة تصميم لوحة التحكم" />
+            </label>
+
+            <label for="team">
+              الفريق
+              <select id="team" name="team" required>
+                <option value="">اختر فريقًا</option>
+                <option value="platform">فريق المنصة</option>
+                <option value="mobile">فريق الجوال</option>
+                <option value="growth">فريق النمو</option>
+              </select>
+            </label>
+
+            <label for="due">
+              تاريخ التسليم
+              <input id="due" name="due" type="date" required />
+            </label>
+
+            <label for="brief">
+              وصف مختصر
+              <textarea id="brief" name="brief" rows="3" placeholder="المشروع بيحل إيه، ومين صاحبه؟"></textarea>
+            </label>
+
+            <label>
+              <input type="checkbox" name="notify" checked />
+              نبّه الفريق على البريد عند كل تحديث
+            </label>
+
+            <p>
+              <button type="submit">حفظ المشروع</button>
+              <button type="reset" data-intent="quiet">مسح</button>
+            </p>
+          </fieldset>
+        </form>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-title">
+        <header>
+          <h2 id="projects-title">المشاريع الجارية</h2>
+          <p>التقدّم والموعد والحالة في صف واحد، والأرقام بتتصف مع بعضها.</p>
+        </header>
+
+        <table>
+          <caption>محدّثة قبل ٤ دقايق · ٥ مشاريع</caption>
+          <thead>
+            <tr>
+              <th scope="col">المشروع</th>
+              <th scope="col">الفريق</th>
+              <th scope="col">الحالة</th>
+              <th scope="col">التقدّم</th>
+              <th scope="col" data-num>التسليم</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">لوحة التحكم</th>
+              <td>المنصة</td>
+              <td><span data-tone="ok">على المسار</span></td>
+              <td><progress value="72" max="100">٧٢٪</progress></td>
+              <td data-num>١٢ ديسمبر</td>
+            </tr>
+            <tr>
+              <th scope="row">تطبيق الجوال</th>
+              <td>الجوال</td>
+              <td><span data-tone="warn">متأخر يومين</span></td>
+              <td><progress value="54" max="100">٥٤٪</progress></td>
+              <td data-num>١٨ ديسمبر</td>
+            </tr>
+            <tr>
+              <th scope="row">صفحة الأسعار</th>
+              <td>النمو</td>
+              <td><span data-tone="ok">على المسار</span></td>
+              <td><progress value="88" max="100">٨٨٪</progress></td>
+              <td data-num>١٠ ديسمبر</td>
+            </tr>
+            <tr>
+              <th scope="row">تسجيل الدخول الموحّد</th>
+              <td>المنصة</td>
+              <td><span data-tone="bad">متوقف</span></td>
+              <td><progress value="31" max="100">٣١٪</progress></td>
+              <td data-num>٢ يناير</td>
+            </tr>
+            <tr>
+              <th scope="row">تقارير العملاء</th>
+              <td>النمو</td>
+              <td><span data-tone="info">بانتظار المراجعة</span></td>
+              <td><progress value="95" max="100">٩٥٪</progress></td>
+              <td data-num>٨ ديسمبر</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="4">متوسط التقدّم</td>
+              <td data-num>٦٨٪</td>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+
+      <section id="teams" aria-labelledby="teams-title">
+        <header>
+          <h2 id="teams-title">الفِرق</h2>
+          <p>الكروت بتتوزّع على عددها: اتنين بياخدوا مساحة أوسع، أربعة بيتلمّوا أكتر.</p>
+        </header>
+
+        <ul>
+          <li>
+            <article>
+              <h3>فريق المنصة</h3>
+              <p>لوحة التحكم، الصلاحيات، وتكامل الأنظمة الداخلية.</p>
+              <p><small>٦ أعضاء · ٩ مشاريع</small></p>
+            </article>
+          </li>
+          <li>
+            <article>
+              <h3>فريق الجوال</h3>
+              <p>تطبيق iOS وAndroid، والإشعارات، والعمل بلا اتصال.</p>
+              <p><small>٤ أعضاء · ٥ مشاريع</small></p>
+            </article>
+          </li>
+          <li>
+            <article>
+              <h3>فريق النمو</h3>
+              <p>صفحات التسويق، التجارب، وتقارير العملاء.</p>
+              <p><small>٣ أعضاء · ٧ مشاريع</small></p>
+            </article>
+          </li>
+        </ul>
+      </section>
+
+      <section id="updates" aria-labelledby="updates-title">
+        <header>
+          <h2 id="updates-title">آخر التحديثات</h2>
+        </header>
+
+        <ul>
+          <li>
+            <span>نُشرت نسخة المراجعة من لوحة التحكم</span>
+            <small>١١:٤٠ · المنصة</small>
+          </li>
+          <li>
+            <span>اتقفلت تذكرة تسجيل الدخول الموحّد وانتقلت للمراجعة الأمنية</span>
+            <small>١٠:١٥ · المنصة</small>
+          </li>
+          <li>
+            <span>تحديث تقدّم صفحة الأسعار إلى ٨٨٪</span>
+            <small>أمس · النمو</small>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="invoices-title">
+        <header>
+          <h2 id="invoices-title">الفواتير</h2>
+        </header>
+
+        <section data-state="empty" aria-labelledby="invoices-empty">
+          <h3 id="invoices-empty">لا توجد فواتير هذا الشهر</h3>
+          <p>أول ما تُصدر فاتورة هتلاقيها هنا بموعدها وحالتها.</p>
+        </section>
+      </section>
+
+      <section aria-labelledby="draft-title">
+        <header>
+          <h2 id="draft-title">المسودّة</h2>
+        </header>
+
+        <section data-state="error" role="alert" aria-labelledby="draft-error">
+          <h3 id="draft-error">تعذّر حفظ المسودة</h3>
+          <p>الاتصال انقطع أثناء الحفظ. المحتوى اللي كتبته لسه في الصفحة، جرّب تحفظ تاني.</p>
+          <p>
+            <button type="button" aria-busy="true">بيحاول يحفظ…</button>
+          </p>
+        </section>
+      </section>
+
+      <section aria-labelledby="faq-title">
+        <header>
+          <h2 id="faq-title">أسئلة متكررة</h2>
+        </header>
+
+        <details>
+          <summary>إزاي أضيف عضو لفريق؟</summary>
+          <p>من صفحة الفريق، آخر الصفحة، واكتب بريده. العضو بيوصل له دعوة، وبيظهر في المشاريع المشتركة.</p>
+        </details>
+
+        <details>
+          <summary>هل ينفع مشروع من غير موعد تسليم؟</summary>
+          <p>ينفع. الموعد اختياري، وبس المشاريع اللي لها موعد هي اللي بتظهر في تنبيهات التأخير.</p>
+        </details>
+      </section>
+
+      <section aria-labelledby="danger-title">
+        <header>
+          <h2 id="danger-title">إجراء حساس</h2>
+          <p>الدايالوج بيفتح من غير سطر جافاسكريبت، وبيرجع الفوكس لمكانه لما يتقفل.</p>
+        </header>
+
+        <p>
+          <button type="button" data-intent="danger" commandfor="delete-project" command="show-modal">
+            حذف المشروع
+          </button>
+        </p>
+
+        <dialog id="delete-project" aria-labelledby="delete-title" aria-describedby="delete-body">
+          <header>
+            <h2 id="delete-title">تحذف المشروع؟</h2>
+            <form method="dialog">
+              <button type="submit" data-intent="quiet" aria-label="إغلاق">إغلاق</button>
+            </form>
+          </header>
+          <p id="delete-body">
+            الحذف بيشيل المشروع وكل تحديثاته. مفيش رجوع بعد التأكيد، والفريق هيتشال من الإشعارات.
+          </p>
+          <footer>
+            <form method="dialog">
+              <button type="submit" data-intent="quiet">رجوع</button>
+            </form>
+            <button type="button" data-intent="danger">تأكيد الحذف</button>
+          </footer>
+        </dialog>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        <small>مِرصاد · صفحة تجريبية على الفريمورك · HTML دلالي صافي، صفر كلاسات وصفر جافاسكريبت.</small>
+      </p>
+    </footer>
+  </body>
+</html>
