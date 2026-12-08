@@ -116,7 +116,8 @@
   /* ---- controls ---- */
   --control-h: 2.75rem;
   --control-h-sm: 2.25rem;
-  --control-px: 0.875rem;
+  --control-h-lg: 3.25rem;
+  --control-px: 1rem;
   --control-radius: var(--radius-md);
 
   /* ---- depth: three steps, and the dark side needs a wider ambient because a
