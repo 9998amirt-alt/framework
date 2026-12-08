@@ -30,8 +30,14 @@ const VOCABULARY = {
 
   // inputs: one size scale, and controls that are one control
   'data-size': ['sm', 'lg'],
-  'data-group': ['join', 'split', 'otp', 'addon', 'tags', 'segment', 'tree', 'picker'],
+  'data-group': ['join', 'split', 'otp', 'addon', 'tags', 'segment', 'tree', 'picker', 'avatars'],
   'data-close': ['button'],
+  'data-avatar': ['round', 'square'],
+  'data-list': ['structured', 'contained', 'timeline'],
+  'data-calendar': ['month'],
+  'data-carousel': ['inline'],
+  'data-skeleton': ['line', 'block', 'circle'],
+  'data-spinner': ['inline'],
   'data-dial': ['corner'],
 };
 

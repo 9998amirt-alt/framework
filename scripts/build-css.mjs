@@ -25,6 +25,7 @@ const LAYERS = [
   'intent',
   'inputs',
   'selection',
+  'display',
   'states',
   'relationship',
   'regions',

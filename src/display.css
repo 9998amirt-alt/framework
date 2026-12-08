@@ -1,0 +1,352 @@
+/*
+ * Display.
+ *
+ * The things that hold other things: a face, a list, a card, a table. Almost
+ * all of it is markup the platform already understands — a <dl> is a list of
+ * pairs, a <table> is a table, a <details> in a cell is a row that opens.
+ *
+ *   data-avatar   round | square          a face, with or without a photo
+ *   data-group    avatars                 faces that overlap into one stack
+ *   data-list     structured | contained  a pair list, or a list on a sheet
+ */
+
+/* ─────────────────────────── avatars ─────────────────────────── */
+
+:where([data-avatar]) {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--avatar-size, 2.5rem);
+  block-size: var(--avatar-size, 2.5rem);
+  overflow: hidden;
+  background: var(--surface-3);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1;
+  border: 2px solid var(--surface);
+  border-radius: var(--radius-md);
+}
+
+:where([data-avatar='round']) {
+  border-radius: 50%;
+}
+
+:where([data-avatar] > img) {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* a stack of faces: each one steps over the last, and the whole stack keeps
+   the height of one face */
+:where([data-group='avatars']) {
+  display: inline-flex;
+  align-items: center;
+  padding-inline-start: var(--space-2);
+}
+
+:where([data-group='avatars'] > [data-avatar]) {
+  margin-inline-start: calc(-1 * var(--space-2));
+}
+
+:where([data-group='avatars'] > [data-avatar]:hover) {
+  z-index: 1;
+  border-color: var(--accent);
+}
+
+/* ─────────────────────────── lists ─────────────────────────── */
+
+/* a pair list: the term on one side, the value on the other, a hairline
+   between the rows and nothing around them */
+:where(dl[data-list='structured']) {
+  display: grid;
+  margin: 0;
+  padding: 0;
+}
+
+:where(dl[data-list='structured'] > dt),
+:where(dl[data-list='structured'] > dd) {
+  margin: 0;
+  padding-block: var(--space-3);
+  border-block-end: 1px solid var(--line);
+}
+
+:where(dl[data-list='structured'] > dt) {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+:where(dl[data-list='structured'] > dd) {
+  font-weight: 700;
+}
+
+:where(dl[data-list='structured'] > dt:last-of-type),
+:where(dl[data-list='structured'] > dd:last-of-type) {
+  border-block-end: 0;
+}
+
+@media (min-width: 30rem) {
+  :where(dl[data-list='structured']) {
+    grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
+    column-gap: var(--space-5);
+  }
+
+  :where(dl[data-list='structured'] > dd + dt) {
+    border-block-start: 1px solid var(--line);
+  }
+
+  :where(dl[data-list='structured'] > dt) {
+    border-block-end: 1px solid var(--line);
+  }
+
+  :where(dl[data-list='structured'] > dt:last-of-type),
+  :where(dl[data-list='structured'] > dd:last-of-type) {
+    border-block-end: 0;
+  }
+}
+
+/* a list on a sheet: the rows are the content, so the sheet does the framing
+   and the list does the dividing */
+:where(ul[data-list='contained'], ol[data-list='contained']) {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-1);
+  overflow: hidden;
+}
+
+:where([data-list='contained'] > li) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+
+:where([data-list='contained'] > li + li) {
+  border-block-start: 1px solid var(--line);
+}
+
+:where([data-list='contained'] > li:hover) {
+  background: var(--surface-2);
+}
+
+:where([data-list='contained'] > li > :where(a)) {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ─────────────────────────── a row that opens ─────────────────────────── */
+
+/* a table row with a details in it is a tree: the summary is the row, the
+   content is the children, and the platform does the opening */
+:where(tbody details > summary) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+:where(tbody details[open] > summary) {
+  color: var(--accent-strong);
+}
+
+:where(tbody details > :where(p, ul, dl)) {
+  margin-block-start: var(--space-2);
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+/* a card is a region on a sheet: the same thing everywhere it appears */
+:where(article, section)[data-elevation] {
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+/* ─────────────────────────── timeline ─────────────────────────── */
+
+/* an ordered list is already a sequence in time; the line is the only thing it
+   was missing */
+:where([data-list='timeline']) {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where([data-list='timeline'] > li) {
+  position: relative;
+  padding-inline-start: var(--space-6);
+}
+
+:where([data-list='timeline'] > li)::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.4rem;
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+}
+
+:where([data-list='timeline'] > li)::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0.28rem;
+  inset-block-start: 1.2rem;
+  inset-block-end: calc(-1 * var(--space-4));
+  inline-size: 1px;
+  background: var(--line);
+}
+
+:where([data-list='timeline'] > li:last-child)::after {
+  content: none;
+}
+
+:where([data-list='timeline'] > li:first-child)::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ─────────────────────────── calendar ─────────────────────────── */
+
+/* a month is a table: seven columns, and the platform reads it as a grid */
+:where([data-calendar]) {
+  inline-size: 100%;
+  table-layout: fixed;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+:where([data-calendar] :where(th, td)) {
+  padding: var(--space-2);
+  border: 0;
+}
+
+:where([data-calendar] thead th) {
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+  text-transform: none;
+}
+
+:where([data-calendar] td) {
+  border-radius: var(--radius-md);
+}
+
+:where([data-calendar] td:hover) {
+  background: var(--surface-2);
+}
+
+:where([data-calendar] td[aria-current='date']) {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+:where([data-calendar] td[data-muted]) {
+  color: var(--ink-3);
+}
+
+/* ─────────────────────────── carousel ─────────────────────────── */
+
+/* one row that snaps. The arrows are the platform's own scroll buttons where
+   the browser has them, and a plain scroll where it does not */
+:where([data-carousel]) {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(80%, 22rem);
+  gap: var(--space-4);
+  overflow-x: auto;
+  scroll-snap-type: inline mandatory;
+  scrollbar-width: none;
+  padding-block-end: var(--space-2);
+}
+
+:where([data-carousel])::-webkit-scrollbar {
+  display: none;
+}
+
+:where([data-carousel] > *) {
+  scroll-snap-align: start;
+}
+
+:where([data-carousel])::scroll-button(*) {
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  box-shadow: var(--elevation-1);
+  cursor: pointer;
+}
+
+:where([data-carousel])::scroll-button(*):hover {
+  border-color: var(--accent);
+}
+
+/* ─────────────────────────── skeleton ─────────────────────────── */
+
+:where([data-skeleton]) {
+  background: linear-gradient(
+    90deg,
+    var(--surface-2) 0%,
+    var(--surface-3) 50%,
+    var(--surface-2) 100%
+  );
+  background-size: 200% 100%;
+  border-radius: var(--radius-sm);
+  color: transparent;
+  animation: skeleton-shift 1.4s linear infinite;
+}
+
+:where([data-skeleton='line']) {
+  block-size: 0.8em;
+  margin-block: 0.3em;
+}
+
+:where([data-skeleton='block']) {
+  block-size: 6rem;
+  border-radius: var(--radius-lg);
+}
+
+:where([data-skeleton='circle']) {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 50%;
+}
+
+@keyframes skeleton-shift {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ─────────────────────────── spinner ─────────────────────────── */
+
+:where([data-spinner]) {
+  display: inline-block;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border: 2px solid var(--line-strong);
+  border-block-start-color: var(--accent);
+  border-radius: 50%;
+  animation: spinner-turn 700ms linear infinite;
+}
+
+@keyframes spinner-turn {
+  to {
+    rotate: 1turn;
+  }
+}
