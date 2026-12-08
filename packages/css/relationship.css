@@ -67,8 +67,12 @@
     padding-block-end: var(--space-2);
   }
 
-  :where(section:has(> table) > table) {
-    min-inline-size: 34rem;
+  /* between a phone and a tablet the table still scrolls; below 40rem it
+     stacks, so it must not keep a floor that would push it off the screen */
+  @media (min-width: 40.0625rem) {
+    :where(section:has(> table) > table) {
+      min-inline-size: 34rem;
+    }
   }
 }
 

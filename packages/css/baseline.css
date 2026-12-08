@@ -754,8 +754,12 @@
   }
 
   :where(tbody td, tbody th) {
-    padding: var(--space-1) 0;
+    padding: 0;
     border: 0;
+  }
+
+  :where(tbody td) {
+    padding-block-start: var(--space-2);
   }
 
   :where(tbody th[scope='row']) {
@@ -768,6 +772,7 @@
     content: attr(data-label);
     display: block;
     min-inline-size: 0;
+    line-height: 1.4;
     font-size: var(--text-xs);
     font-weight: 700;
     color: var(--ink-3);

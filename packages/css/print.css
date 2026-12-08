@@ -29,7 +29,9 @@
   }
 
   /* chrome that means nothing on paper */
-  :where(body > header, body > footer, nav, button, input[type='submit'], input[type='reset'], [data-intent], dialog:not([open]), form > p:has(> button)) {
+  /* a form is an interaction, not a document: on paper it would print a row of
+     empty boxes. The report keeps the table, the lists and the figures. */
+  :where(body > header, body > footer, nav, button, [data-intent], dialog, form) {
     display: none !important;
   }
 
